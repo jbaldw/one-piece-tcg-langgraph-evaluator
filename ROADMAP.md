@@ -60,7 +60,7 @@ The hard part: 2,366 of 2,632 non-Leader cards have effect text. Build coverage 
 ## Phase 4: Player AI and simulation harness
 
 - [ ] A baseline AI that makes reasonable plays (curve out, attack sensibly, block and counter to protect life) and is fully deterministic.
-- [ ] Mirror both sides: each matchup is played with each deck going first, since first-player advantage is significant.
+- [ ] Mirror both sides: each matchup is played with each deck going first and second.
 - [ ] Run many seeded games per matchup and report win rate with a confidence interval. For example, 1,000 games gives roughly ±3 percentage points at 95% confidence.
 - [ ] Per-matchup stats beyond win rate: average game length, damage taken by turn, and cards that were never played.
 - [ ] Parallel runs and a result cache keyed by (deck, opponent, seed, engine version), so unchanged matchups aren't re-simulated.
