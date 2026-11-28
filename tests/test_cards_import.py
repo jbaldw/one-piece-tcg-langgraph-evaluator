@@ -336,3 +336,42 @@ def test_promo_base_row_only_counts_toward_the_majority(tmp_path):
         load_cards(conn, rows)
         card = conn.execute("SELECT card_text, counter FROM cards").fetchone()
     assert (card["card_text"], card["counter"]) == (printed, 1000)
+
+
+def test_named_type_references_in_text_confirm_types():
+    vocab, guessed = build_type_vocab(
+        ["Baroque Works", "Galley-La Company"],
+        ['Add 1 "Baroque Works" type card.', "Your [Galley-La Company] type Characters."],
+    )
+    assert {"Baroque Works", "Galley-La Company"} <= vocab
+    assert not guessed
+
+
+def test_confirmed_types_are_not_reported_as_guesses():
+    overrides = TypeOverrides(confirmed={"Accino Family": "EB02-004"})
+    _, guessed = build_type_vocab(["Accino Family"], [], overrides)
+    assert not guessed
+
+
+def test_card_override_replaces_a_shared_wrong_string():
+    raw = "The Sun Pirates Merfolk Fish-Man Island"
+    overrides = TypeOverrides(
+        confirmed={"The Sun Pirates": "", "Merfolk": "", "Fish-Man Island": ""},
+        cards={"OP11-031": ["Fish-Man", "Fish-Man Island", "The Sun Pirates"]},
+    )
+    rows = [_row("OP11-024", sub_types=raw), _row("OP11-031", sub_types=raw)]
+    cards, _ = canonicalize(rows, overrides)
+    types = {c.id: set(c.types) for c in cards}
+    assert types["OP11-024"] == {"The Sun Pirates", "Merfolk", "Fish-Man Island"}
+    assert types["OP11-031"] == {"Fish-Man", "Fish-Man Island", "The Sun Pirates"}
+
+
+def test_shipped_overrides_load_and_fix_checked_cards():
+    overrides = TypeOverrides.load()
+    assert overrides.cards["OP17-099"] == ["The Four Emperors", "Big Mom Pirates"]
+    vocab, _ = build_type_vocab([], [], overrides)
+    assert split_types("Barto Club Pirates Film Supernovas", vocab, overrides) == [
+        "FILM",
+        "Supernovas",
+        "Barto Club",
+    ]

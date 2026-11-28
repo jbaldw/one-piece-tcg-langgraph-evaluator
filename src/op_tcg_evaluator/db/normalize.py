@@ -36,6 +36,8 @@ _EVENT_TAG = re.compile(
 _LISTING_SUFFIX = re.compile(r"\s+-\s*(?:[A-Z]+\d*-\d{2,3}|Two Legends)\b")
 _PRINTING_SUFFIX = re.compile(r"_[a-z]\d+$")
 _TYPE_IN_TEXT = re.compile(r"\{([^}]+)\}")
+# Older printings name types as "Straw Hat Crew" type or [FILM] type instead of {Type}.
+_NAMED_TYPE_IN_TEXT = re.compile(r'"([^"]+)" type|\[([^\[\]]+)\] type')
 
 
 def card_id_of(row: dict) -> str:
@@ -335,13 +337,23 @@ class TypeOverrides:
 
     splits: dict[str, list[str]] = field(default_factory=dict)
     aliases: dict[str, str] = field(default_factory=dict)
+    # Types checked against the official card list, mapped to the card checked.
+    confirmed: dict[str, str] = field(default_factory=dict)
+    # Card id -> its types, for cards whose raw sub_types string is wrong for that card
+    # but right for others that share it.
+    cards: dict[str, list[str]] = field(default_factory=dict)
 
     @classmethod
     def load(cls) -> "TypeOverrides":
         data = json.loads(
             files("op_tcg_evaluator.db").joinpath("type_overrides.json").read_text(encoding="utf-8")
         )
-        return cls(splits=data["splits"], aliases=data["aliases"])
+        return cls(
+            splits=data["splits"],
+            aliases=data["aliases"],
+            confirmed=data["confirmed"],
+            cards=data["cards"],
+        )
 
 
 def build_type_vocab(
@@ -349,14 +361,19 @@ def build_type_vocab(
 ) -> tuple[set[str], set[str]]:
     """Return (vocabulary, types that were inferred rather than seen delimited).
 
-    Types are confirmed by "/"-separated sub_types rows, by {Type} references in card
-    text, and by the overrides file. The rest are inferred shortest-string-first, so
-    "Celestial Dragons" is learned whole before "Celestial Dragons Five Elders" is split
-    against it.
+    Types are confirmed by "/"-separated sub_types rows, by {Type}, "Type" type, and
+    [Type] type references in card text, and by the overrides file. The rest are
+    inferred shortest-string-first, so "Celestial Dragons" is learned whole before
+    "Celestial Dragons Five Elders" is split against it.
     """
     overrides = overrides or TypeOverrides()
     vocab = {p.strip() for s in sub_types if "/" in s for p in s.split("/") if p.strip()}
     vocab |= {m.strip() for t in card_texts for m in _TYPE_IN_TEXT.findall(t)}
+    vocab |= {
+        m.strip() for t in card_texts for pair in _NAMED_TYPE_IN_TEXT.findall(t) for m in pair if m
+    }
+    vocab |= set(overrides.confirmed)
+    vocab |= {t for types in overrides.cards.values() for t in types}
     vocab |= {t for types in overrides.splits.values() for t in types}
     vocab |= set(overrides.aliases)
     guessed: set[str] = set()
@@ -401,7 +418,9 @@ def canonicalize(
         [
             t
             for r in rows
-            if (t := parse_sub_types(r.get("sub_types"))) is not None and t is not _INVALID
+            if card_id_of(r) not in overrides.cards
+            and (t := parse_sub_types(r.get("sub_types"))) is not None
+            and t is not _INVALID
         ],
         [r["card_text"] for r in rows if not _missing(r.get("card_text"))],
         overrides,
@@ -419,7 +438,8 @@ def canonicalize(
         cards.append(
             CanonicalCard(
                 id=card_id,
-                types=split_types(values["types_raw"], vocab, overrides),
+                types=overrides.cards.get(card_id)
+                or split_types(values["types_raw"], vocab, overrides),
                 set_code=card_id.split("-")[0],
                 has_errata=any(has_errata_marker(r) for r in by_id[card_id]),
                 **values,
