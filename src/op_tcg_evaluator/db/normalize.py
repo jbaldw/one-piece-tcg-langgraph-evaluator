@@ -25,6 +25,15 @@ _VARIANT_TAG = re.compile(
     r"\s*\((?:\d{3}|[A-Z0-9]+-\d{3}|SPR?|TR"
     r"|[^)]*\b(?:Art|Parallel|Foil|Reprint|Manga|Topper|Pack|Poster|Leader)\b[^)]*)\)"
 )
+# Event and finish tags, e.g. "(Offline Regional 2024 Vol. 2) [Winner]" or "(Gold Stamped)".
+# Disambiguations never contain a digit in the 2026-11-28 data, so a digit marks a tag.
+_EVENT_TAG = re.compile(
+    r"\s*(?:\[(?:Winner|Finalist|Participant|Serial Number)\]"
+    r"|\((?=[^)]*(?:\d|Gold|Silver|Stamped|Signature|Film|Collection|Pre-Release|Promo"
+    r"|Binder|Championship|Winner|Tournament|Kentaro Yabuki))[^)]*\))"
+)
+# "Jinbe - EB04-015" and "Jack - Two Legends": listing suffixes after a spaced dash.
+_LISTING_SUFFIX = re.compile(r"\s+-\s*(?:[A-Z]+\d*-\d{2,3}|Two Legends)\b")
 _PRINTING_SUFFIX = re.compile(r"_[a-z]\d+$")
 _TYPE_IN_TEXT = re.compile(r"\{([^}]+)\}")
 
@@ -37,7 +46,9 @@ def card_id_of(row: dict) -> str:
 def clean_name(name: str | None) -> str | None:
     if name is None:
         return None
-    return _VARIANT_TAG.sub("", name).strip() or None
+    for tag in (_VARIANT_TAG, _EVENT_TAG, _LISTING_SUFFIX):
+        name = tag.sub("", name)
+    return name.strip() or None
 
 
 def _missing(value) -> bool:
@@ -244,13 +255,20 @@ def _is_clean(row: dict) -> bool:
     return all(parser(row.get(key)) is not _INVALID for key, parser in _FIELDS.values())
 
 
+# Set on a row whose values may only count toward the majority, never win as the base
+# printing. The promo endpoint's own P-xxx rows are wrong where checked: P-055 lists a 0
+# counter and P-030 older text, while the other printings and the official site agree.
+VOTE_ONLY = "_vote_only"
+
+
 def _preference_tiers(card_id: str, rows: list[dict]) -> list[list[dict]]:
     # A printing with any unparseable field is likely a shifted row, so none of its
     # values outrank a clean printing's, even if it is the base printing.
     clean = [r for r in rows if _is_clean(r)]
+    trusted = [r for r in clean if not r.get(VOTE_ONLY)]
     return [
-        [r for r in clean if _is_base_printing(card_id, r)],
-        [r for r in clean if r.get("card_image_id") == card_id],
+        [r for r in trusted if _is_base_printing(card_id, r)],
+        [r for r in trusted if r.get("card_image_id") == card_id],
         clean,
         rows,
     ]

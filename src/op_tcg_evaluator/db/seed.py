@@ -4,8 +4,8 @@ import sys
 from pathlib import Path
 
 from op_tcg_evaluator.db.connection import get_connection, init_db
-from op_tcg_evaluator.db.normalize import ImportReport, canonicalize, card_id_of
-from op_tcg_evaluator.db.optcgapi import cache_dir, load_cached
+from op_tcg_evaluator.db.normalize import VOTE_ONLY, ImportReport, canonicalize, card_id_of
+from op_tcg_evaluator.db.optcgapi import PROMO_SOURCE, cache_dir, load_cached
 
 _PRINTING_COLUMNS = {
     "image_id": "card_image_id",
@@ -31,8 +31,15 @@ _PRINTING_COLUMNS = {
 
 def load_cards(conn: sqlite3.Connection, rows_by_source: dict[str, list[dict]]) -> ImportReport:
     """Replace all card data with the given optcgapi rows, in one transaction."""
-    all_rows = [row for rows in rows_by_source.values() for row in rows]
-    cards, report = canonicalize(all_rows)
+    # The promo endpoint also re-lists set cards with set ids like "OP01", which pass as
+    # base printings and outvote the real ones, so it only supplies P- cards.
+    card_rows = [
+        row if source != PROMO_SOURCE else {**row, VOTE_ONLY: True}
+        for source, rows in rows_by_source.items()
+        for row in rows
+        if source != PROMO_SOURCE or card_id_of(row).startswith("P-")
+    ]
+    cards, report = canonicalize(card_rows)
 
     with conn:
         conn.execute("DELETE FROM card_printings")

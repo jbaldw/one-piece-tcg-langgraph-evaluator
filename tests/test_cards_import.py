@@ -39,6 +39,21 @@ def test_clean_name_strips_variant_tags_only():
     assert clean_name("Mr.3 (Galdino)") == "Mr.3 (Galdino)"
 
 
+def test_clean_name_strips_event_tags_and_listing_suffixes():
+    assert clean_name('Eustass"Captain"Kid (Offline Regional 2024 Vol. 2) [Winner]') == (
+        'Eustass"Captain"Kid'
+    )
+    assert clean_name("Bepo (One Piece Film Red)") == "Bepo"
+    assert clean_name("Nami (055) (Kentaro Yabuki) (Gold Stamped)") == "Nami"
+    assert clean_name("Jinbe - EB04-015") == "Jinbe"
+    assert clean_name("Jewelry Bonney -PRB02-004") == "Jewelry Bonney"
+    assert clean_name("Buggy - OP09-051 (SP) (Gold)") == "Buggy"
+    assert clean_name("Jack (Parallel) - Two Legends (OP08)") == "Jack"
+    assert clean_name("Uta - P-011 (Premium Card Collection -Uta-)") == "Uta"
+    assert clean_name("Zephyr (Navy)") == "Zephyr (Navy)"
+    assert clean_name("Mr.2.Bon.Kurei (Bentham)") == "Mr.2.Bon.Kurei (Bentham)"
+
+
 def test_normalize_keywords_uses_official_spelling():
     assert (
         normalize_keywords("[Activate:Main] [Once Per Turn]") == "[Activate: Main] [Once Per Turn]"
@@ -280,3 +295,44 @@ def test_init_db_adds_has_errata_to_an_existing_database(tmp_path):
         load_cards(conn, {"set": [_row("OP01-006", card_text=f"Draw 1 card. {ERRATA}")]})
         row = conn.execute("SELECT card_text, has_errata FROM cards").fetchone()
     assert (row["card_text"], row["has_errata"]) == ("Draw 1 card.", 1)
+
+
+def test_promo_rows_only_supply_promo_cards(tmp_path):
+    db = tmp_path / "test.db"
+    init_db(db)
+    rows = {
+        "set": [_row("OP01-016", card_text="Base text.")],
+        "promo": [
+            _row(
+                "OP01-016",
+                set_id="OP01",
+                card_name="Nami (Pirates Party Vol. 4)",
+                card_text="Promo text.",
+            ),
+            _row("P-024", set_id="P", card_name="Bepo (One Piece Film Red)"),
+        ],
+    }
+    with get_connection(db) as conn:
+        load_cards(conn, rows)
+        cards = {r["id"]: r for r in conn.execute("SELECT id, name, card_text FROM cards")}
+        printings = conn.execute("SELECT COUNT(*) FROM card_printings").fetchone()[0]
+    assert cards["OP01-016"]["card_text"] == "Base text."
+    assert cards["P-024"]["name"] == "Bepo"
+    assert printings == 3
+
+
+def test_promo_base_row_only_counts_toward_the_majority(tmp_path):
+    db = tmp_path / "test.db"
+    init_db(db)
+    printed = "[On K.O.] Place up to 1 Character with a cost of 3 or less."
+    rows = {
+        "starter": [_row("P-030", image_id="P-030_r1", set_id="ST-17", card_text=printed)],
+        "promo": [
+            _row("P-030", set_id="P", counter_amount="0", card_text=printed.replace("3", "4")),
+            _row("P-030", image_id="P-030_pr1", set_id="P", card_text=printed),
+        ],
+    }
+    with get_connection(db) as conn:
+        load_cards(conn, rows)
+        card = conn.execute("SELECT card_text, counter FROM cards").fetchone()
+    assert (card["card_text"], card["counter"]) == (printed, 1000)
