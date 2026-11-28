@@ -40,8 +40,12 @@ def test_clean_name_strips_variant_tags_only():
 
 
 def test_normalize_keywords_uses_official_spelling():
-    assert normalize_keywords("[Activate:Main] [Once Per Turn]") == "[Activate: Main] [Once Per Turn]"
-    assert normalize_keywords("[DON!!x1] [DON!! X2] [DON!!×1]") == "[DON!! x1] [DON!! x2] [DON!! x1]"
+    assert (
+        normalize_keywords("[Activate:Main] [Once Per Turn]") == "[Activate: Main] [Once Per Turn]"
+    )
+    assert (
+        normalize_keywords("[DON!!x1] [DON!! X2] [DON!!×1]") == "[DON!! x1] [DON!! x2] [DON!! x1]"
+    )
     assert normalize_keywords("[End of your Turn] [On play] [On K.O]") == (
         "[End of Your Turn] [On Play] [On K.O.]"
     )
@@ -215,3 +219,64 @@ def test_load_cards_populates_lookup_tables(tmp_path):
         assert [r[0] for r in playable] == ["ST01-002"]
         types = conn.execute("SELECT type FROM card_types WHERE card_id = 'ST01-002'").fetchall()
         assert [r[0] for r in types] == ["Straw Hat Crew"]
+
+
+ERRATA = "This card has been officially errata'd."
+DISCLAIMER = (
+    "DISCLAIMER: This card is a reprint of the pre-existing card in the OP09 set. The main "
+    'difference between this card and the original print is the inclusion of "EN".'
+)
+
+
+def test_errata_marked_printing_wins_over_base_printing():
+    rows = [
+        _row("OP01-006", card_text="[On Play] Give -3000 power."),
+        _row(
+            "OP01-006",
+            image_id="OP01-006_r1",
+            set_id="PRB-01",
+            card_text=f"[On Play] Give -2000 power.  {ERRATA}",
+        ),
+    ]
+    cards, _ = canonicalize(rows, TypeOverrides())
+    assert cards[0].card_text == "[On Play] Give -2000 power."
+    assert cards[0].has_errata
+
+
+def test_reprint_disclaimer_is_not_a_conflict():
+    rows = [
+        _row("OP09-088", card_text="Draw 2 cards."),
+        _row(
+            "OP09-088",
+            image_id="OP09-088_r1",
+            set_id="ST-27",
+            card_text=f"Draw 2 cards.{DISCLAIMER}",
+        ),
+    ]
+    rows.append(
+        _row(
+            "OP09-088",
+            image_id="OP09-088_r2",
+            set_id="PRB-02",
+            card_text="Draw 2 cards. Disclaimer: This card was reprinted from the original set.",
+        )
+    )
+    cards, report = canonicalize(rows, TypeOverrides())
+    assert cards[0].card_text == "Draw 2 cards."
+    assert not cards[0].has_errata
+    assert not [c for c in report.conflicts if c.field == "card_text"]
+
+
+def test_init_db_adds_has_errata_to_an_existing_database(tmp_path):
+    db = tmp_path / "old.db"
+    with get_connection(db) as conn:
+        conn.execute(
+            "CREATE TABLE cards (id TEXT PRIMARY KEY, name TEXT NOT NULL, category TEXT NOT NULL,"
+            " color TEXT NOT NULL, cost INTEGER, power INTEGER, counter INTEGER, set_code TEXT,"
+            " life INTEGER, attribute TEXT, card_text TEXT, types_raw TEXT)"
+        )
+    init_db(db)
+    with get_connection(db) as conn:
+        load_cards(conn, {"set": [_row("OP01-006", card_text=f"Draw 1 card. {ERRATA}")]})
+        row = conn.execute("SELECT card_text, has_errata FROM cards").fetchone()
+    assert (row["card_text"], row["has_errata"]) == ("Draw 1 card.", 1)

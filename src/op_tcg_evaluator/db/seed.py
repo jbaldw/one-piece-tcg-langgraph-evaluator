@@ -54,14 +54,14 @@ def load_cards(conn: sqlite3.Connection, rows_by_source: dict[str, list[dict]]) 
         conn.executemany(
             """
             INSERT INTO cards (id, name, category, color, cost, power, counter, set_code,
-                               life, attribute, card_text, types_raw)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                               life, attribute, card_text, types_raw, has_errata)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             ON CONFLICT (id) DO UPDATE SET
                 name = excluded.name, category = excluded.category, color = excluded.color,
                 cost = excluded.cost, power = excluded.power, counter = excluded.counter,
                 set_code = excluded.set_code, life = excluded.life,
                 attribute = excluded.attribute, card_text = excluded.card_text,
-                types_raw = excluded.types_raw
+                types_raw = excluded.types_raw, has_errata = excluded.has_errata
             """,
             [
                 (
@@ -77,6 +77,7 @@ def load_cards(conn: sqlite3.Connection, rows_by_source: dict[str, list[dict]]) 
                     c.attribute,
                     c.card_text,
                     c.types_raw,
+                    int(c.has_errata),
                 )
                 for c in cards
             ],

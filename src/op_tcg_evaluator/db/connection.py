@@ -18,6 +18,11 @@ def init_db(db_path: Path) -> None:
     schema = files("op_tcg_evaluator.db").joinpath("schema.sql").read_text(encoding="utf-8")
     with get_connection(db_path) as conn:
         conn.executescript(schema)
+        # CREATE TABLE IF NOT EXISTS leaves an existing table as it was, so columns added
+        # after a database was created are added here.
+        columns = {row["name"] for row in conn.execute("PRAGMA table_info(cards)")}
+        if "has_errata" not in columns:
+            conn.execute("ALTER TABLE cards ADD COLUMN has_errata INTEGER NOT NULL DEFAULT 0")
 
 
 def card_from_row(row: sqlite3.Row) -> Card:

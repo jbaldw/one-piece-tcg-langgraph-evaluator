@@ -127,9 +127,26 @@ def normalize_keywords(text: str) -> str:
     return _BRACKETED.sub(fix, text)
 
 
+_ERRATA_MARKER = "This card has been officially errata'd."
+# Reprints in later products append a note about print differences, always at the end.
+_REPRINT_DISCLAIMER = re.compile(
+    r"\s*Disclaimer: This card (?:is a reprint|was reprinted)\b.*\Z", re.IGNORECASE | re.DOTALL
+)
+
+
+def has_errata_marker(row: dict) -> bool:
+    text = row.get("card_text")
+    return isinstance(text, str) and _ERRATA_MARKER in text
+
+
 def parse_card_text(value):
+    # The marker and disclaimer are optcgapi notes, not rules text; the marker is kept
+    # as CanonicalCard.has_errata instead.
     text = parse_text(value)
-    return None if text is None else normalize_keywords(text)
+    if text is None:
+        return None
+    text = _REPRINT_DISCLAIMER.sub("", text.replace(_ERRATA_MARKER, "")).strip()
+    return normalize_keywords(text) or None
 
 
 def parse_sub_types(value):
@@ -171,6 +188,7 @@ class CanonicalCard:
     types_raw: str | None
     types: list[str]
     set_code: str
+    has_errata: bool = False
 
 
 @dataclass
@@ -243,8 +261,13 @@ def _choose(card_id: str, name: str, rows: list[dict], report: ImportReport):
     parsed = [(r, parser(r.get(raw_key))) for r in rows]
     valid = [v for _, v in parsed if v is not None and v is not _INVALID]
 
+    tiers = _preference_tiers(card_id, rows)
+    if name == "card_text":
+        # An errata-marked printing carries the current wording, wherever it was printed.
+        tiers = [[r for r in tier if has_errata_marker(r)] for tier in tiers] + tiers
+
     chosen = None
-    for tier in _preference_tiers(card_id, rows):
+    for tier in tiers:
         tier_ids = {id(r) for r in tier}
         values = [v for r, v in parsed if id(r) in tier_ids and v is not None and v is not _INVALID]
         if values:
@@ -380,6 +403,7 @@ def canonicalize(
                 id=card_id,
                 types=split_types(values["types_raw"], vocab, overrides),
                 set_code=card_id.split("-")[0],
+                has_errata=any(has_errata_marker(r) for r in by_id[card_id]),
                 **values,
             )
         )

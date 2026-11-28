@@ -11,7 +11,8 @@ CREATE TABLE IF NOT EXISTS cards (
     life       INTEGER,
     attribute  TEXT,
     card_text  TEXT,
-    types_raw  TEXT
+    types_raw  TEXT,
+    has_errata INTEGER NOT NULL DEFAULT 0
 );
 
 -- Colors and types get their own tables so legality rules are plain joins, not LIKE matches.
