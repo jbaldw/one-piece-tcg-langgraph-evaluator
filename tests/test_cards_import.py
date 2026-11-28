@@ -4,6 +4,7 @@ from op_tcg_evaluator.db.normalize import (
     build_type_vocab,
     canonicalize,
     clean_name,
+    normalize_keywords,
     parse_colors,
     split_types,
 )
@@ -36,6 +37,31 @@ def test_clean_name_strips_variant_tags_only():
     assert clean_name("Roronoa Zoro (001) (Parallel)") == "Roronoa Zoro"
     assert clean_name("Brook (Reprint)") == "Brook"
     assert clean_name("Mr.3 (Galdino)") == "Mr.3 (Galdino)"
+
+
+def test_normalize_keywords_uses_official_spelling():
+    assert normalize_keywords("[Activate:Main] [Once Per Turn]") == "[Activate: Main] [Once Per Turn]"
+    assert normalize_keywords("[DON!!x1] [DON!! X2] [DON!!×1]") == "[DON!! x1] [DON!! x2] [DON!! x1]"
+    assert normalize_keywords("[End of your Turn] [On play] [On K.O]") == (
+        "[End of Your Turn] [On Play] [On K.O.]"
+    )
+    assert normalize_keywords("gains [Rush Character]") == "gains [Rush: Character]"
+    assert normalize_keywords("[On your Opponent's Attack]") == "[On Your Opponent's Attack]"
+
+
+def test_normalize_keywords_leaves_names_and_types_alone():
+    text = "other than [Monkey.D.Luffy] or a [FILM] type card"
+    assert normalize_keywords(text) == text
+
+
+def test_keyword_variants_are_not_conflicts():
+    rows = [
+        _row("OP01-001", card_text="[Activate:Main] Draw 1 card."),
+        _row("OP01-001", image_id="OP01-001_p1", card_text="[Activate: Main] Draw 1 card."),
+    ]
+    cards, report = canonicalize(rows, TypeOverrides())
+    assert cards[0].card_text == "[Activate: Main] Draw 1 card."
+    assert not [c for c in report.conflicts if c.field == "card_text"]
 
 
 def test_parse_colors_handles_multicolor_and_junk():

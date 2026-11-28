@@ -90,6 +90,48 @@ def parse_text(value):
     return None if _missing(value) else value.strip()
 
 
+# Official spellings, each checked on https://en.onepiece-cardgame.com/cardlist/ on
+# 2026-11-28 (OP01-002, OP16-080, OP17-027, OP06-007, EB01-021, EB01-036). Variants are
+# matched by _keyword_key, so "[Activate:Main]" and "[Rush Character]" find their entry.
+_KEYWORDS = (
+    "Activate: Main",
+    "End of Your Turn",
+    "On Play",
+    "On K.O.",
+    "On Your Opponent's Attack",
+    "Rush: Character",
+)
+# Printed as "[DON!! x1]" (OP16-027, OP14-041); the source also has "X1", "x1" with no
+# space, and "×1" (U+00D7).
+_DON_KEYWORD = re.compile(r"DON!!\s*[xX×]\s*(\d+)")
+_BRACKETED = re.compile(r"\[([^\[\]]+)\]")
+
+
+def _keyword_key(text: str) -> str:
+    return re.sub(r"[\s:.]", "", text).lower()
+
+
+_KEYWORDS_BY_KEY = {_keyword_key(k): k for k in _KEYWORDS}
+
+
+def normalize_keywords(text: str) -> str:
+    """Rewrite bracketed keywords to their official spelling; other brackets are untouched."""
+
+    def fix(match: re.Match) -> str:
+        inner = match[1]
+        don = _DON_KEYWORD.fullmatch(inner.strip())
+        if don:
+            return f"[DON!! x{don[1]}]"
+        return f"[{_KEYWORDS_BY_KEY.get(_keyword_key(inner), inner)}]"
+
+    return _BRACKETED.sub(fix, text)
+
+
+def parse_card_text(value):
+    text = parse_text(value)
+    return None if text is None else normalize_keywords(text)
+
+
 def parse_sub_types(value):
     # Like the attribute, Imu's printed type is "?".
     if isinstance(value, str) and value.strip() == "?":
@@ -108,7 +150,7 @@ _FIELDS = {
     "counter": ("counter_amount", parse_int),
     "life": ("life", parse_int),
     "attribute": ("attribute", parse_attribute),
-    "card_text": ("card_text", parse_text),
+    "card_text": ("card_text", parse_card_text),
     "types_raw": ("sub_types", parse_sub_types),
 }
 _REQUIRED = ("name", "category", "colors")
