@@ -16,7 +16,7 @@ def test_legal_pool_is_leader_colored_non_leaders(cards):
 
 
 def test_legal_deck_has_no_rule_errors(cards):
-    assert check_deck_rules(LEADER, LEGAL_IDS, cards) == []
+    assert check_deck_rules(LEADER, [(cid, 4) for cid in LEGAL_IDS], cards) == []
 
 
 @pytest.mark.parametrize(
@@ -30,7 +30,7 @@ def test_legal_deck_has_no_rule_errors(cards):
     ],
 )
 def test_rule_violations_are_reported(cards, leader, card_ids, expected):
-    errors = check_deck_rules(leader, card_ids, cards)
+    errors = check_deck_rules(leader, [(cid, 1) for cid in card_ids], cards)
     assert len(errors) == 1
     assert errors[0].startswith(expected)
 

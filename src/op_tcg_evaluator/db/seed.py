@@ -1,6 +1,8 @@
 import csv
+import json
 import sqlite3
 import sys
+from importlib.resources import files
 from pathlib import Path
 
 from op_tcg_evaluator.db.connection import get_connection, init_db
@@ -40,6 +42,7 @@ def load_cards(conn: sqlite3.Connection, rows_by_source: dict[str, list[dict]]) 
         if source != PROMO_SOURCE or card_id_of(row).startswith("P-")
     ]
     cards, report = canonicalize(card_rows)
+    blocks = load_card_blocks()
 
     with conn:
         conn.execute("DELETE FROM card_printings")
@@ -61,14 +64,15 @@ def load_cards(conn: sqlite3.Connection, rows_by_source: dict[str, list[dict]]) 
         conn.executemany(
             """
             INSERT INTO cards (id, name, category, color, cost, power, counter, set_code,
-                               life, attribute, card_text, types_raw, has_errata)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                               life, attribute, card_text, types_raw, has_errata, block)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             ON CONFLICT (id) DO UPDATE SET
                 name = excluded.name, category = excluded.category, color = excluded.color,
                 cost = excluded.cost, power = excluded.power, counter = excluded.counter,
                 set_code = excluded.set_code, life = excluded.life,
                 attribute = excluded.attribute, card_text = excluded.card_text,
-                types_raw = excluded.types_raw, has_errata = excluded.has_errata
+                types_raw = excluded.types_raw, has_errata = excluded.has_errata,
+                block = excluded.block
             """,
             [
                 (
@@ -85,6 +89,7 @@ def load_cards(conn: sqlite3.Connection, rows_by_source: dict[str, list[dict]]) 
                     c.card_text,
                     c.types_raw,
                     int(c.has_errata),
+                    blocks.get(c.id),
                 )
                 for c in cards
             ],
@@ -98,6 +103,14 @@ def load_cards(conn: sqlite3.Connection, rows_by_source: dict[str, list[dict]]) 
             [(c.id, t) for c in cards for t in c.types],
         )
     return report
+
+
+def load_card_blocks() -> dict[str, str]:
+    """Card id -> official block icon, from card_blocks.json."""
+    data = json.loads(
+        files("op_tcg_evaluator.db").joinpath("card_blocks.json").read_text(encoding="utf-8")
+    )
+    return {card_id: block for block, ids in data["blocks"].items() for card_id in ids}
 
 
 def _raw(value):

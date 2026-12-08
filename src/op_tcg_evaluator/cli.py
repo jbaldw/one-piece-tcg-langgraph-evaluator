@@ -9,6 +9,7 @@ from op_tcg_evaluator.db import init_db
 from op_tcg_evaluator.db.optcgapi import cache_dir, fetch_all
 from op_tcg_evaluator.db.seed import seed_db
 from op_tcg_evaluator.deck_view import open_in_browser, write_deck_page
+from op_tcg_evaluator.formats import Format, Regulation
 from op_tcg_evaluator.graph import (
     EvaluatorState,
     GeneratorState,
@@ -25,6 +26,9 @@ app = typer.Typer(help="Evaluate One Piece TCG decklists.", no_args_is_help=True
 
 ShowOption = Annotated[
     bool, typer.Option("--show", help="Also write an HTML page of the deck's card images.")
+]
+FormatOption = Annotated[
+    Format, typer.Option("--format", help="Tournament format whose bans and blocks apply.")
 ]
 
 
@@ -54,9 +58,10 @@ def seed() -> None:
 @app.command()
 def evaluate(
     decklist_file: Annotated[Path, typer.Argument(exists=True, dir_okay=False, readable=True)],
+    format: FormatOption = Format.STANDARD,
 ) -> None:
     """Evaluate a decklist file (leader id on line 1, then '<qty>x<card id>' lines)."""
-    graph = build_graph()
+    graph = build_graph(cards=_lookup(format))
     result = EvaluatorState.model_validate(
         graph.invoke(EvaluatorState(raw_decklist=_read_decklist(decklist_file)))
     )
@@ -71,9 +76,10 @@ def evaluate(
 def generate(
     leader_id: Annotated[str, typer.Argument(help="Leader card ID, e.g. OP01-001.")],
     show: ShowOption = False,
+    format: FormatOption = Format.STANDARD,
 ) -> None:
     """Have Claude build a 50-card deck for a leader and print it as a decklist file."""
-    cards = _require_leader(leader_id)
+    cards = _require_leader(leader_id, format)
     graph = build_generator_graph(cards=cards)
     result = GeneratorState.model_validate(graph.invoke(GeneratorState(leader_id=leader_id)))
     if result.decklist is None:
@@ -90,9 +96,10 @@ def generate(
 def build(
     leader_id: Annotated[str, typer.Argument(help="Leader card ID, e.g. OP01-001.")],
     show: ShowOption = False,
+    format: FormatOption = Format.STANDARD,
 ) -> None:
     """Generate a deck for a leader, evaluate it, and print both as one JSON object."""
-    cards = _require_leader(leader_id)
+    cards = _require_leader(leader_id, format)
     graph = build_pipeline_graph(cards=cards)
     result = PipelineState.model_validate(graph.invoke(PipelineState(leader_id=leader_id)))
     if result.evaluation is None:
@@ -111,6 +118,7 @@ def build(
 @app.command("show")
 def show_command(
     decklist_file: Annotated[Path, typer.Argument(exists=True, dir_okay=False, readable=True)],
+    format: FormatOption = Format.STANDARD,
 ) -> None:
     """Write an HTML page of a decklist's card images and open it in your browser."""
     parsed = parse_decklist(EvaluatorState(raw_decklist=_read_decklist(decklist_file)))
@@ -120,7 +128,7 @@ def show_command(
         raise typer.Exit(code=1)
     leader_id, entries = parsed["leader_id"], parsed["entries"]
 
-    cards = CardLookup(get_settings().db_path)
+    cards = _lookup(format)
     known = cards.get_many([leader_id, *(cid for cid, _ in entries)])
     problem = leader_problem(leader_id, known)
     blocking = [problem] if problem else []
@@ -130,19 +138,24 @@ def show_command(
             typer.echo(f"error: {error}", err=True)
         raise typer.Exit(code=1)
     # A deck that breaks a rule (e.g. an off-color card) is still worth looking at.
-    for problem in check_deck_rules(leader_id, [cid for cid, _ in entries], cards):
+    for problem in check_deck_rules(leader_id, entries, cards):
         typer.echo(f"warning: {problem}", err=True)
     _show_deck(leader_id, entries, cards)
 
 
-def _require_leader(card_id: str) -> CardLookup:
+def _lookup(format: Format) -> CardLookup:
+    return CardLookup(get_settings().db_path, Regulation(format))
+
+
+def _require_leader(card_id: str, format: Format) -> CardLookup:
     # Checked before any graph runs so a typo or non-leader fails immediately instead of
     # costing an API call.
     if not re.fullmatch(CARD_ID_PATTERN, card_id):
         typer.echo(f"error: {card_id!r} is not a card ID like OP01-001", err=True)
         raise typer.Exit(code=1)
-    cards = CardLookup(get_settings().db_path)
-    problem = leader_problem(card_id, cards.get_many([card_id]))
+    cards = _lookup(format)
+    known = cards.get_many([card_id])
+    problem = leader_problem(card_id, known) or cards.regulation.card_problem(known[card_id])
     if problem:
         typer.echo(f"error: {problem}", err=True)
         raise typer.Exit(code=1)

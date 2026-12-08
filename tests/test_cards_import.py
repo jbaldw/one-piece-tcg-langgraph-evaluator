@@ -375,3 +375,13 @@ def test_shipped_overrides_load_and_fix_checked_cards():
         "Supernovas",
         "Barto Club",
     ]
+
+
+def test_seed_stores_official_blocks(tmp_path):
+    db = tmp_path / "test.db"
+    init_db(db)
+    rows = {"set": [_row("OP05-001"), _row("P-700", set_id="P")]}
+    with get_connection(db) as conn:
+        load_cards(conn, rows)
+        blocks = dict(conn.execute("SELECT id, block FROM cards"))
+    assert blocks == {"OP05-001": "2", "P-700": None}

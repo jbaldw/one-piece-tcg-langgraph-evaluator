@@ -29,6 +29,7 @@ class Card(BaseModel):
     card_text: str | None = None
     types: list[str] = Field(default_factory=list)
     has_errata: bool = False
+    block: str | None = None
 
     @property
     def colors(self) -> list[str]:

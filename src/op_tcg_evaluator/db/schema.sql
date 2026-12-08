@@ -12,7 +12,9 @@ CREATE TABLE IF NOT EXISTS cards (
     attribute  TEXT,
     card_text  TEXT,
     types_raw  TEXT,
-    has_errata INTEGER NOT NULL DEFAULT 0
+    has_errata INTEGER NOT NULL DEFAULT 0,
+    -- Official block icon ("1".."5", "X"); NULL when the card is not on the official list.
+    block      TEXT
 );
 
 -- Colors and types get their own tables so legality rules are plain joins, not LIKE matches.

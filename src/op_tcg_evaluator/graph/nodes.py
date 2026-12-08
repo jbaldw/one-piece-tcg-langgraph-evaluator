@@ -49,7 +49,7 @@ def parse_decklist(state: EvaluatorState) -> dict:
 
 
 def validate_deck(state: EvaluatorState, cards: CardLookup) -> dict:
-    errors = check_deck_rules(state.leader_id, [cid for cid, _ in state.entries], cards)
+    errors = check_deck_rules(state.leader_id, state.entries, cards)
     try:
         decklist = Decklist(
             leader_id=state.leader_id,
@@ -137,7 +137,10 @@ def format_leader(leader: Card) -> str:
 
 
 def build_generation_prompt(
-    state: GeneratorState, leader: Card | None = None, pool: list[Card] | None = None
+    state: GeneratorState,
+    leader: Card | None = None,
+    pool: list[Card] | None = None,
+    banned_pairs: list[tuple[str, str]] | None = None,
 ) -> str:
     prompt = (
         "You are an expert One Piece TCG deck builder. Build a competitive tournament deck "
@@ -160,7 +163,11 @@ def build_generation_prompt(
         prompt += (
             f"- Every card must share a color with the leader ({leader.color}). Choose only "
             "from the legal card pool below; any other card ID will be rejected.\n"
-            f"\n<card_pool>\n{_CARD_LINE_HEADER}\n"
+            + "".join(
+                f"- {a} and {b} are a banned pair: never include both.\n"
+                for a, b in banned_pairs or []
+            )
+            + f"\n<card_pool>\n{_CARD_LINE_HEADER}\n"
             + "\n".join(format_card_line(card) for card in pool)
             + "\n</card_pool>\n"
         )
@@ -178,12 +185,16 @@ def generate_deck(state: GeneratorState, cards: CardLookup) -> dict:
     if leader is not None and leader.category != CardCategory.LEADER:
         leader = None
     pool = cards.legal_pool(leader) if leader is not None else []
+    pool_ids = {c.id for c in pool}
+    pairs = [
+        (a, b) for a, b in cards.regulation.rules.banned_pairs if a in pool_ids and b in pool_ids
+    ]
     model = get_chat_model().with_structured_output(
         DeckDraft, method="json_schema", include_raw=True
     )
     # include_raw=True returns schema/validation failures as data instead of raising,
     # so they can be fed back to Claude on the next attempt.
-    result = model.invoke(build_generation_prompt(state, leader, pool))
+    result = model.invoke(build_generation_prompt(state, leader, pool, pairs))
     update = {"attempts": state.attempts + 1}
     if result["parsing_error"] is not None:
         return update | {"draft": None, "errors": describe_parsing_error(result["parsing_error"])}
@@ -215,7 +226,8 @@ def check_deck(state: GeneratorState, cards: CardLookup) -> dict:
         decklist = Decklist.model_validate(state.draft.model_dump())
     except ValidationError as exc:
         errors.extend(format_validation_errors(exc))
-    errors.extend(check_deck_rules(state.leader_id, [e.card_id for e in state.draft.cards], cards))
+    entries = [(e.card_id, e.quantity) for e in state.draft.cards]
+    errors.extend(check_deck_rules(state.leader_id, entries, cards))
 
     if errors:
         return {"errors": errors}

@@ -1,8 +1,10 @@
 from contextlib import closing
+from datetime import date
 
 import pytest
 
 from op_tcg_evaluator.db.connection import get_connection, init_db
+from op_tcg_evaluator.formats import Format, Regulation
 from op_tcg_evaluator.rules import CardLookup
 
 IMAGE_BASE = "https://optcgapi.com/media/static/Card_Images/"
@@ -25,9 +27,11 @@ def cards(tmp_path_factory) -> CardLookup:
     db = tmp_path_factory.mktemp("cards") / "cards.db"
     init_db(db)
     with closing(get_connection(db)) as conn, conn:
+        # Every card gets a Standard-legal block, so format rules only fail where a test
+        # sets them up to.
         conn.executemany(
-            "INSERT INTO cards (id, name, category, color, cost, power, counter, life) "
-            "VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+            "INSERT INTO cards (id, name, category, color, cost, power, counter, life, block) "
+            "VALUES (?, ?, ?, ?, ?, ?, ?, ?, '2')",
             _CARDS,
         )
         conn.executemany(
@@ -45,4 +49,4 @@ def cards(tmp_path_factory) -> CardLookup:
                 ("OP01-003_p1", "OP01-003", "set", f"{IMAGE_BASE}OP01-003_p1.jpg"),
             ],
         )
-    return CardLookup(db)
+    return CardLookup(db, Regulation(Format.STANDARD, date(2026, 12, 1)))

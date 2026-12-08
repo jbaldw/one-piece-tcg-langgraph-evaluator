@@ -5,6 +5,7 @@ from contextlib import closing
 from pathlib import Path
 
 from op_tcg_evaluator.db.connection import get_connection
+from op_tcg_evaluator.formats import Regulation
 from op_tcg_evaluator.models import Card, CardCategory
 
 _CARD_QUERY = """
@@ -17,13 +18,15 @@ _CARD_QUERY = """
 class CardLookup:
     # Opens a connection per query: LangGraph may run nodes on worker threads, and a
     # sqlite3 connection may only be used on the thread that created it.
-    def __init__(self, db_path: Path):
+    # The regulation travels with the lookup so every graph node checks the same format.
+    def __init__(self, db_path: Path, regulation: Regulation | None = None):
         if not db_path.exists():
             raise FileNotFoundError(
                 f"no card database at {db_path}; run `op-eval init-db`, `op-eval fetch-cards`, "
                 "and `op-eval seed`"
             )
         self.db_path = db_path
+        self.regulation = regulation or Regulation()
 
     def _query(self, where: str, params: Iterable) -> list[Card]:
         with closing(get_connection(self.db_path)) as conn:
@@ -57,13 +60,21 @@ class CardLookup:
         return urls
 
     def legal_pool(self, leader: Card) -> list[Card]:
-        """Every non-Leader card whose color is one of the leader's colors."""
+        """Every non-Leader card that shares a leader color and is legal in the format.
+
+        Cards banned in a pair with the leader are left out too; pairs of two deck cards
+        are left to check_deck_rules, since either card alone is fine.
+        """
         colors = leader.colors
-        return self._query(
+        cards = self._query(
             "c.category != 'Leader' AND c.id IN (SELECT card_id FROM card_colors "
             f"WHERE color IN ({', '.join('?' * len(colors))}))",
             colors,
         )
+        excluded = self.regulation.banned_with(leader.id)
+        return [
+            c for c in cards if c.id not in excluded and self.regulation.card_problem(c) is None
+        ]
 
 
 def _to_card(row: dict) -> Card:
@@ -80,15 +91,24 @@ def leader_problem(leader_id: str, cards: dict[str, Card]) -> str | None:
     return None
 
 
-def check_deck_rules(leader_id: str, card_ids: Iterable[str], lookup: CardLookup) -> list[str]:
-    """Return one error per rule broken, worded so Claude can fix the deck from it."""
-    card_ids = list(card_ids)
+def check_deck_rules(
+    leader_id: str, entries: Iterable[tuple[str, int]], lookup: CardLookup
+) -> list[str]:
+    """Return one error per rule broken, worded so Claude can fix the deck from it.
+
+    `entries` are (card id, quantity) pairs for the main deck.
+    """
+    entries = list(entries)
+    card_ids = [card_id for card_id, _ in entries]
     cards = lookup.get_many([leader_id, *card_ids])
+    regulation = lookup.regulation
     errors = []
     problem = leader_problem(leader_id, cards)
     if problem:
         errors.append(problem)
     leader = None if problem else cards[leader_id]
+    if leader is not None and (problem := regulation.card_problem(leader)):
+        errors.append(problem)
 
     for card_id in dict.fromkeys(card_ids):
         card = cards.get(card_id)
@@ -101,4 +121,8 @@ def check_deck_rules(leader_id: str, card_ids: Iterable[str], lookup: CardLookup
                 f"{card_id} ({card.name}) is {card.color}, but leader {leader.id} "
                 f"({leader.name}) is {leader.color}"
             )
+        elif problem := regulation.card_problem(card):
+            errors.append(problem)
+    errors.extend(regulation.pair_problems([leader_id, *card_ids]))
+    errors.extend(regulation.copy_problems(entries))
     return errors
