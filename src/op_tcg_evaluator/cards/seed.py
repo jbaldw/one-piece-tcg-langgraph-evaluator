@@ -5,9 +5,9 @@ import sys
 from importlib.resources import files
 from pathlib import Path
 
-from op_tcg_evaluator.db.connection import get_connection, init_db
-from op_tcg_evaluator.db.normalize import VOTE_ONLY, ImportReport, canonicalize, card_id_of
-from op_tcg_evaluator.db.optcgapi import PROMO_SOURCE, cache_dir, load_cached
+from op_tcg_evaluator.cards.connection import get_connection, init_db
+from op_tcg_evaluator.cards.normalize import VOTE_ONLY, ImportReport, canonicalize, card_id_of
+from op_tcg_evaluator.cards.optcgapi import PROMO_SOURCE, cache_dir, load_cached
 
 _PRINTING_COLUMNS = {
     "image_id": "card_image_id",
@@ -108,7 +108,7 @@ def load_cards(conn: sqlite3.Connection, rows_by_source: dict[str, list[dict]]) 
 def load_card_blocks() -> dict[str, str]:
     """Card id -> official block icon, from card_blocks.json."""
     data = json.loads(
-        files("op_tcg_evaluator.db").joinpath("card_blocks.json").read_text(encoding="utf-8")
+        files("op_tcg_evaluator.cards").joinpath("card_blocks.json").read_text(encoding="utf-8")
     )
     return {card_id: block for block, ids in data["blocks"].items() for card_id in ids}
 

@@ -3,16 +3,18 @@ from datetime import date
 
 import pytest
 
-from op_tcg_evaluator.db.connection import get_connection, init_db
+from op_tcg_evaluator.cards.connection import get_connection, init_db
+from op_tcg_evaluator.cards.store import CardStore
+from op_tcg_evaluator.deck import Deck
 from op_tcg_evaluator.formats import Format, Regulation
-from op_tcg_evaluator.rules import CardLookup
 
 IMAGE_BASE = "https://optcgapi.com/media/static/Card_Images/"
+LEADER = "OP01-001"
 
 # Red leader OP01-001 with legal Red characters OP01-002..OP01-020, plus an off-color
 # character and a second (Green) leader to trip the rules.
 _CARDS = [
-    ("OP01-001", "Roronoa Zoro", "Leader", "Red", None, 5000, None, 5),
+    (LEADER, "Roronoa Zoro", "Leader", "Red", None, 5000, None, 5),
     *[
         (f"OP01-{i:03d}", f"Red Card {i}", "Character", "Red", 2, 3000, 1000, None)
         for i in range(2, 21)
@@ -23,7 +25,7 @@ _CARDS = [
 
 
 @pytest.fixture(scope="session")
-def cards(tmp_path_factory) -> CardLookup:
+def card_store(tmp_path_factory) -> CardStore:
     db = tmp_path_factory.mktemp("cards") / "cards.db"
     init_db(db)
     with closing(get_connection(db)) as conn, conn:
@@ -49,4 +51,18 @@ def cards(tmp_path_factory) -> CardLookup:
                 ("OP01-003_p1", "OP01-003", "set", f"{IMAGE_BASE}OP01-003_p1.jpg"),
             ],
         )
-    return CardLookup(db, Regulation(Format.STANDARD, date(2026, 12, 1)))
+    return CardStore(db)
+
+
+@pytest.fixture(scope="session")
+def regulation() -> Regulation:
+    return Regulation(Format.STANDARD, date(2026, 12, 1))
+
+
+def make_deck(*entries: tuple[str, int], leader: str = LEADER) -> Deck:
+    return Deck(leader_id=leader, cards=[{"card_id": c, "quantity": q} for c, q in entries])
+
+
+# 12 x 4 + 2 = 50 legal Red cards.
+LEGAL_ENTRIES = [(f"OP01-{i:03d}", 4) for i in range(2, 14)] + [("OP01-014", 2)]
+LEGAL_DECK = make_deck(*LEGAL_ENTRIES)

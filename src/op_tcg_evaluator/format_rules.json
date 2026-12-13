@@ -1,5 +1,5 @@
 {
-  "_comment": "English (NA/EU/OC/LATAM/ME) tournament rules, maintained by hand from the official pages in _sources. Card blocks themselves come from db/card_blocks.json.",
+  "_comment": "English (NA/EU/OC/LATAM/ME) tournament rules, maintained by hand from the official pages in _sources. Card blocks themselves come from cards/card_blocks.json.",
   "_sources": {
     "banned": "https://en.onepiece-cardgame.com/news/restriction.html (effective 2026-11-27, read 2026-11-28)",
     "formats": "https://en.onepiece-cardgame.com/topics/013.php (Block Number System, read 2026-11-28)",

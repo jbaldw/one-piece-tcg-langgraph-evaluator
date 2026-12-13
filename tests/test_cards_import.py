@@ -1,5 +1,5 @@
-from op_tcg_evaluator.db.connection import get_connection, init_db
-from op_tcg_evaluator.db.normalize import (
+from op_tcg_evaluator.cards.connection import get_connection, init_db
+from op_tcg_evaluator.cards.normalize import (
     TypeOverrides,
     build_type_vocab,
     canonicalize,
@@ -8,7 +8,7 @@ from op_tcg_evaluator.db.normalize import (
     parse_colors,
     split_types,
 )
-from op_tcg_evaluator.db.seed import load_cards
+from op_tcg_evaluator.cards.seed import load_cards
 
 
 def _row(card_id, image_id=None, set_id=None, **overrides):

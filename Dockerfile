@@ -14,7 +14,6 @@ RUN uv sync --frozen --no-dev --no-install-project
 
 COPY README.md ./
 COPY src/ src/
-COPY scripts/ scripts/
 RUN uv sync --frozen --no-dev
 
 ENTRYPOINT ["uv", "run", "--no-sync", "op-eval"]

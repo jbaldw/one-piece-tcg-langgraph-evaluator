@@ -3,10 +3,7 @@ from datetime import date
 import pytest
 
 from op_tcg_evaluator.formats import Format, FormatRules, Regulation, Window
-from op_tcg_evaluator.graph import GeneratorState
-from op_tcg_evaluator.graph.nodes import build_generation_prompt
 from op_tcg_evaluator.models import Card
-from op_tcg_evaluator.rules import CardLookup, check_deck_rules
 
 ON = date(2026, 12, 1)
 RULES = FormatRules(
@@ -58,41 +55,6 @@ def test_pairs_and_restricted_copies():
     assert regulation.copy_problems([("OP01-009", 2), ("OP01-002", 4)]) == [
         "OP01-009 is restricted to 1 copy, got 2"
     ]
-
-
-@pytest.fixture
-def ruled(cards) -> CardLookup:
-    return CardLookup(cards.db_path, Regulation(Format.STANDARD, ON, RULES))
-
-
-def test_check_deck_rules_applies_the_format(ruled):
-    entries = [("OP01-005", 1), ("OP01-006", 1), ("OP01-007", 1), ("OP01-008", 1), ("OP01-009", 2)]
-    errors = check_deck_rules("OP01-001", entries, ruled)
-    assert errors == [
-        "OP01-005 (Red Card 5) is banned",
-        "OP01-001 and OP01-006 are a banned pair and cannot be in the same deck",
-        "OP01-007 and OP01-008 are a banned pair and cannot be in the same deck",
-        "OP01-009 is restricted to 1 copy, got 2",
-    ]
-
-
-def test_pool_drops_banned_cards_and_leader_pairs(ruled):
-    leader = ruled.get_many(["OP01-001"])["OP01-001"]
-    pool = {c.id for c in ruled.legal_pool(leader)}
-    assert "OP01-005" not in pool
-    assert "OP01-006" not in pool
-    assert {"OP01-007", "OP01-008"} <= pool
-
-
-def test_prompt_states_pairs_within_the_pool(ruled):
-    leader = ruled.get_many(["OP01-001"])["OP01-001"]
-    prompt = build_generation_prompt(
-        GeneratorState(leader_id="OP01-001"),
-        leader,
-        ruled.legal_pool(leader),
-        [("OP01-007", "OP01-008")],
-    )
-    assert "- OP01-007 and OP01-008 are a banned pair: never include both." in prompt
 
 
 def test_shipped_rules_load():

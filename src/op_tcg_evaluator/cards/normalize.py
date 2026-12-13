@@ -15,8 +15,8 @@ from importlib.resources import files
 from op_tcg_evaluator.models import CardCategory
 
 COLORS = ("Red", "Green", "Blue", "Purple", "Black", "Yellow")
-ATTRIBUTES = ("Slash", "Strike", "Special", "Wisdom", "Ranged")
-_MISSING = {"", "NULL", "N/A", "?", "-"}
+ATTRIBUTES = ("Slash", "Strike", "Special", "Wisdom", "Ranged", "?")
+_MISSING = {"", "NULL", "N/A", "-"}
 _INVALID = object()
 
 # Variant suffixes optcgapi copies from TCGPlayer listings, e.g. "Roronoa Zoro (001) (Parallel)".
@@ -346,7 +346,9 @@ class TypeOverrides:
     @classmethod
     def load(cls) -> "TypeOverrides":
         data = json.loads(
-            files("op_tcg_evaluator.db").joinpath("type_overrides.json").read_text(encoding="utf-8")
+            files("op_tcg_evaluator.cards")
+            .joinpath("type_overrides.json")
+            .read_text(encoding="utf-8")
         )
         return cls(
             splits=data["splits"],

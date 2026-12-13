@@ -1,7 +1,7 @@
 """Tournament legality: bans, banned pairs, restricted cards, and block rotation.
 
 The rules come from format_rules.json, maintained by hand from the official pages it
-cites. A card's block comes from the database (see db/card_blocks.json).
+cites. A card's block comes from the database (see cards/card_blocks.json).
 """
 
 import json
