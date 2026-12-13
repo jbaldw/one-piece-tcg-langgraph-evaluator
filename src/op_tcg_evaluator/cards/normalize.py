@@ -15,8 +15,8 @@ from importlib.resources import files
 from op_tcg_evaluator.models import CardCategory
 
 COLORS = ("Red", "Green", "Blue", "Purple", "Black", "Yellow")
-ATTRIBUTES = ("Slash", "Strike", "Special", "Wisdom", "Ranged")
-_MISSING = {"", "NULL", "N/A", "?", "-"}
+ATTRIBUTES = ("Slash", "Strike", "Special", "Wisdom", "Ranged", "?")
+_MISSING = {"", "NULL", "N/A", "-"}
 _INVALID = object()
 
 # Variant suffixes optcgapi copies from TCGPlayer listings, e.g. "Roronoa Zoro (001) (Parallel)".
@@ -25,8 +25,19 @@ _VARIANT_TAG = re.compile(
     r"\s*\((?:\d{3}|[A-Z0-9]+-\d{3}|SPR?|TR"
     r"|[^)]*\b(?:Art|Parallel|Foil|Reprint|Manga|Topper|Pack|Poster|Leader)\b[^)]*)\)"
 )
+# Event and finish tags, e.g. "(Offline Regional 2024 Vol. 2) [Winner]" or "(Gold Stamped)".
+# Disambiguations never contain a digit in the 2026-11-28 data, so a digit marks a tag.
+_EVENT_TAG = re.compile(
+    r"\s*(?:\[(?:Winner|Finalist|Participant|Serial Number)\]"
+    r"|\((?=[^)]*(?:\d|Gold|Silver|Stamped|Signature|Film|Collection|Pre-Release|Promo"
+    r"|Binder|Championship|Winner|Tournament|Kentaro Yabuki))[^)]*\))"
+)
+# "Jinbe - EB04-015" and "Jack - Two Legends": listing suffixes after a spaced dash.
+_LISTING_SUFFIX = re.compile(r"\s+-\s*(?:[A-Z]+\d*-\d{2,3}|Two Legends)\b")
 _PRINTING_SUFFIX = re.compile(r"_[a-z]\d+$")
 _TYPE_IN_TEXT = re.compile(r"\{([^}]+)\}")
+# Older printings name types as "Straw Hat Crew" type or [FILM] type instead of {Type}.
+_NAMED_TYPE_IN_TEXT = re.compile(r'"([^"]+)" type|\[([^\[\]]+)\] type')
 
 
 def card_id_of(row: dict) -> str:
@@ -37,7 +48,9 @@ def card_id_of(row: dict) -> str:
 def clean_name(name: str | None) -> str | None:
     if name is None:
         return None
-    return _VARIANT_TAG.sub("", name).strip() or None
+    for tag in (_VARIANT_TAG, _EVENT_TAG, _LISTING_SUFFIX):
+        name = tag.sub("", name)
+    return name.strip() or None
 
 
 def _missing(value) -> bool:
@@ -90,6 +103,65 @@ def parse_text(value):
     return None if _missing(value) else value.strip()
 
 
+# Official spellings, each checked on https://en.onepiece-cardgame.com/cardlist/ on
+# 2026-11-28 (OP01-002, OP16-080, OP17-027, OP06-007, EB01-021, EB01-036). Variants are
+# matched by _keyword_key, so "[Activate:Main]" and "[Rush Character]" find their entry.
+_KEYWORDS = (
+    "Activate: Main",
+    "End of Your Turn",
+    "On Play",
+    "On K.O.",
+    "On Your Opponent's Attack",
+    "Rush: Character",
+)
+# Printed as "[DON!! x1]" (OP16-027, OP14-041); the source also has "X1", "x1" with no
+# space, and "×1" (U+00D7).
+_DON_KEYWORD = re.compile(r"DON!!\s*[xX×]\s*(\d+)")
+_BRACKETED = re.compile(r"\[([^\[\]]+)\]")
+
+
+def _keyword_key(text: str) -> str:
+    return re.sub(r"[\s:.]", "", text).lower()
+
+
+_KEYWORDS_BY_KEY = {_keyword_key(k): k for k in _KEYWORDS}
+
+
+def normalize_keywords(text: str) -> str:
+    """Rewrite bracketed keywords to their official spelling; other brackets are untouched."""
+
+    def fix(match: re.Match) -> str:
+        inner = match[1]
+        don = _DON_KEYWORD.fullmatch(inner.strip())
+        if don:
+            return f"[DON!! x{don[1]}]"
+        return f"[{_KEYWORDS_BY_KEY.get(_keyword_key(inner), inner)}]"
+
+    return _BRACKETED.sub(fix, text)
+
+
+_ERRATA_MARKER = "This card has been officially errata'd."
+# Reprints in later products append a note about print differences, always at the end.
+_REPRINT_DISCLAIMER = re.compile(
+    r"\s*Disclaimer: This card (?:is a reprint|was reprinted)\b.*\Z", re.IGNORECASE | re.DOTALL
+)
+
+
+def has_errata_marker(row: dict) -> bool:
+    text = row.get("card_text")
+    return isinstance(text, str) and _ERRATA_MARKER in text
+
+
+def parse_card_text(value):
+    # The marker and disclaimer are optcgapi notes, not rules text; the marker is kept
+    # as CanonicalCard.has_errata instead.
+    text = parse_text(value)
+    if text is None:
+        return None
+    text = _REPRINT_DISCLAIMER.sub("", text.replace(_ERRATA_MARKER, "")).strip()
+    return normalize_keywords(text) or None
+
+
 def parse_sub_types(value):
     # Like the attribute, Imu's printed type is "?".
     if isinstance(value, str) and value.strip() == "?":
@@ -108,7 +180,7 @@ _FIELDS = {
     "counter": ("counter_amount", parse_int),
     "life": ("life", parse_int),
     "attribute": ("attribute", parse_attribute),
-    "card_text": ("card_text", parse_text),
+    "card_text": ("card_text", parse_card_text),
     "types_raw": ("sub_types", parse_sub_types),
 }
 _REQUIRED = ("name", "category", "colors")
@@ -129,6 +201,7 @@ class CanonicalCard:
     types_raw: str | None
     types: list[str]
     set_code: str
+    has_errata: bool = False
 
 
 @dataclass
@@ -184,13 +257,20 @@ def _is_clean(row: dict) -> bool:
     return all(parser(row.get(key)) is not _INVALID for key, parser in _FIELDS.values())
 
 
+# Set on a row whose values may only count toward the majority, never win as the base
+# printing. The promo endpoint's own P-xxx rows are wrong where checked: P-055 lists a 0
+# counter and P-030 older text, while the other printings and the official site agree.
+VOTE_ONLY = "_vote_only"
+
+
 def _preference_tiers(card_id: str, rows: list[dict]) -> list[list[dict]]:
     # A printing with any unparseable field is likely a shifted row, so none of its
     # values outrank a clean printing's, even if it is the base printing.
     clean = [r for r in rows if _is_clean(r)]
+    trusted = [r for r in clean if not r.get(VOTE_ONLY)]
     return [
-        [r for r in clean if _is_base_printing(card_id, r)],
-        [r for r in clean if r.get("card_image_id") == card_id],
+        [r for r in trusted if _is_base_printing(card_id, r)],
+        [r for r in trusted if r.get("card_image_id") == card_id],
         clean,
         rows,
     ]
@@ -201,8 +281,13 @@ def _choose(card_id: str, name: str, rows: list[dict], report: ImportReport):
     parsed = [(r, parser(r.get(raw_key))) for r in rows]
     valid = [v for _, v in parsed if v is not None and v is not _INVALID]
 
+    tiers = _preference_tiers(card_id, rows)
+    if name == "card_text":
+        # An errata-marked printing carries the current wording, wherever it was printed.
+        tiers = [[r for r in tier if has_errata_marker(r)] for tier in tiers] + tiers
+
     chosen = None
-    for tier in _preference_tiers(card_id, rows):
+    for tier in tiers:
         tier_ids = {id(r) for r in tier}
         values = [v for r, v in parsed if id(r) in tier_ids and v is not None and v is not _INVALID]
         if values:
@@ -252,13 +337,25 @@ class TypeOverrides:
 
     splits: dict[str, list[str]] = field(default_factory=dict)
     aliases: dict[str, str] = field(default_factory=dict)
+    # Types checked against the official card list, mapped to the card checked.
+    confirmed: dict[str, str] = field(default_factory=dict)
+    # Card id -> its types, for cards whose raw sub_types string is wrong for that card
+    # but right for others that share it.
+    cards: dict[str, list[str]] = field(default_factory=dict)
 
     @classmethod
     def load(cls) -> "TypeOverrides":
         data = json.loads(
-            files("op_tcg_evaluator.db").joinpath("type_overrides.json").read_text(encoding="utf-8")
+            files("op_tcg_evaluator.cards")
+            .joinpath("type_overrides.json")
+            .read_text(encoding="utf-8")
         )
-        return cls(splits=data["splits"], aliases=data["aliases"])
+        return cls(
+            splits=data["splits"],
+            aliases=data["aliases"],
+            confirmed=data["confirmed"],
+            cards=data["cards"],
+        )
 
 
 def build_type_vocab(
@@ -266,14 +363,19 @@ def build_type_vocab(
 ) -> tuple[set[str], set[str]]:
     """Return (vocabulary, types that were inferred rather than seen delimited).
 
-    Types are confirmed by "/"-separated sub_types rows, by {Type} references in card
-    text, and by the overrides file. The rest are inferred shortest-string-first, so
-    "Celestial Dragons" is learned whole before "Celestial Dragons Five Elders" is split
-    against it.
+    Types are confirmed by "/"-separated sub_types rows, by {Type}, "Type" type, and
+    [Type] type references in card text, and by the overrides file. The rest are
+    inferred shortest-string-first, so "Celestial Dragons" is learned whole before
+    "Celestial Dragons Five Elders" is split against it.
     """
     overrides = overrides or TypeOverrides()
     vocab = {p.strip() for s in sub_types if "/" in s for p in s.split("/") if p.strip()}
     vocab |= {m.strip() for t in card_texts for m in _TYPE_IN_TEXT.findall(t)}
+    vocab |= {
+        m.strip() for t in card_texts for pair in _NAMED_TYPE_IN_TEXT.findall(t) for m in pair if m
+    }
+    vocab |= set(overrides.confirmed)
+    vocab |= {t for types in overrides.cards.values() for t in types}
     vocab |= {t for types in overrides.splits.values() for t in types}
     vocab |= set(overrides.aliases)
     guessed: set[str] = set()
@@ -318,7 +420,9 @@ def canonicalize(
         [
             t
             for r in rows
-            if (t := parse_sub_types(r.get("sub_types"))) is not None and t is not _INVALID
+            if card_id_of(r) not in overrides.cards
+            and (t := parse_sub_types(r.get("sub_types"))) is not None
+            and t is not _INVALID
         ],
         [r["card_text"] for r in rows if not _missing(r.get("card_text"))],
         overrides,
@@ -336,8 +440,10 @@ def canonicalize(
         cards.append(
             CanonicalCard(
                 id=card_id,
-                types=split_types(values["types_raw"], vocab, overrides),
+                types=overrides.cards.get(card_id)
+                or split_types(values["types_raw"], vocab, overrides),
                 set_code=card_id.split("-")[0],
+                has_errata=any(has_errata_marker(r) for r in by_id[card_id]),
                 **values,
             )
         )

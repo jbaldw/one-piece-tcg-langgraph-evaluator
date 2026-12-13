@@ -1,30 +1,19 @@
 from pydantic import BaseModel, Field
 
-from op_tcg_evaluator.models import DeckDraft, Decklist, EvaluationResult
+from op_tcg_evaluator.deck import Deck
+from op_tcg_evaluator.models import EvaluationResult
 
 
-class EvaluatorState(BaseModel):
-    raw_decklist: str
-    # Unvalidated parse output; LangGraph re-validates state, so a Decklist can't hold it.
-    leader_id: str | None = None
-    entries: list[tuple[str, int]] = Field(default_factory=list)
-    decklist: Decklist | None = None
-    errors: list[str] = Field(default_factory=list)
-    evaluation: EvaluationResult | None = None
+class DeckState(BaseModel):
+    """Everything one run knows. Later phases (simulation, refinement) add their fields here."""
 
-
-class GeneratorState(BaseModel):
     leader_id: str
+    # The latest candidate: read from a file, or Claude's latest reply. None when that reply
+    # didn't fit the Deck schema.
+    deck: Deck | None = None
+    # Claude's generation attempts so far; 0 means the deck came from a file.
     attempts: int = 0
-    # Latest reply from Claude; None when the reply didn't match the DeckDraft schema.
-    draft: DeckDraft | None = None
+    # Problems with the leader or the latest deck. Empty after a check means it's legal.
     errors: list[str] = Field(default_factory=list)
-    decklist: Decklist | None = None
-
-
-class PipelineState(BaseModel):
-    leader_id: str
-    generation_attempts: int = 0
-    decklist: Decklist | None = None
-    errors: list[str] = Field(default_factory=list)
+    skip_evaluation: bool = False
     evaluation: EvaluationResult | None = None

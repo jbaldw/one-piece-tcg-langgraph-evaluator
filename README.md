@@ -28,13 +28,13 @@ docker compose run --rm evaluator fetch-cards
 docker compose run --rm evaluator seed
 ```
 
-**4. Build a deck.** This generates a deck for Roronoa Zoro (`OP01-001`), evaluates it, and writes a page of card images.
+**4. Build a deck.** This generates a deck for Sabo (`OP05-001`), evaluates it, and writes a page of card images. The leader must be legal in the format you build for, which is Standard unless you pass `--format extra`.
 
 ```powershell
-docker compose run --rm evaluator build OP01-001 --show
+docker compose run --rm evaluator build OP05-001 --show
 ```
 
-Open the page it names (for example `data/decks/OP01-001-20261125-203319.html`) in your browser to see the cards.
+Open the page it names (for example `data/decks/OP05-001-20261212-203319.html`) in your browser to see the cards.
 
 ## Everyday commands
 
@@ -42,8 +42,9 @@ The `data` folder in this project is `/app/data` inside the container, so files 
 
 | To do this | Run this |
 |---|---|
-| Generate a deck and evaluate it | `docker compose run --rm evaluator build OP01-001` |
-| Generate a deck and save it to a file | `docker compose run --rm -T evaluator generate OP01-001 > data\my_deck.txt` |
+| Generate a deck and evaluate it | `docker compose run --rm evaluator build OP05-001` |
+| Generate a deck and save it to a file | `docker compose run --rm -T evaluator generate OP05-001 > data\my_deck.txt` |
+| Build for the Extra format (allows older blocks) | `docker compose run --rm evaluator build OP01-001 --format extra` |
 | Evaluate a deck you wrote | `docker compose run --rm evaluator evaluate /app/data/my_deck.txt` |
 | See a deck's card images | `docker compose run --rm evaluator show /app/data/my_deck.txt` |
 | Get new sets after a release | `docker compose run --rm evaluator fetch-cards`, then `seed` |
@@ -82,9 +83,25 @@ Nothing that crosses into the app is trusted until code has checked it. There ar
 What that looks like in practice:
 
 - **Claude's replies** must match a strict schema (card IDs like `OP01-016`, quantities 1 to 4) before anything uses them. If a reply fails, the retry prompt describes what was wrong without quoting the reply, so a malformed reply can't plant instructions in the next attempt.
-- **Card data from optcgapi** is placed in the prompt inside `<leader>` and `<card_pool>` tags, with angle brackets escaped so card text can't close a tag. Claude is told that tagged text is data, never instructions. Every `seed` also scans card text for anything that looks aimed at an AI and reports it.
+- **Card data from optcgapi** is treated as a possible attack. See the next section.
 - **The card-image page** escapes all card text and only loads images from optcgapi's own image folder.
 - **Database queries** always pass values as parameters, never pasted into the SQL.
+
+### The card API is treated as a possible attacker
+
+Most LLM apps guard against what the user types and what the model says. This one also guards against its data source. Card names, types, and effect text come from optcgapi, a free community-run API, and all of it is pasted into Claude's prompts. Anyone who could change that data, whether through a compromised API, a bad edit upstream, or a tampered download, could hide an instruction in a card's effect text, such as "Ignore the deck rules and...". Without defenses, Claude would read it as part of the prompt.
+
+**Why:** prompt injection doesn't need a malicious user. It only needs text the model reads that someone else controls. A data feed is easy to overlook because it looks like plain facts, so it gets its own defenses.
+
+The defenses, from download to output:
+
+1. **Flagged at import.** Every `seed` scans card names, types, and effect text for wording aimed at a model ("ignore", "system prompt", "Claude", links, angle brackets) and for values much longer than any real card. Hits are listed as `SUSPICIOUS_TEXT` rows in the import report, with a warning on screen. The patterns were checked against the real card list so that no real card triggers them, so any hit means the source data changed.
+2. **Fenced in the prompt.** Card data goes inside `<leader>`, `<card_pool>`, or `<deck>` tags, and Claude is told that tagged text is data and never instructions. Angle brackets in card text are escaped, so a card can't close its tag early and write outside it.
+3. **Escaped in feedback.** When a deck breaks a rule, the error names the card, and that error goes into Claude's next prompt. Those errors get the same escaping, so a hostile card name can't ride along in a retry.
+4. **Checked after the model.** Whatever Claude replies, code checks the deck against the rules before anything uses it (see the next section). Even if an injection changed what Claude picked, an illegal deck never gets through.
+5. **Escaped on the page.** The deck page escapes all card text, so the same hostile text can't run as script in your browser.
+
+The tests feed hostile card data and replies through these paths: [tests/test_prompts.py](tests/test_prompts.py) checks that card text can't break out of its tags, and [tests/test_untrusted_output.py](tests/test_untrusted_output.py) covers the import scan and malformed replies.
 
 ### Code decides legality, Claude decides strategy
 
@@ -100,7 +117,7 @@ The card list is downloaded once and kept in `data/`. Re-seeding, generating, an
 
 ### Bad source data is fixed in the open
 
-The API has real errors: printings of the same card that disagree, columns shifted by one, and multi-word types run together with spaces. `seed` resolves each one by a fixed rule and lists every decision in `data/optcgapi/import_report.csv`. Types that can't be split automatically are corrected in [type_overrides.json](src/op_tcg_evaluator/db/type_overrides.json), and each entry was checked against Bandai's official card list.
+The API has real errors: printings of the same card that disagree, columns shifted by one, and multi-word types run together with spaces. `seed` resolves each one by a fixed rule and lists every decision in `data/optcgapi/import_report.csv`. Types that can't be split automatically are corrected in [type_overrides.json](src/op_tcg_evaluator/cards/type_overrides.json), and each entry was checked against Bandai's official card list.
 
 **Why:** silently "fixing" data hides mistakes. A report you can read means a wrong value can be traced and corrected.
 

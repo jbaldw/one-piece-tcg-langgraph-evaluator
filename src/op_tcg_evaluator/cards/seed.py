@@ -1,11 +1,13 @@
 import csv
+import json
 import sqlite3
 import sys
+from importlib.resources import files
 from pathlib import Path
 
-from op_tcg_evaluator.db.connection import get_connection, init_db
-from op_tcg_evaluator.db.normalize import ImportReport, canonicalize, card_id_of
-from op_tcg_evaluator.db.optcgapi import cache_dir, load_cached
+from op_tcg_evaluator.cards.connection import get_connection, init_db
+from op_tcg_evaluator.cards.normalize import VOTE_ONLY, ImportReport, canonicalize, card_id_of
+from op_tcg_evaluator.cards.optcgapi import PROMO_SOURCE, cache_dir, load_cached
 
 _PRINTING_COLUMNS = {
     "image_id": "card_image_id",
@@ -31,8 +33,16 @@ _PRINTING_COLUMNS = {
 
 def load_cards(conn: sqlite3.Connection, rows_by_source: dict[str, list[dict]]) -> ImportReport:
     """Replace all card data with the given optcgapi rows, in one transaction."""
-    all_rows = [row for rows in rows_by_source.values() for row in rows]
-    cards, report = canonicalize(all_rows)
+    # The promo endpoint also re-lists set cards with set ids like "OP01", which pass as
+    # base printings and outvote the real ones, so it only supplies P- cards.
+    card_rows = [
+        row if source != PROMO_SOURCE else {**row, VOTE_ONLY: True}
+        for source, rows in rows_by_source.items()
+        for row in rows
+        if source != PROMO_SOURCE or card_id_of(row).startswith("P-")
+    ]
+    cards, report = canonicalize(card_rows)
+    blocks = load_card_blocks()
 
     with conn:
         conn.execute("DELETE FROM card_printings")
@@ -54,14 +64,15 @@ def load_cards(conn: sqlite3.Connection, rows_by_source: dict[str, list[dict]]) 
         conn.executemany(
             """
             INSERT INTO cards (id, name, category, color, cost, power, counter, set_code,
-                               life, attribute, card_text, types_raw)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                               life, attribute, card_text, types_raw, has_errata, block)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             ON CONFLICT (id) DO UPDATE SET
                 name = excluded.name, category = excluded.category, color = excluded.color,
                 cost = excluded.cost, power = excluded.power, counter = excluded.counter,
                 set_code = excluded.set_code, life = excluded.life,
                 attribute = excluded.attribute, card_text = excluded.card_text,
-                types_raw = excluded.types_raw
+                types_raw = excluded.types_raw, has_errata = excluded.has_errata,
+                block = excluded.block
             """,
             [
                 (
@@ -77,6 +88,8 @@ def load_cards(conn: sqlite3.Connection, rows_by_source: dict[str, list[dict]]) 
                     c.attribute,
                     c.card_text,
                     c.types_raw,
+                    int(c.has_errata),
+                    blocks.get(c.id),
                 )
                 for c in cards
             ],
@@ -90,6 +103,14 @@ def load_cards(conn: sqlite3.Connection, rows_by_source: dict[str, list[dict]]) 
             [(c.id, t) for c in cards for t in c.types],
         )
     return report
+
+
+def load_card_blocks() -> dict[str, str]:
+    """Card id -> official block icon, from card_blocks.json."""
+    data = json.loads(
+        files("op_tcg_evaluator.cards").joinpath("card_blocks.json").read_text(encoding="utf-8")
+    )
+    return {card_id: block for block, ids in data["blocks"].items() for card_id in ids}
 
 
 def _raw(value):

@@ -11,12 +11,14 @@ from pathlib import Path
 BASE_URL = "https://optcgapi.com/api"
 
 # Maps the cache file stem (also stored as card_printings.source) to its endpoint.
-# /api/allPromoCards/ is listed in the docs but returned 404 as of 2026-11-25; promo IDs
-# (P-xxx) that were reprinted in sets still arrive through allSetCards.
+# The docs link to /api/allPromoCards/, which returns 404; the endpoint they describe is
+# /api/allPromos/ (checked 2026-11-28).
 ENDPOINTS = {
     "set": "allSetCards",
     "starter": "allSTCards",
+    "promo": "allPromos",
 }
+PROMO_SOURCE = "promo"
 
 USER_AGENT = "op-tcg-evaluator"
 

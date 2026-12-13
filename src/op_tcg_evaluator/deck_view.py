@@ -6,8 +6,9 @@ from datetime import datetime
 from html import escape
 from pathlib import Path
 
+from op_tcg_evaluator.cards.store import CardStore
+from op_tcg_evaluator.deck import Deck
 from op_tcg_evaluator.models import Card, CardCategory, EvaluationResult
-from op_tcg_evaluator.rules import CardLookup
 
 # Image URLs come from third-party data, so only optcgapi's own image path is linked.
 ALLOWED_IMAGE_PREFIX = "https://optcgapi.com/media/"
@@ -230,18 +231,19 @@ def render_deck_html(
 
 
 def write_deck_page(
-    leader_id: str,
-    entries: list[tuple[str, int]],
-    lookup: CardLookup,
+    deck: Deck,
+    card_store: CardStore,
     out_dir: Path,
     evaluation: EvaluationResult | None = None,
 ) -> Path:
     """Write the page for a deck whose card IDs are already known to be in the database."""
-    ids = [leader_id, *(cid for cid, _ in entries)]
-    cards = lookup.get_many(ids)
-    html = render_deck_html(cards[leader_id], entries, cards, lookup.image_urls(ids), evaluation)
+    ids = [deck.leader_id, *deck.card_ids()]
+    cards = card_store.get_many(ids)
+    html = render_deck_html(
+        cards[deck.leader_id], deck.entries(), cards, card_store.image_urls(ids), evaluation
+    )
     out_dir.mkdir(parents=True, exist_ok=True)
-    path = out_dir / f"{leader_id}-{datetime.now():%Y%m%d-%H%M%S}.html"
+    path = out_dir / f"{deck.leader_id}-{datetime.now():%Y%m%d-%H%M%S}.html"
     path.write_text(html, encoding="utf-8")
     return path
 
