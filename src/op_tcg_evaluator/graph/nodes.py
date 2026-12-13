@@ -9,9 +9,11 @@ from op_tcg_evaluator.graph.state import DeckState
 from op_tcg_evaluator.legality import banned_pairs_within, deck_problems, leader_problem, legal_pool
 from op_tcg_evaluator.models import EvaluationResult
 from op_tcg_evaluator.prompts import evaluation_prompt, generation_prompt
+from op_tcg_evaluator.simulate import SimulationError, SimulationReport
 
 AskForDeck = Callable[[str], tuple[Deck | None, list[str]]]
 AskForEvaluation = Callable[[str], EvaluationResult]
+RunSimulation = Callable[[Deck], SimulationReport]
 
 
 def check_leader(state: DeckState, card_store: CardStore, regulation: Regulation) -> dict:
@@ -41,6 +43,14 @@ def check_deck(state: DeckState, card_store: CardStore, regulation: Regulation) 
     return {"errors": errors}
 
 
+def simulate(state: DeckState, run_simulation: RunSimulation) -> dict:
+    try:
+        return {"simulation": run_simulation(state.deck)}
+    except SimulationError as exc:
+        return {"simulation_error": str(exc)}
+
+
 def evaluate(state: DeckState, card_store: CardStore, ask_for_evaluation: AskForEvaluation) -> dict:
     cards = card_store.get_many([state.deck.leader_id, *state.deck.card_ids()])
-    return {"evaluation": ask_for_evaluation(evaluation_prompt(state.deck, cards))}
+    prompt = evaluation_prompt(state.deck, cards, state.simulation)
+    return {"evaluation": ask_for_evaluation(prompt)}

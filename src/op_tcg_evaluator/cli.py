@@ -1,3 +1,4 @@
+from functools import partial
 from pathlib import Path
 from typing import Annotated, NoReturn
 
@@ -13,6 +14,14 @@ from op_tcg_evaluator.formats import Format, Regulation
 from op_tcg_evaluator.graph import DeckState, build_graph
 from op_tcg_evaluator.legality import deck_problems
 from op_tcg_evaluator.models import CardCategory, EvaluationResult
+from op_tcg_evaluator.simulate import (
+    DEFAULT_GAMES_PER_OPPONENT,
+    Opponent,
+    SimulationError,
+    SimulationReport,
+    load_opponents,
+    simulate,
+)
 
 app = typer.Typer(help="Evaluate One Piece TCG decklists.", no_args_is_help=True)
 
@@ -23,6 +32,12 @@ ShowOption = Annotated[
 ]
 FormatOption = Annotated[
     Format, typer.Option("--format", help="Tournament format whose bans and blocks apply.")
+]
+GamesOption = Annotated[
+    int,
+    typer.Option(
+        "--games", min=0, help="Simulated games against each opponent deck; 0 skips simulation."
+    ),
 ]
 
 
@@ -55,22 +70,46 @@ def generate(
 
 @app.command()
 def build(
-    leader_id: LeaderArgument, show: ShowOption = False, format: FormatOption = Format.STANDARD
+    leader_id: LeaderArgument,
+    show: ShowOption = False,
+    format: FormatOption = Format.STANDARD,
+    games: GamesOption = DEFAULT_GAMES_PER_OPPONENT,
 ) -> None:
-    """Generate a deck for a leader, evaluate it, and print both as one JSON object."""
+    """Generate a deck for a leader, simulate and evaluate it, and print all of it as JSON."""
     card_store = _card_store()
-    final = _run(DeckState(leader_id=leader_id), card_store, format)
-    typer.echo(final.model_dump_json(include={"deck", "evaluation"}, indent=2))
+    final = _run(DeckState(leader_id=leader_id), card_store, format, games)
+    typer.echo(final.model_dump_json(include={"deck", "simulation", "evaluation"}, indent=2))
     if show:
         _show_deck(final.deck, card_store, final.evaluation)
 
 
 @app.command()
-def evaluate(decklist_file: DecklistArgument, format: FormatOption = Format.STANDARD) -> None:
-    """Evaluate a decklist file (leader id on line 1, then '<qty>x<card id>' lines)."""
+def evaluate(
+    decklist_file: DecklistArgument,
+    format: FormatOption = Format.STANDARD,
+    games: GamesOption = DEFAULT_GAMES_PER_OPPONENT,
+) -> None:
+    """Simulate and evaluate a decklist file (leader id on line 1, then '<qty>x<card id>')."""
     deck = _read_deck(decklist_file)
-    final = _run(DeckState(leader_id=deck.leader_id, deck=deck), _card_store(), format)
-    typer.echo(final.evaluation.model_dump_json(indent=2))
+    final = _run(DeckState(leader_id=deck.leader_id, deck=deck), _card_store(), format, games)
+    typer.echo(final.model_dump_json(include={"simulation", "evaluation"}, indent=2))
+
+
+@app.command("simulate")
+def simulate_command(
+    decklist_file: DecklistArgument,
+    games: GamesOption = DEFAULT_GAMES_PER_OPPONENT,
+    seed: Annotated[int, typer.Option(help="Same seed and deck, same games.")] = 1,
+) -> None:
+    """Play a decklist against the opponent decks and print win rates as JSON. No Claude call."""
+    if games == 0:
+        _fail(["--games must be at least 1"])
+    deck = _read_deck(decklist_file)
+    try:
+        report = _simulate_with_notice(deck, load_opponents(), games, seed)
+    except SimulationError as exc:
+        _fail(exc.errors)
+    typer.echo(report.model_dump_json(indent=2))
 
 
 @app.command("show")
@@ -99,15 +138,35 @@ def _card_store() -> CardStore:
     return CardStore(get_settings().db_path)
 
 
-def _run(state: DeckState, card_store: CardStore, format: Format) -> DeckState:
+def _run(state: DeckState, card_store: CardStore, format: Format, games: int = 0) -> DeckState:
     """Run the graph, and exit with its errors unless it ended with a legal deck."""
-    graph = build_graph(card_store, Regulation(format))
+    run_simulation = None
+    if games and not state.skip_evaluation:
+        run_simulation = partial(
+            _simulate_with_notice, opponents=load_opponents(), games_per_opponent=games
+        )
+    graph = build_graph(card_store, Regulation(format), run_simulation=run_simulation)
     final = DeckState.model_validate(graph.invoke(state))
+    if final.simulation_error:
+        typer.echo(
+            f"warning: no simulation, evaluating without it: {final.simulation_error}", err=True
+        )
     if final.errors:
         if final.attempts:
             typer.echo(f"error: no legal deck after {final.attempts} attempts", err=True)
         _fail(final.errors)
     return final
+
+
+def _simulate_with_notice(
+    deck: Deck, opponents: list[Opponent], games_per_opponent: int, seed: int = 1
+) -> SimulationReport:
+    # Simulation takes a minute or more, so say so (on stderr, keeping stdout clean JSON).
+    typer.echo(
+        f"Simulating {games_per_opponent} games against each of {len(opponents)} opponent decks...",
+        err=True,
+    )
+    return simulate(deck, opponents, games_per_opponent, seed)
 
 
 def _read_deck(path: Path) -> Deck:

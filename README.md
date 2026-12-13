@@ -1,6 +1,6 @@
 # One Piece TCG Deck Evaluator
 
-Give it a leader, and it builds a legal 50-card deck with Claude, scores it for tournament play, and shows you the cards.
+Give it a leader, and it builds a legal 50-card deck with Claude, plays simulated games with it against a set of opponent decks, scores it for tournament play, and shows you the cards.
 
 ## Quick start
 
@@ -28,7 +28,7 @@ docker compose run --rm evaluator fetch-cards
 docker compose run --rm evaluator seed
 ```
 
-**4. Build a deck.** This generates a deck for Sabo (`OP05-001`), evaluates it, and writes a page of card images. The leader must be legal in the format you build for, which is Standard unless you pass `--format extra`.
+**4. Build a deck.** This generates a deck for Sabo (`OP05-001`), plays 20 simulated games against each of 6 opponent decks (about a minute), evaluates it, and writes a page of card images. The leader must be legal in the format you build for, which is Standard unless you pass `--format extra`.
 
 ```powershell
 docker compose run --rm evaluator build OP05-001 --show
@@ -46,6 +46,8 @@ The `data` folder in this project is `/app/data` inside the container, so files 
 | Generate a deck and save it to a file | `docker compose run --rm -T evaluator generate OP05-001 > data\my_deck.txt` |
 | Build for the Extra format (allows older blocks) | `docker compose run --rm evaluator build OP01-001 --format extra` |
 | Evaluate a deck you wrote | `docker compose run --rm evaluator evaluate /app/data/my_deck.txt` |
+| Only simulate games (no Claude, no API key needed) | `docker compose run --rm evaluator simulate /app/data/my_deck.txt` |
+| Build or evaluate without simulating | add `--games 0` |
 | See a deck's card images | `docker compose run --rm evaluator show /app/data/my_deck.txt` |
 | Get new sets after a release | `docker compose run --rm evaluator fetch-cards`, then `seed` |
 | See every command and option | `docker compose run --rm evaluator --help` |
@@ -70,7 +72,8 @@ The main deck must total exactly 50 cards, with at most 4 copies of each card ID
 1. **Card data.** `fetch-cards` downloads every card from [optcgapi.com](https://optcgapi.com/documentation), and `seed` cleans it into a local SQLite database: one row per card, with its colors and types in lookup tables.
 2. **Generate.** Claude gets the leader's stats and the list of every card that shares the leader's color, and picks a deck from that list.
 3. **Check.** Plain code checks the deck against the database: 50 cards, at most 4 copies, every card real, no Leaders in the main deck, and every card in the leader's color. If anything fails, the exact errors go back to Claude, which gets up to 3 attempts.
-4. **Evaluate.** Claude scores the legal deck and lists strengths, weaknesses, and suggestions.
+4. **Simulate.** The legal deck plays bot-vs-bot games against each deck in [opponents.json](src/op_tcg_evaluator/opponents.json), using a full rules engine (see [engine/README.md](engine/README.md)). Who goes first alternates, and the same deck and seed always give the same games.
+5. **Evaluate.** Claude scores the deck and lists strengths, weaknesses, and suggestions, with the win rates as evidence.
 
 ## Why it's built this way
 
@@ -121,6 +124,16 @@ The API has real errors: printings of the same card that disagree, columns shift
 
 **Why:** silently "fixing" data hides mistakes. A report you can read means a wrong value can be traced and corrected.
 
+### Win rates come from a real rules engine
+
+Simulated games run on [TheCardGoat's One Piece engine](https://github.com/TheCardGoat/tcg-engines) (MIT license), which implements the comprehensive rules and has behavior tests for over 2,500 card abilities. Before adopting it, it was fuzz-tested here: 420 bot games with random legal decks drawn from the whole card list, with no crashes, no illegal moves, and identical replays for identical seeds.
+
+**Why:** win rates from a model's imagination aren't evidence. A rules engine gives numbers that are repeatable and checkable, and Claude is told to say when its judgment disagrees with them.
+
+**What to keep in mind:** both sides are played by simple rule-following bots, so the numbers compare decks with each other rather than predict results in skilled hands. One bot weakness found in testing (re-activating an effect that no longer does anything, which stalled a game forever) is guarded against in [engine/runner.ts](engine/runner.ts), with a [regression test](tests/test_simulate.py).
+
+The engine is TypeScript and this app is Python, so the engine and a small runner are bundled into one dependency-free file, [sim.mjs](src/op_tcg_evaluator/engine/sim.mjs), that Python runs with Node.js and talks to in JSON. Its replies are validated as strictly as any outside input. The bundle is committed and its build is reproducible from a pinned commit, so running the app needs only Node, not the engine's toolchain.
+
 ### Fail fast, before spending money
 
 `generate` and `build` check that the leader exists and is a Leader before calling Claude.
@@ -132,11 +145,13 @@ The API has real errors: printings of the same card that disagree, columns shift
 - **`no card database at ...`**: run `fetch-cards`, then `seed` (step 3 of the quick start).
 - **`... is not in the card database`**: check the card ID for typos. If the card is from a new set, run `fetch-cards` and `seed` again.
 - **`WARNING: ... card fields look like they contain text aimed at an LLM`**: the downloaded card data contains suspicious text. Look at the `SUSPICIOUS_TEXT` rows in `data/optcgapi/import_report.csv` before generating.
+- **`warning: no simulation, evaluating without it: ... is not in the simulator's card list`**: the simulator's card list is a little behind the newest set. The deck is still evaluated, just without win rates.
+- **`Node.js 22 or newer is needed`**: only happens outside Docker. Install Node.js 22, or add `--games 0`.
 - **The card-image page didn't open by itself**: that's expected from Docker, since the container can't open your browser. Open the file it names in the `data/decks` folder.
 
 ## Development
 
-Run the app and tests without Docker using [uv](https://docs.astral.sh/uv/). The tests use a small built-in card database and never call Claude, so they need no API key.
+Run the app and tests without Docker using [uv](https://docs.astral.sh/uv/) and [Node.js 22](https://nodejs.org/) (for simulation). The tests use a small built-in card database and never call Claude, so they need no API key. Tests that run real simulated games skip themselves when Node isn't installed.
 
 ```powershell
 uv sync

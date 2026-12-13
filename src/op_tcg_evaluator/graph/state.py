@@ -2,6 +2,7 @@ from pydantic import BaseModel, Field
 
 from op_tcg_evaluator.deck import Deck
 from op_tcg_evaluator.models import EvaluationResult
+from op_tcg_evaluator.simulate import SimulationReport
 
 
 class DeckState(BaseModel):
@@ -16,4 +17,8 @@ class DeckState(BaseModel):
     # Problems with the leader or the latest deck. Empty after a check means it's legal.
     errors: list[str] = Field(default_factory=list)
     skip_evaluation: bool = False
+    simulation: SimulationReport | None = None
+    # Why simulation was skipped or failed. It doesn't stop the run: Claude evaluates the
+    # deck without win rates.
+    simulation_error: str | None = None
     evaluation: EvaluationResult | None = None

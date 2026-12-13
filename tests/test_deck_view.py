@@ -85,7 +85,7 @@ def test_generate_show_keeps_stdout_a_clean_decklist(card_store, monkeypatch):
         def invoke(self, state):
             return DeckState(leader_id=LEADER, attempts=1, deck=deck, skip_evaluation=True)
 
-    monkeypatch.setattr(cli, "build_graph", lambda card_store, regulation: FakeGraph())
+    monkeypatch.setattr(cli, "build_graph", lambda card_store, regulation, **_: FakeGraph())
     result = CliRunner().invoke(cli.app, ["generate", LEADER, "--show"])
     get_settings.cache_clear()
 
