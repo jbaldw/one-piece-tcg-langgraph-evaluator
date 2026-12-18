@@ -1,9 +1,13 @@
+import shutil
+from datetime import UTC, datetime
 from functools import partial
 from pathlib import Path
 from typing import Annotated, NoReturn
 
 import typer
 
+from op_tcg_evaluator import meta
+from op_tcg_evaluator.cards.connection import init_db
 from op_tcg_evaluator.cards.optcgapi import cache_dir, fetch_all
 from op_tcg_evaluator.cards.seed import seed_db
 from op_tcg_evaluator.cards.store import CardStore
@@ -57,6 +61,66 @@ def seed() -> None:
     seed_db(get_settings().db_path)
 
 
+@app.command("fetch-meta")
+def fetch_meta(
+    format: FormatOption = Format.STANDARD,
+    days: Annotated[int, typer.Option(min=1, help="How far back to look for events.")] = (
+        meta.DEFAULT_DAYS
+    ),
+    decks: Annotated[int, typer.Option(min=1, help="Opponent decks in the gauntlet.")] = (
+        meta.DEFAULT_GAUNTLET_SIZE
+    ),
+) -> None:
+    """Fetch recent tournament results from Limitless and pick the opponent decks."""
+    db_path = get_settings().db_path
+    card_store = _card_store()
+    init_db(db_path)
+    today = datetime.now(UTC).date()
+    typer.echo(f"Reading {format} events since {meta.since_days(days, today)} from Limitless...")
+    api = meta.LimitlessApi(db_path.parent / "limitless")
+    report = meta.collect(api, format, meta.since_days(days, today))
+    legal, problems = meta.legal_decks(report.decks, card_store, Regulation(format))
+    typer.echo(
+        f"{report.tournaments} events, {sum(s.entries for s in report.leaders.values())} "
+        f"players, {len(report.leaders)} leaders. {len(report.decks)} public decklists: "
+        f"{len(legal)} legal, {len(problems)} rejected, {report.malformed} malformed."
+    )
+    for problem in problems[:3]:
+        typer.echo(f"  rejected: {problem}")
+
+    playable = _playable
+    if shutil.which("node") is None:
+        typer.echo("warning: Node.js not found, so decks weren't test-played", err=True)
+        playable = None
+    leader_names = {c.id: c.name for c in card_store.get_many(report.leaders).values()}
+    typer.echo(f"Test-playing candidates for the top {decks} leaders...")
+    gauntlet, notes = meta.choose_gauntlet(report.leaders, legal, leader_names, decks, playable)
+    for note in notes:
+        typer.echo(f"  {note}")
+    if not gauntlet:
+        _fail(["no playable meta decks found; opponents stay the built-in test decks"])
+    meta.save(db_path, format, report, legal, gauntlet, today)
+
+    total = sum(s.entries for s in report.leaders.values())
+    typer.echo(f"Gauntlet ({format}):")
+    for g in gauntlet:
+        share = report.leaders[g.opponent.leader_id].entries / total
+        placed = f"placed {g.meta.placing} of {g.meta.players}" if g.meta.placing else "played"
+        typer.echo(
+            f"  {g.rank}. {g.opponent.name:<40} {share:>6.1%} of players, "
+            f"list {placed} on {g.meta.tournament_date}"
+        )
+
+
+def _playable(opponent: Opponent) -> str | None:
+    # One mirror game catches cards the simulator doesn't know before they break a real run.
+    try:
+        simulate(opponent, [opponent], games_per_opponent=1)
+    except SimulationError as exc:
+        return "; ".join(exc.errors)
+    return None
+
+
 @app.command()
 def generate(
     leader_id: LeaderArgument, show: ShowOption = False, format: FormatOption = Format.STANDARD
@@ -101,13 +165,14 @@ def simulate_command(
     decklist_file: DecklistArgument,
     games: GamesOption = DEFAULT_GAMES_PER_OPPONENT,
     seed: Annotated[int, typer.Option(help="Same seed and deck, same games.")] = 1,
+    format: FormatOption = Format.STANDARD,
 ) -> None:
     """Play a decklist against the opponent decks and print win rates as JSON. No Claude call."""
     if games == 0:
         _fail(["--games must be at least 1"])
     deck = _read_deck(decklist_file)
     try:
-        report = _simulate_with_notice(deck, load_opponents(), games, seed)
+        report = _simulate_with_notice(deck, _opponents(format), games, seed)
     except SimulationError as exc:
         _fail(exc.errors)
     typer.echo(report.model_dump_json(indent=2))
@@ -145,7 +210,7 @@ def _run(state: DeckState, card_store: CardStore, format: Format, games: int = 0
     if games and not state.skip_evaluation:
         run_simulation = partial(
             _simulate_with_notice,
-            opponents=load_opponents(),
+            opponents=_opponents(format),
             games_per_opponent=games,
             card_store=card_store,
         )
@@ -160,6 +225,16 @@ def _run(state: DeckState, card_store: CardStore, format: Format, games: int = 0
             typer.echo(f"error: no legal deck after {final.attempts} attempts", err=True)
         _fail(final.errors)
     return final
+
+
+def _opponents(format: Format) -> list[Opponent]:
+    # Results depend on which decks were played against, so say which and how fresh.
+    gauntlet = meta.load_gauntlet(get_settings().db_path, format)
+    if gauntlet is None:
+        typer.echo("Opponents: built-in test decks (run fetch-meta for meta decks)", err=True)
+        return load_opponents()
+    typer.echo(f"Opponents: meta decks from Limitless, fetched {gauntlet.fetched_on}", err=True)
+    return gauntlet.opponents
 
 
 def _simulate_with_notice(

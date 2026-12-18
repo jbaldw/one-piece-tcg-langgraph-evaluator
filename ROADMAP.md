@@ -4,6 +4,8 @@
 
 The principle carries over from today's code: Claude proposes, code decides. Claude picks cards and suggests changes. A seeded, reproducible simulation decides whether a change actually made the deck better.
 
+Claude calls multiply as refinement adds rounds, so every new Claude call must keep token cost to the minimum that still does the job: send only the context a call needs, cache what repeats, and prefer code over Claude for anything deterministic.
+
 ## Done
 
 - [x] Local card database imported from optcgapi, with an import report and verified subtype overrides
@@ -12,58 +14,77 @@ The principle carries over from today's code: Claude proposes, code decides. Cla
 - [x] Evaluation with full card details for every deck card
 - [x] Zero-trust handling of Claude's output, third-party card data, and decklist files
 - [x] HTML deck page with the score, deck stats, analysis, and card images
+- [x] Simulated games before evaluation, on TheCardGoat's One Piece engine (see [engine/README.md](engine/README.md)), with the results passed to Claude's evaluation
+- [x] Live results table while games run, streamed one game at a time
+- [x] OP18, EB05, and promo cards the pinned engine was missing, plus an engine patch for the mechanics they need
 
 ## Phase 0: Close known gaps
 
 Small items found while building the current version. Most are worth doing before the engine, since the engine will trust this data.
 
-- [ ] **Format legality.** Add the official ban and restricted list and block rotation (the official card list shows a block icon per card). Today a banned or rotated-out card passes every check. Needs a data source we can verify.
-- [ ] **DON!! deck.** Model the 10-card DON!! deck. Decklists don't need it, but the engine does.
-- [ ] **Errata text.** `card_text` comes from each card's original printing, so about 450 cards may show pre-errata wording. Prefer errata'd text where a later printing marks it.
-- [ ] **Remaining subtypes.** 95 subtypes are inferred and not all checked against the official list. Verify them, since type-based effects ("your {Straw Hat Crew} Characters") will depend on them.
-- [ ] **Promo cards.** optcgapi's promo endpoint returned 404. Recheck it, or find another source for promos that never appeared in a set.
-- [ ] **Keyword spelling.** Effect text mixes `[Activate:Main]` and `[Activate: Main]`. Normalize keywords at import so the engine's parser sees one form.
+- [x] **Format legality.** The official ban and restricted list and block rotation, for Standard and Extra formats.
+- [x] **DON!! deck.** Handled by the engine, which models the DON!! deck, cost area, and attached DON!!.
+- [x] **Errata text.** Errata'd text is preferred where a later printing marks it.
+- [x] **Remaining subtypes.** Inferred subtypes are verified against the official card list.
+- [x] **Promo cards.** Promo-only cards are imported, with event tags stripped from names.
+- [x] **Keyword spelling.** Keywords are normalized at import.
 - [ ] **Prompt cost.** The generator's card pool is about 28k tokens (one color) to 57k (two colors) per attempt. Try prompt caching for the pool, since it's identical across retries.
+- [ ] **Token budget.** Measure tokens per call for generation and evaluation, and log them per run, so every later change to a prompt can be checked against cost as well as deck quality.
 
 ## Phase 1: Meta deck gauntlet
 
-The decks every generated deck is tested against.
+The decks every generated deck is tested against. `fetch-meta` builds them from recent tournament results; without it, the stand-in is six one-color archetype decks copied from the engine's own test decks ([opponents.json](src/op_tcg_evaluator/opponents.json)).
 
-- [ ] Research sources of recent tournament decklists, and check each one's terms for automated use.
-- [ ] Store meta decks in the DB with a name, leader, list, date, source, and event placement.
-- [ ] Validate every imported meta deck through the same legality checks as generated decks. Third-party decklists are untrusted input like any other.
-- [ ] Choose a gauntlet: for example, the top N leaders by recent results, weighted by how often they appear.
-- [ ] Refresh command (like `fetch-cards`) so the gauntlet can track the current meta.
+- [x] Investigate [gumgum.gg](https://gumgum.gg) as the primary source. Result (2026-12-18): no public API, robots.txt disallows `/api/`, and its [terms](https://gumgum.gg/terms-of-service) prohibit scrapers, bots, and systematically compiling its data without written permission (contact@gumgum.gg). Automated use needs their permission first.
+- [x] Compare other meta deck sites. Result (2026-12-18):
+  - **Limitless Play API** ([docs](https://docs.limitlesstcg.com/developer)): official, documented, no key needed for tournament data (rate limited). Covers online One Piece events (game `OP`, Standard and Extra) with each player's leader, placing, and record, plus every match pairing. It returned no card lists for One Piece events. API keys are only given to public-facing projects.
+  - **Limitless One Piece data site** ([onepiece.limitlesstcg.com](https://onepiece.limitlesstcg.com/tournaments)): full top-cut decklists for Regionals and Treasure Cups. No API, but robots.txt allows everything and no terms restricting automated use were found. Its newest listed event is July 2026 (OP16), so coverage may lag.
+  - **onepiece.gg**: weekly meta reports, but robots.txt blocks AI crawlers by name (including Anthropic's) and there's no public API. Treat as off-limits.
+- [x] Decide the source: Limitless (2026-12-18).
+- [x] Check play.limitlesstcg.com (2026-12-18). It has current OP18 events (18 between Nov 16 and Dec 16), and its [terms](https://play.limitlesstcg.com/tos) don't restrict automated access. Organizers choose whether decklists are public: only 3 of those 18 events were, giving 105 lists. For public events the API's standings include the full decklist as structured data (leader, characters, events, and stages, each with set, number, and count), so no HTML parsing is needed. Private events still give each player's leader, record, and pairings.
+- [x] Fix copy limits: cards whose text allows any number of copies (OP01-075, OP08-072, OP16-042, and OP18-093 Sleeptids) are exempt from the 4-copy limit.
+- [x] `fetch-meta` command using only the Limitless API: leader share and records from all recent events (16+ players), decklists from public events. Requests are spaced a second apart and settled standings are cached in `data/limitless/`.
+- [x] Store meta decks in the DB (`meta_decks` and `meta_leaders`), with leader, list, event, date, placement, and record. Player names aren't stored.
+- [x] Validate every imported meta deck through the same legality checks as generated decks.
+- [x] Choose a gauntlet: the top N leaders by share (6 by default), each with its best-placing legal list, test-played once so the simulator can run it. `build`, `evaluate`, and `simulate` use it and print its fetch date.
+- [x] Refresh by rerunning `fetch-meta`, which replaces the stored meta for that format.
+- [ ] Real matchup results from pairings (leader vs leader win rates), to measure bot strength against real play.
+- [ ] More public lists. The first fetch (2026-12-18) found 78 lists, all from one event, because most large events keep lists private. Smaller events (under 16 players) with public lists are skipped today.
+- [ ] Leaders whose lists are too slow to simulate are skipped (OP09-042 Buggy timed out in the first fetch). See the slow-cards item in Phase 4.
 
 ## Phase 2: Deterministic game engine, core rules
 
-A rules engine that plays full games between two decklists. Same decks plus the same seed must always give the same result.
+Covered by adopting [TheCardGoat's One Piece engine](https://github.com/TheCardGoat/tcg-engines) instead of building one. It implements the comprehensive rules, and fuzz testing here (420 bot games) found no crashes, no illegal moves, and identical replays for identical seeds.
 
-- [ ] Game state: life cards, hand, deck, trash, Character area (5-card limit), Stage, DON!! deck, cost area, and attached DON!!.
-- [ ] Turn structure: refresh, draw (no draw for the first player on turn 1), DON!! phase, main phase, and battle.
-- [ ] Battle: attacking with rested cards, power comparison, attached DON!! (+1000 each on your turn), block step, counter step (counter values from hand), damage, and life cards going to hand.
-- [ ] Win conditions: leader damaged at 0 life, or a player can't draw.
-- [ ] A seeded random-number generator as the only source of randomness. No wall-clock time, no unseeded shuffles.
-- [ ] Rules tests written from the official comprehensive rules, one test per rule implemented.
+- [x] Game state: life cards, hand, deck, trash, Character area (5-card limit), Stage, DON!! deck, cost area, and attached DON!!.
+- [x] Turn structure: refresh, draw (no draw for the first player on turn 1), DON!! phase, main phase, and battle.
+- [x] Battle: attacking with rested cards, power comparison, attached DON!! (+1000 each on your turn), block step, counter step (counter values from hand), damage, and life cards going to hand.
+- [x] Win conditions: leader damaged at 0 life, or a player can't draw.
+- [x] A seeded random-number generator as the only source of randomness. Game `n` against opponent `i` uses seed `seed + i * 100000 + n`.
+- [x] Rules tests: the engine's own suite.
 - [ ] Game log output, so any simulated game can be replayed and read step by step.
+- [ ] Keep the pinned engine current: new sets need either an engine upgrade or our own card definitions in [engine/cards/](engine/cards/).
 
 ## Phase 3: Card effects
 
-The hard part: 2,366 of 2,632 non-Leader cards have effect text. Build coverage in layers and always report how much of a deck the engine actually understands.
+Mostly covered by the engine, which has behavior tests for over 2,500 card abilities. Cards it lacks are written in [engine/cards/](engine/cards/), and a deck with any card the engine doesn't know is evaluated without simulation.
 
-- [ ] **Layer 1, static keywords:** [Blocker], [Rush], [Double Attack], [Banish], and [Unblockable]. These come straight from the text.
-- [ ] **Layer 2, common effect patterns:** draw N, K.O. up to 1 with cost N or less, give power, rest a Character, add DON!!, and [Trigger] effects. Parse the common phrasings and use them for timing like [On Play], [When Attacking], and [Counter].
-- [ ] **Layer 3, scripted cards:** hand-written effects for the cards that matter most, prioritized by how often they appear in the meta gauntlet and in generated decks.
-- [ ] **Coverage report:** for each deck, the share of cards whose effects are fully, partly, or not implemented. Results for decks with low coverage are flagged as unreliable.
-- [ ] Leader effects, starting with the leaders in the gauntlet.
+- [x] **Static keywords:** [Blocker], [Rush], [Double Attack], [Banish], and [Unblockable].
+- [x] **Common effect patterns:** draw, K.O., give power, rest, add DON!!, and [Trigger], with timing like [On Play], [When Attacking], and [Counter].
+- [x] **Scripted cards:** the engine's card catalog, plus 183 OP18, EB05, and promo cards written here.
+- [x] Leader effects.
+- [ ] **Coverage report:** list the known approximations (see [engine/README.md](engine/README.md)) for any deck that uses those cards, so results that depend on them are flagged.
 
 ## Phase 4: Player AI and simulation harness
 
-- [ ] A baseline AI that makes reasonable plays (curve out, attack sensibly, block and counter to protect life) and is fully deterministic.
-- [ ] Mirror both sides: each matchup is played with each deck going first and second.
-- [ ] Run many seeded games per matchup and report win rate with a confidence interval. For example, 1,000 games gives roughly ±3 percentage points at 95% confidence.
-- [ ] Per-matchup stats beyond win rate: average game length, damage taken by turn, and cards that were never played.
-- [ ] Parallel runs and a result cache keyed by (deck, opponent, seed, engine version), so unchanged matchups aren't re-simulated.
+- [x] A baseline AI that is fully deterministic: the engine's heuristic bot plays both sides.
+- [x] Mirror both sides: who goes first alternates each game, and wins going first are reported.
+- [ ] Report win rate with a confidence interval. Today's default is 20 games per opponent, which is too few to separate close decks. For example, 1,000 games gives roughly ±3 percentage points at 95% confidence.
+- [ ] Per-matchup stats beyond win rate. Average game length is reported; damage taken by turn and cards that were never played are not.
+- [x] Parallel runs: one process per opponent.
+- [ ] A result cache keyed by (deck, opponent, seed, engine version), so unchanged matchups aren't re-simulated.
+- [ ] A stronger bot, as close to professional play as possible, so results measure raw deck strength rather than how forgiving a deck is to simple play. Includes a way to measure bot strength (for example, against the heuristic bot and against known matchup results from the meta).
+- [ ] Speed up or work around slow cards (cost-dependent power checks) that can hit the 30-second-per-game limit.
 
 ## Phase 5: Refinement loop
 
@@ -78,24 +99,24 @@ Use simulation results to improve the deck, with Claude proposing and the engine
 
 ## Phase 6: Reporting
 
-- [ ] Deck page: matchup table against the gauntlet, the refinement history, and engine coverage.
+- [ ] Deck page: matchup table against the gauntlet, the refinement history, and engine coverage. Simulation results reach Claude's evaluation today but not the page.
 - [ ] Separate Claude's opinions from simulated results on the page, so it's always clear which is which.
 - [ ] `refine` CLI command: generate a deck (or load one), refine it, and write the page.
 
-## Decisions to make before building
+## Decisions
 
-These shape the architecture, so they should be decided together up front.
-
-1. **Engine location:** a module inside this package, or a separate package that the evaluator calls.
-2. **Effect representation:** Python functions per card, or a small effect language that card text is parsed into.
-3. **Rules fidelity:** how close to the full comprehensive rules the first version must be before its results are trusted.
-4. **Meta deck source:** which source, and how often to refresh.
-5. **AI strength:** how much effort goes into the player AI. A weak AI makes win rates misleading, but a strong one is a project of its own.
-6. **Compute budget:** games per matchup, and how long a full refinement run may take.
+1. **Engine location:** decided. A separate engine (TheCardGoat's, in TypeScript), bundled as one file and run with Node.js from Python.
+2. **Effect representation:** decided. The engine's own card format; our added cards are generated from Python specs.
+3. **Rules fidelity:** decided. The engine follows the comprehensive rules; known gaps in our added cards are listed in [engine/README.md](engine/README.md).
+4. **Meta deck source:** decided. The Limitless Play API, for leaders, placings, pairings, and decklists from public events. gumgum.gg was preferred but its terms forbid automated use. How often to refresh is still open.
+5. **AI strength:** decided. Aim for as close to professional play as possible, to simulate raw deck strength. The engine's heuristic bot is the baseline to beat. How to build it (search, learned, or Claude-guided) is still open and is a project of its own.
+6. **Token cost:** decided. Minimize tokens per Claude call while keeping results effective (see the principle at the top).
+7. **Compute budget:** open. Games per matchup (20 by default today), and how long a full refinement run may take.
 
 ## Risks
 
-- **Effect coverage:** a simulation that ignores most effects will reward big stats and penalize decks that win through effects. The coverage report exists to keep this visible.
-- **AI bias:** win rates measure the deck and the AI together. Both sides use the same AI, but some decks need careful play that a simple AI won't make.
+- **Effect coverage:** cards the engine approximates can skew results for decks that rely on them. The coverage report exists to keep this visible.
+- **AI bias:** win rates measure the deck and the AI together. Both sides use the same AI, but some decks need careful play that a simple AI won't make. The stronger bot targets this, but a strong bot costs more compute per game, which competes with games per matchup.
 - **Meta drift:** a gauntlet goes stale after each set release and ban list update. Results should always show the gauntlet's date.
+- **Engine drift:** the engine is pinned to one commit, so new sets need our own card definitions or an engine upgrade, and each upgrade may need the patch reworked.
 - **Overfitting:** refining against a fixed gauntlet can produce a deck that beats those exact lists and little else. Hold some meta decks out of refinement and test the final deck against them.

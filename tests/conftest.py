@@ -41,6 +41,11 @@ def card_store(tmp_path_factory) -> CardStore:
             [(c[0], c[3]) for c in _CARDS],
         )
         conn.execute("INSERT INTO card_types (card_id, type) VALUES ('OP01-001', 'Straw Hat Crew')")
+        # Wording from OP18-093 Sleeptids, which lifts the 4-copy limit.
+        conn.execute(
+            "UPDATE cards SET card_text = 'Under the rules of this game, you may have any "
+            "number of this card in your deck.' WHERE id = 'OP01-020'"
+        )
         # OP01-002 has a parallel listed before its base printing; OP01-003 has only a parallel.
         conn.executemany(
             "INSERT INTO card_printings (image_id, card_id, source, image_url) VALUES (?, ?, ?, ?)",

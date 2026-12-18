@@ -61,3 +61,36 @@ CREATE TABLE IF NOT EXISTS card_printings (
 );
 
 CREATE INDEX IF NOT EXISTS idx_card_printings_card_id ON card_printings (card_id);
+-- Legal decklists from recent Limitless events, replaced per format by `op-eval fetch-meta`.
+-- No FK to cards: `seed` rebuilds the card tables and must not take these with it.
+CREATE TABLE IF NOT EXISTS meta_decks (
+    id              INTEGER PRIMARY KEY,
+    format          TEXT NOT NULL,
+    leader_id       TEXT NOT NULL,
+    -- Opponent name; set only for gauntlet decks.
+    name            TEXT,
+    decklist        TEXT NOT NULL,
+    tournament_id   TEXT NOT NULL,
+    tournament_name TEXT NOT NULL,
+    tournament_date TEXT NOT NULL,
+    players         INTEGER NOT NULL,
+    placing         INTEGER,
+    wins            INTEGER NOT NULL,
+    losses          INTEGER NOT NULL,
+    ties            INTEGER NOT NULL,
+    -- 1..N for the decks simulations play against; NULL for the rest.
+    gauntlet_rank   INTEGER,
+    fetched_on      TEXT NOT NULL
+);
+
+-- How often each leader was played in the same events, public decklists or not.
+CREATE TABLE IF NOT EXISTS meta_leaders (
+    format     TEXT NOT NULL,
+    leader_id  TEXT NOT NULL,
+    entries    INTEGER NOT NULL,
+    wins       INTEGER NOT NULL,
+    losses     INTEGER NOT NULL,
+    ties       INTEGER NOT NULL,
+    fetched_on TEXT NOT NULL,
+    PRIMARY KEY (format, leader_id)
+);
