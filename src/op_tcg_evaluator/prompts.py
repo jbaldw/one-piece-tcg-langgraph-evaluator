@@ -7,6 +7,7 @@ is wrapped in tags and escaped so it can't pose as instructions.
 from op_tcg_evaluator.deck import MAX_COPIES, Deck
 from op_tcg_evaluator.legality import MAIN_DECK_SIZE
 from op_tcg_evaluator.models import Card
+from op_tcg_evaluator.simulate import SimulationReport
 
 CARD_LINE_HEADER = "id | name | category | cost | power | counter | types | effect"
 
@@ -49,17 +50,41 @@ def generation_prompt(
     return prompt
 
 
-def evaluation_prompt(deck: Deck, cards: dict[str, Card]) -> str:
+def evaluation_prompt(
+    deck: Deck, cards: dict[str, Card], simulation: SimulationReport | None = None
+) -> str:
     """`cards` must hold the leader and every deck card."""
     deck_lines = "\n".join(
         f"{entry.quantity}x {format_card_line(cards[entry.card_id])}" for entry in deck.cards
     )
-    return (
+    prompt = (
         "You are an expert One Piece TCG deck builder. Evaluate this decklist for "
         "competitive tournament play. Base your analysis on the card details below.\n\n"
         + _data_note("leader", "deck")
         + f"<leader>\n{format_leader(cards[deck.leader_id])}\n</leader>\n\n"
         f"<deck>\nquantity x {CARD_LINE_HEADER}\n{deck_lines}\n</deck>\n"
+    )
+    if simulation is not None:
+        prompt += "\n" + _simulation_section(simulation)
+    return prompt
+
+
+def _simulation_section(simulation: SimulationReport) -> str:
+    lines = []
+    for r in simulation.results:
+        rate = "n/a" if r.win_rate is None else f"{r.win_rate:.0%}"
+        lines.append(
+            f"vs {_escape(r.opponent)}: {r.wins} wins, {r.losses} losses, {r.stopped} unfinished "
+            f"(win rate {rate}; won {r.wins_going_first} of {r.games_going_first} going first; "
+            f"{r.average_turns} turns on average)"
+        )
+    overall = "n/a" if simulation.win_rate is None else f"{simulation.win_rate:.0%}"
+    return (
+        "The deck also played simulated games against a fixed set of opponent decks. Simple "
+        "rule-following bots played both sides, so treat the numbers as a comparison between "
+        "decks, not as how the deck performs in skilled hands. Use them as evidence alongside "
+        "the card details, and say when your view differs from them.\n"
+        f"<simulation>\nOverall win rate: {overall}\n" + "\n".join(lines) + "\n</simulation>\n"
     )
 
 

@@ -1,0 +1,391 @@
+{
+  "about": "Opponent decks for simulation. Copied from TEST_DECKS in TheCardGoat/tcg-engines (MIT) at commit 6de59de; one archetype per color. Replace or add decks freely: each needs a name, leader_id, and 50 cards.",
+  "decks": [
+    {
+      "name": "red-aggro",
+      "leader_id": "OP01-001",
+      "description": "Mono-red Straw Hat aggro. Low curve of 1-3 cost beaters, Rush attackers (OP01-025 Zoro, ST01-012 Luffy) and cheap [Counter] power-pump events to close games before the opponent stabilizes.",
+      "cards": [
+        {
+          "card_id": "EB01-005",
+          "quantity": 4
+        },
+        {
+          "card_id": "OP01-016",
+          "quantity": 4
+        },
+        {
+          "card_id": "OP04-007",
+          "quantity": 4
+        },
+        {
+          "card_id": "OP01-012",
+          "quantity": 4
+        },
+        {
+          "card_id": "OP01-004",
+          "quantity": 4
+        },
+        {
+          "card_id": "OP01-019",
+          "quantity": 2
+        },
+        {
+          "card_id": "OP01-025",
+          "quantity": 4
+        },
+        {
+          "card_id": "OP03-007",
+          "quantity": 4
+        },
+        {
+          "card_id": "OP01-023",
+          "quantity": 4
+        },
+        {
+          "card_id": "OP03-014",
+          "quantity": 2
+        },
+        {
+          "card_id": "ST01-012",
+          "quantity": 4
+        },
+        {
+          "card_id": "OP01-029",
+          "quantity": 4
+        },
+        {
+          "card_id": "OP01-026",
+          "quantity": 4
+        },
+        {
+          "card_id": "EB01-010",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "name": "blue-control",
+      "leader_id": "OP03-040",
+      "description": "Mono-blue control built around Nami's alternate win condition. Dense draw/search (Kaya, Perona, Mr.2), bounce, a wall of [Blocker] characters (Ms. All Sunday, Doflamingo, Kuma, Mr.3) and [Counter] events to stall while the deck mills itself.",
+      "cards": [
+        {
+          "card_id": "OP03-044",
+          "quantity": 4
+        },
+        {
+          "card_id": "OP01-077",
+          "quantity": 4
+        },
+        {
+          "card_id": "OP01-064",
+          "quantity": 4
+        },
+        {
+          "card_id": "OP01-076",
+          "quantity": 4
+        },
+        {
+          "card_id": "OP03-048",
+          "quantity": 2
+        },
+        {
+          "card_id": "OP01-084",
+          "quantity": 4
+        },
+        {
+          "card_id": "OP01-079",
+          "quantity": 4
+        },
+        {
+          "card_id": "OP01-073",
+          "quantity": 4
+        },
+        {
+          "card_id": "OP03-045",
+          "quantity": 2
+        },
+        {
+          "card_id": "OP01-074",
+          "quantity": 4
+        },
+        {
+          "card_id": "OP02-065",
+          "quantity": 4
+        },
+        {
+          "card_id": "OP01-088",
+          "quantity": 4
+        },
+        {
+          "card_id": "OP01-086",
+          "quantity": 4
+        },
+        {
+          "card_id": "OP02-069",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "name": "green-midrange",
+      "leader_id": "OP01-031",
+      "description": "Mono-green Land of Wano midrange. Efficient 2-5 cost bodies, rest effects (Izo, Nekomamushi, Okiku) that set up K.O.s for Kanjuro and X.Drake, plus [Blocker] Killer/Shachi and [Counter] combat tricks.",
+      "cards": [
+        {
+          "card_id": "OP01-036",
+          "quantity": 2
+        },
+        {
+          "card_id": "OP01-038",
+          "quantity": 4
+        },
+        {
+          "card_id": "OP01-048",
+          "quantity": 4
+        },
+        {
+          "card_id": "OP01-039",
+          "quantity": 4
+        },
+        {
+          "card_id": "OP01-033",
+          "quantity": 4
+        },
+        {
+          "card_id": "OP01-035",
+          "quantity": 4
+        },
+        {
+          "card_id": "OP01-043",
+          "quantity": 4
+        },
+        {
+          "card_id": "OP01-032",
+          "quantity": 4
+        },
+        {
+          "card_id": "OP01-044",
+          "quantity": 4
+        },
+        {
+          "card_id": "OP01-045",
+          "quantity": 4
+        },
+        {
+          "card_id": "OP01-046",
+          "quantity": 4
+        },
+        {
+          "card_id": "OP01-054",
+          "quantity": 2
+        },
+        {
+          "card_id": "OP01-057",
+          "quantity": 2
+        },
+        {
+          "card_id": "OP01-058",
+          "quantity": 4
+        }
+      ]
+    },
+    {
+      "name": "purple-ramp",
+      "leader_id": "OP01-091",
+      "description": "Mono-purple DON!! ramp. Real early curve (Law search, Kiwi & Mozu, Zoro) plus a blocker wall (Higurashi, Pudding, Eustass Kid) so the deck survives to its acceleration: Holedem, Zoro-Juurou, Miss Doublefinger, Basil Hawkins and Pudding build toward Charlotte Katakuri and Silvers Rayleigh [Rush] ahead of curve.",
+      "cards": [
+        {
+          "card_id": "OP09-069",
+          "quantity": 2
+        },
+        {
+          "card_id": "OP06-063",
+          "quantity": 2
+        },
+        {
+          "card_id": "OP01-100",
+          "quantity": 4
+        },
+        {
+          "card_id": "OP03-061",
+          "quantity": 4
+        },
+        {
+          "card_id": "OP01-104",
+          "quantity": 4
+        },
+        {
+          "card_id": "OP09-076",
+          "quantity": 4
+        },
+        {
+          "card_id": "OP01-113",
+          "quantity": 4
+        },
+        {
+          "card_id": "OP05-067",
+          "quantity": 2
+        },
+        {
+          "card_id": "OP05-073",
+          "quantity": 2
+        },
+        {
+          "card_id": "EB03-035",
+          "quantity": 4
+        },
+        {
+          "card_id": "OP01-106",
+          "quantity": 2
+        },
+        {
+          "card_id": "OP05-074",
+          "quantity": 4
+        },
+        {
+          "card_id": "OP08-063",
+          "quantity": 4
+        },
+        {
+          "card_id": "OP13-066",
+          "quantity": 2
+        },
+        {
+          "card_id": "OP03-072",
+          "quantity": 4
+        },
+        {
+          "card_id": "OP02-091",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "name": "black-removal",
+      "leader_id": "OP03-076",
+      "description": "Mono-black CP removal. Cost-reduction (Tsuru, Brook, Kalifa, Kuzan, Ice Age) feeds K.O. effects (Wanze, Koby, Sakazuki, Lucci leader), with [Blocker] Fukurou/Blueno and the [Counter] Six King Pistol for defense.",
+      "cards": [
+        {
+          "card_id": "OP02-106",
+          "quantity": 4
+        },
+        {
+          "card_id": "OP03-093",
+          "quantity": 4
+        },
+        {
+          "card_id": "OP02-115",
+          "quantity": 4
+        },
+        {
+          "card_id": "OP03-088",
+          "quantity": 4
+        },
+        {
+          "card_id": "EB01-046",
+          "quantity": 4
+        },
+        {
+          "card_id": "OP02-098",
+          "quantity": 4
+        },
+        {
+          "card_id": "OP03-081",
+          "quantity": 4
+        },
+        {
+          "card_id": "OP02-096",
+          "quantity": 4
+        },
+        {
+          "card_id": "OP03-080",
+          "quantity": 4
+        },
+        {
+          "card_id": "OP03-090",
+          "quantity": 4
+        },
+        {
+          "card_id": "OP02-099",
+          "quantity": 2
+        },
+        {
+          "card_id": "OP03-097",
+          "quantity": 4
+        },
+        {
+          "card_id": "OP02-117",
+          "quantity": 4
+        }
+      ]
+    },
+    {
+      "name": "yellow-trigger",
+      "leader_id": "OP03-099",
+      "description": "Mono-yellow Big Mom Pirates trigger deck. Stacks Life with [Trigger] cards (Kingbaum, Perospero, Bege, Carmel, Sentomaru, Thunder Bolt), manipulates life totals (Sanji, Ikoku Sovereignty) and defends with [Blocker] Shirley, Gan.Fall and the Sanji blockers.",
+      "cards": [
+        {
+          "card_id": "OP03-115",
+          "quantity": 2
+        },
+        {
+          "card_id": "OP03-102",
+          "quantity": 4
+        },
+        {
+          "card_id": "OP04-113",
+          "quantity": 4
+        },
+        {
+          "card_id": "OP04-101",
+          "quantity": 4
+        },
+        {
+          "card_id": "OP03-100",
+          "quantity": 4
+        },
+        {
+          "card_id": "OP03-113",
+          "quantity": 2
+        },
+        {
+          "card_id": "OP04-100",
+          "quantity": 4
+        },
+        {
+          "card_id": "OP03-104",
+          "quantity": 4
+        },
+        {
+          "card_id": "EB01-054",
+          "quantity": 2
+        },
+        {
+          "card_id": "OP03-108",
+          "quantity": 4
+        },
+        {
+          "card_id": "OP12-104",
+          "quantity": 4
+        },
+        {
+          "card_id": "OP04-104",
+          "quantity": 2
+        },
+        {
+          "card_id": "EB02-054",
+          "quantity": 2
+        },
+        {
+          "card_id": "OP03-118",
+          "quantity": 4
+        },
+        {
+          "card_id": "OP03-121",
+          "quantity": 4
+        }
+      ]
+    }
+  ]
+}

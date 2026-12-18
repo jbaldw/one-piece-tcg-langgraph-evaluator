@@ -34,6 +34,8 @@ testpaths = ["tests"]
 [tool.ruff]
 line-length = 100
 target-version = "py312"
+# Card specs are a compact DSL built on `from helpers import *`, not app code.
+extend-exclude = ["engine/cards/spec"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP"]

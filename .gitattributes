@@ -1,0 +1,2 @@
+# Built bundle (see engine/README.md): hide from diffs and language stats.
+src/op_tcg_evaluator/engine/sim.mjs linguist-generated=true -diff

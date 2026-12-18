@@ -6,6 +6,7 @@ from conftest import LEADER, LEGAL_DECK, make_deck
 from op_tcg_evaluator.deck import Deck
 from op_tcg_evaluator.graph import DeckState, build_graph
 from op_tcg_evaluator.models import EvaluationResult
+from op_tcg_evaluator.simulate import OpponentResult, SimulationError, SimulationReport
 
 FAKE_RESULT = EvaluationResult(score=70, strengths=["s"], weaknesses=["w"], suggestions=["x"])
 TOO_SMALL = make_deck(("OP01-002", 4))
@@ -116,3 +117,89 @@ def test_illegal_given_deck_is_not_regenerated(card_store, regulation):
     assert final.evaluation is None
     assert any("OP01-030 (Green Card) is Green" in e for e in final.errors)
     assert claude.deck_prompts == [] and claude.evaluation_prompts == []
+
+
+REPORT = SimulationReport(
+    engine_commit="abc",
+    bot="heuristic",
+    games_per_opponent=4,
+    results=[
+        OpponentResult(
+            opponent="red-aggro",
+            games=4,
+            wins=3,
+            losses=1,
+            stopped=0,
+            games_going_first=2,
+            wins_going_first=2,
+            average_turns=9.0,
+        )
+    ],
+)
+
+
+def _run_with_simulation(state, claude, card_store, regulation, run_simulation):
+    graph = build_graph(
+        card_store, regulation, claude.ask_for_deck, claude.ask_for_evaluation, run_simulation
+    )
+    return DeckState.model_validate(graph.invoke(state))
+
+
+def test_simulation_results_reach_the_evaluation_prompt(card_store, regulation):
+    claude, simulated = FakeClaude(), []
+
+    def run_simulation(deck):
+        simulated.append(deck)
+        return REPORT
+
+    final = _run_with_simulation(
+        DeckState(leader_id=LEADER, deck=LEGAL_DECK), claude, card_store, regulation, run_simulation
+    )
+    assert simulated == [LEGAL_DECK]
+    assert final.simulation == REPORT
+    assert final.evaluation == FAKE_RESULT
+    assert (
+        "vs red-aggro: 3 wins, 1 losses, 0 unfinished (win rate 75%" in claude.evaluation_prompts[0]
+    )
+
+
+def test_failed_simulation_still_evaluates(card_store, regulation):
+    def run_simulation(deck):
+        raise SimulationError(["Node.js 22 or newer is needed"])
+
+    claude = FakeClaude()
+    final = _run_with_simulation(
+        DeckState(leader_id=LEADER, deck=LEGAL_DECK), claude, card_store, regulation, run_simulation
+    )
+    assert final.simulation is None
+    assert final.simulation_error == "Node.js 22 or newer is needed"
+    assert final.evaluation == FAKE_RESULT
+    assert "<simulation>" not in claude.evaluation_prompts[0]
+
+
+def test_illegal_deck_is_never_simulated(card_store, regulation):
+    def run_simulation(deck):
+        raise AssertionError("simulated an illegal deck")
+
+    final = _run_with_simulation(
+        DeckState(leader_id=LEADER, deck=OFF_COLOR),
+        FakeClaude(),
+        card_store,
+        regulation,
+        run_simulation,
+    )
+    assert final.errors and final.simulation is None
+
+
+def test_skip_evaluation_skips_simulation(card_store, regulation):
+    def run_simulation(deck):
+        raise AssertionError("simulated during generate")
+
+    final = _run_with_simulation(
+        DeckState(leader_id=LEADER, skip_evaluation=True),
+        FakeClaude(LEGAL_DECK),
+        card_store,
+        regulation,
+        run_simulation,
+    )
+    assert final.deck == LEGAL_DECK and final.simulation is None

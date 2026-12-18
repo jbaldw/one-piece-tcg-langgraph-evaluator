@@ -1,0 +1,175 @@
+{
+ "about": "Seed 50242 from the engine fuzz run: with plain bots, OP10-030 Smoker (in deck) was activated 300+ times and the game never finished.",
+ "seed": 50242,
+ "deck": {
+  "leader_id": "OP03-021",
+  "cards": [
+   {
+    "card_id": "PRB02-006",
+    "quantity": 2
+   },
+   {
+    "card_id": "OP17-026",
+    "quantity": 4
+   },
+   {
+    "card_id": "OP03-038",
+    "quantity": 2
+   },
+   {
+    "card_id": "ST16-004",
+    "quantity": 4
+   },
+   {
+    "card_id": "OP10-030",
+    "quantity": 1
+   },
+   {
+    "card_id": "OP10-040",
+    "quantity": 2
+   },
+   {
+    "card_id": "EB02-015",
+    "quantity": 2
+   },
+   {
+    "card_id": "ST02-017",
+    "quantity": 4
+   },
+   {
+    "card_id": "ST24-004",
+    "quantity": 2
+   },
+   {
+    "card_id": "OP14-022",
+    "quantity": 2
+   },
+   {
+    "card_id": "OP07-034",
+    "quantity": 4
+   },
+   {
+    "card_id": "EB01-019",
+    "quantity": 1
+   },
+   {
+    "card_id": "OP01-059",
+    "quantity": 1
+   },
+   {
+    "card_id": "OP01-032",
+    "quantity": 1
+   },
+   {
+    "card_id": "OP02-038",
+    "quantity": 1
+   },
+   {
+    "card_id": "OP11-030",
+    "quantity": 1
+   },
+   {
+    "card_id": "OP01-040",
+    "quantity": 2
+   },
+   {
+    "card_id": "EB01-014",
+    "quantity": 4
+   },
+   {
+    "card_id": "OP03-027",
+    "quantity": 2
+   },
+   {
+    "card_id": "OP07-036",
+    "quantity": 3
+   },
+   {
+    "card_id": "OP07-029",
+    "quantity": 1
+   },
+   {
+    "card_id": "EB02-021",
+    "quantity": 4
+   }
+  ]
+ },
+ "opponent": {
+  "name": "smoker-opponent",
+  "leader_id": "OP11-062",
+  "cards": [
+   {
+    "card_id": "ST10-012",
+    "quantity": 4
+   },
+   {
+    "card_id": "OP01-110",
+    "quantity": 4
+   },
+   {
+    "card_id": "OP12-079",
+    "quantity": 1
+   },
+   {
+    "card_id": "OP17-067",
+    "quantity": 3
+   },
+   {
+    "card_id": "OP03-069",
+    "quantity": 1
+   },
+   {
+    "card_id": "OP02-089",
+    "quantity": 4
+   },
+   {
+    "card_id": "OP16-069",
+    "quantity": 1
+   },
+   {
+    "card_id": "EB03-036",
+    "quantity": 2
+   },
+   {
+    "card_id": "OP11-068",
+    "quantity": 1
+   },
+   {
+    "card_id": "P-093",
+    "quantity": 4
+   },
+   {
+    "card_id": "OP11-064",
+    "quantity": 4
+   },
+   {
+    "card_id": "OP04-070",
+    "quantity": 4
+   },
+   {
+    "card_id": "OP03-060",
+    "quantity": 2
+   },
+   {
+    "card_id": "OP10-070",
+    "quantity": 1
+   },
+   {
+    "card_id": "OP05-070",
+    "quantity": 4
+   },
+   {
+    "card_id": "OP03-059",
+    "quantity": 2
+   },
+   {
+    "card_id": "OP15-063",
+    "quantity": 4
+   },
+   {
+    "card_id": "OP17-061",
+    "quantity": 4
+   }
+  ]
+ }
+}
