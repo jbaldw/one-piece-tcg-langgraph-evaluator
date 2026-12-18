@@ -1,0 +1,364 @@
+Card mechanics the pinned engine lacks, needed by OP18 and EB05 cards.
+Applied by engine/build.Dockerfile with `git apply` from the engine repo root.
+Re-check this patch whenever ENGINE_COMMIT changes.
+
+1. hasKeyword filter `negate` for "without [Keyword]" wordings (EB05-010).
+2. Stage cards can carry a Counter, in the counter step and for the bot (OP18-021).
+3. "K.O. 1 of your Stages" costs include the Stage when the cost filters name the Stage category
+   (OP18-063, OP18-066, OP18-072).
+4. A "takeDamage" replacement event offered before each point of battle damage (EB05-052).
+5. activateEffect `previousActionTargets`, to run a revealed card's [Trigger] (OP18-105).
+
+diff --git a/submodules/one-piece/packages/engine/src/automation/heuristic-strategy.ts b/submodules/one-piece/packages/engine/src/automation/heuristic-strategy.ts
+index b31b6e6..933187f 100644
+--- a/submodules/one-piece/packages/engine/src/automation/heuristic-strategy.ts
++++ b/submodules/one-piece/packages/engine/src/automation/heuristic-strategy.ts
+@@ -785,7 +785,7 @@ function resolveBattleCounter(
+   for (const option of prompt.options) {
+     if (option.enabled === false || state.cards[option.id] === undefined) continue;
+     const card = getCardForInstance(state, option.id);
+-    if (card.cardType === "character") {
++    if (card.cardType === "character" || card.cardType === "stage") {
+       const value = getCardCounter(state, option.id);
+       if (value > 0) {
+         usable.push({ id: option.id, cost: baseCost(card), value });
+diff --git a/submodules/one-piece/packages/engine/src/battle.ts b/submodules/one-piece/packages/engine/src/battle.ts
+index fb53ead..97db30a 100644
+--- a/submodules/one-piece/packages/engine/src/battle.ts
++++ b/submodules/one-piece/packages/engine/src/battle.ts
+@@ -40,6 +40,7 @@ import {
+ } from "./effects/permanent.ts";
+ import {
+   findKoReplacements,
++  findRemovalReplacements,
+   replacementOptionId,
+   replacementChoiceLabel,
+ } from "./effects/replacements.ts";
+@@ -212,7 +213,8 @@ export function beginBattleCounterStep(state: MatchState) {
+   const options: PromptOption[] = player.hand.map((instanceId) => {
+     const card = getCardForInstance(state, instanceId);
+     const counter = getCardCounter(state, instanceId);
+-    const isCharacterCounter = card.cardType === "character" && counter > 0;
++    // Stage cards can carry a Counter granted by effects (OP18-021).
++    const isCharacterCounter = (card.cardType === "character" || card.cardType === "stage") && counter > 0;
+     const isEventCounter = card.cardType === "event" && effectBlocksFor(card, "counter").length > 0;
+     const label = isCharacterCounter
+       ? `${cardName(card)} (+${counter})`
+@@ -345,12 +347,85 @@ function enqueueBattleDamageEffects(state: MatchState, battle: NonNullable<Match
+   );
+ }
+ 
++/** Offers "if you would take damage, ... instead" replacements before 1 point of battle damage. */
++function promptForBattleDamageReplacement(
++  state: MatchState,
++  battle: NonNullable<MatchState["battle"]>,
++): boolean {
++  const damageRemaining = battle.damageRemaining ?? 0;
++  if (battle.damageReplacementDeclinedAt === damageRemaining) {
++    return false;
++  }
++  const leaderId = battle.targetId;
++  const defendingSeat = getInstance(state, leaderId).controller;
++  const replacements = findRemovalReplacements(
++    state,
++    leaderId,
++    getInstance(state, battle.attackerId).controller,
++    "battle",
++    new Set(["takeDamage"]),
++    battle.attackerId,
++  ).filter((candidate) => candidate.controller === defendingSeat);
++  if (replacements.length === 0) {
++    return false;
++  }
++  const replacementChoices = replacements.map((candidate) => ({
++    id: replacementOptionId(candidate),
++    sourceInstanceId: candidate.sourceInstanceId,
++    replacementEffectIndex: candidate.replacementEffectIndex,
++    replacementEffectKey: candidate.effectKey,
++    replacementAction: candidate.effect.replacementAction,
++    replacementTargetIds: [leaderId],
++  }));
++  createChoicePrompt(state, {
++    choiceKind: replacements.length > 1 ? "chooseOption" : "confirm",
++    seat: defendingSeat,
++    label: `${cardName(getCardForInstance(state, replacements[0]!.sourceInstanceId))} may replace the damage.`,
++    details: "Apply the replacement effect instead of taking 1 damage?",
++    sourceCardId: getInstance(state, replacements[0]!.sourceInstanceId).cardId,
++    sourceInstanceId: replacements[0]!.sourceInstanceId,
++    eventId: battle.id,
++    options:
++      replacements.length > 1
++        ? [
++            { id: "no", label: "Take the damage", value: "no" },
++            ...replacementChoices.map((choice) => ({
++              id: choice.id,
++              value: choice.id,
++              label: replacementChoiceLabel(state, choice.sourceInstanceId),
++              targetId: choice.sourceInstanceId,
++            })),
++          ]
++        : [
++            { id: "no", label: "Take the damage", value: "no" },
++            { id: "yes", label: "Apply replacement", value: "yes" },
++          ],
++    minSelections: 1,
++    maxSelections: 1,
++    context: { battleId: battle.id, replacement: "takeDamage" },
++    resolutionContext: {
++      intent: "battleDamageReplacement",
++      battleId: battle.id,
++      controller: defendingSeat,
++      damageRemaining,
++      replacementChoices,
++    },
++  });
++  return true;
++}
++
+ export function continueLeaderDamage(state: MatchState) {
+   const battle = state.battle;
+   if (!battle || battle.damageRemaining === null) {
+     return;
+   }
+   if (battle.damageRemaining === 0) {
++    if (battle.result !== "hit") {
++      // Every point of damage was replaced, so no damage was dealt or taken.
++      battle.result = "no_damage";
++      enqueueResolution(state, { kind: "battleDamageComplete", battleId: battle.id });
++      return;
++    }
+     enqueueBattleDamageEffects(state, battle);
+     enqueueResolution(state, { kind: "battleDamageComplete", battleId: battle.id });
+     return;
+@@ -359,6 +434,12 @@ export function continueLeaderDamage(state: MatchState) {
+   const target = getInstance(state, battle.targetId);
+   const defendingSeat = target.controller;
+   const defender = getPlayer(state, defendingSeat);
++  if (
++    !(defender.life.length === 0 && battle.result === "hit") &&
++    promptForBattleDamageReplacement(state, battle)
++  ) {
++    return;
++  }
+   if (defender.life.length === 0) {
+     if (battle.result === "hit") {
+       battle.damageRemaining = 0;
+@@ -1110,7 +1191,7 @@ export function resolvePrompt(
+       if (
+         selectedCards.some(
+           ({ card, counter }) =>
+-            !(card.cardType === "character" && counter > 0) &&
++            !((card.cardType === "character" || card.cardType === "stage") && counter > 0) &&
+             !(card.cardType === "event" && effectBlocksFor(card, "counter").length > 0),
+         )
+       ) {
+@@ -1150,7 +1231,7 @@ export function resolvePrompt(
+ 
+       for (const instanceId of selectedIds) {
+         const card = getCardForInstance(state, instanceId);
+-        if (card.cardType === "character" && getCardCounter(state, instanceId) > 0) {
++        if ((card.cardType === "character" || card.cardType === "stage") && getCardCounter(state, instanceId) > 0) {
+           counterTotal += getCardCounter(state, instanceId);
+           // The aggregate "counters with X, Y." line below is the single
+           // player-facing record; per-card zone movements would repeat it
+@@ -1199,6 +1280,56 @@ export function resolvePrompt(
+       });
+       return true;
+     }
++    case "battleDamageReplacement": {
++      const context = prompt.resolutionContext;
++      const battle = state.battle;
++      if (
++        !battle ||
++        battle.id !== context.battleId ||
++        battle.damageRemaining !== context.damageRemaining ||
++        command.seat !== context.controller
++      ) {
++        return false;
++      }
++      const choice =
++        context.replacementChoices.length === 1 && command.optionId === "yes"
++          ? context.replacementChoices[0]
++          : context.replacementChoices.find((candidate) => candidate.id === command.optionId);
++      if (!choice) {
++        if (command.optionId !== "no") return false;
++        battle.damageReplacementDeclinedAt = context.damageRemaining;
++        continueLeaderDamage(state);
++        return true;
++      }
++      getInstance(state, choice.sourceInstanceId).usedEffectKeys.push(choice.replacementEffectKey);
++      battle.damageRemaining = context.damageRemaining - 1;
++      battle.damageReplacementDeclinedAt = undefined;
++      emitLog(
++        state,
++        context.controller,
++        `${cardName(getCardForInstance(state, choice.sourceInstanceId))} replaces 1 damage.`,
++        { sourceInstanceId: choice.sourceInstanceId, eventId: battle.id, visibility: "public" },
++      );
++      // Queued first so the replacement action, queued next in front of it, resolves before damage continues.
++      enqueueResolution(state, { kind: "battleDamageContinue", battleId: battle.id }, { next: true });
++      enqueueResolution(
++        state,
++        {
++          kind: "effectAction",
++          sourceInstanceId: choice.sourceInstanceId,
++          controller: context.controller,
++          action: choice.replacementAction,
++          replacementProcess: extendReplacementProcess(
++            state,
++            choice.sourceInstanceId,
++            choice.replacementEffectKey,
++          ),
++          previousActionTargetIds: [battle.targetId],
++        },
++        { next: true },
++      );
++      return true;
++    }
+     case "battleKoReplacement": {
+       const originalContext = prompt.resolutionContext;
+       if (originalContext.replacementRequired && command.optionId === "no") return false;
+diff --git a/submodules/one-piece/packages/engine/src/effects/actions.ts b/submodules/one-piece/packages/engine/src/effects/actions.ts
+index e809e46..014471b 100644
+--- a/submodules/one-piece/packages/engine/src/effects/actions.ts
++++ b/submodules/one-piece/packages/engine/src/effects/actions.ts
+@@ -1721,8 +1721,14 @@ export function candidatesForKoCharacterCost(
+   sourceInstanceId: string,
+   cost: KoCharacterCost,
+ ): string[] {
+-  return getPlayer(state, controller)
+-    .characterArea.filter((entry): entry is string => Boolean(entry))
++  const player = getPlayer(state, controller);
++  // "K.O. 1 of your Stages" costs (OP18-063/066/072) name the Stage category explicitly;
++  // every other K.O. cost keeps its Character-only pool.
++  const includesStage = (cost.filters ?? []).some(
++    (filter) => filter.filter === "cardCategory" && filter.value === "stage",
++  );
++  return [...player.characterArea, ...(includesStage ? [player.stageArea] : [])]
++    .filter((entry): entry is string => Boolean(entry))
+     .filter(
+       (instanceId) =>
+         !isCharacterRemovalPreventedByPermanentEffect(state, instanceId, controller) &&
+@@ -5819,7 +5825,9 @@ export function processEffectAction(
+       return false;
+     }
+     case "activateEffect": {
+-      const targetIds = action.target
++      const targetIds = action.previousActionTargets
++        ? (previousActionTargetIds ?? [])
++        : action.target
+         ? resolveActionTargets(
+             state,
+             controller,
+diff --git a/submodules/one-piece/packages/engine/src/effects/targeting.ts b/submodules/one-piece/packages/engine/src/effects/targeting.ts
+index 01a962e..4a64171 100644
+--- a/submodules/one-piece/packages/engine/src/effects/targeting.ts
++++ b/submodules/one-piece/packages/engine/src/effects/targeting.ts
+@@ -142,7 +142,10 @@ export function matchesTargetFilter(
+         matches: filter.value === (candidate.rested ? "rested" : "active"),
+       };
+     case "hasKeyword":
+-      return { supported: true, matches: getKeywords(state, candidateId).has(filter.value) };
++      return {
++        supported: true,
++        matches: getKeywords(state, candidateId).has(filter.value) !== (filter.negate === true),
++      };
+     case "hasTrigger": {
+       const hasTrigger =
+         (card.cardType === "event" || card.cardType === "stage" || card.cardType === "character") &&
+diff --git a/submodules/one-piece/packages/engine/src/shared.ts b/submodules/one-piece/packages/engine/src/shared.ts
+index 41edd88..ee439cf 100644
+--- a/submodules/one-piece/packages/engine/src/shared.ts
++++ b/submodules/one-piece/packages/engine/src/shared.ts
+@@ -131,12 +131,13 @@ export function baseCost(card: OPCard): number {
+ 
+ export function getCardCounter(state: MatchState, instanceId: string): number {
+   const card = getCardForInstance(state, instanceId);
+-  if (card.cardType !== "character") {
++  if (card.cardType !== "character" && card.cardType !== "stage") {
+     return 0;
+   }
+   return (
+     getPermanentSetCounter(state, instanceId) ??
+-    (card.counter ?? 0) + getPermanentModifierTotal(state, instanceId, "counter")
++    ((card.cardType === "character" ? card.counter : undefined) ?? 0) +
++      getPermanentModifierTotal(state, instanceId, "counter")
+   );
+ }
+ 
+diff --git a/submodules/one-piece/packages/engine/src/types.ts b/submodules/one-piece/packages/engine/src/types.ts
+index 9aa4540..438df42 100644
+--- a/submodules/one-piece/packages/engine/src/types.ts
++++ b/submodules/one-piece/packages/engine/src/types.ts
+@@ -451,6 +451,13 @@ export type PromptResolutionContext =
+       intent: "battleCounter";
+       battleId: string;
+     }
++  | {
++      intent: "battleDamageReplacement";
++      battleId: string;
++      controller: MatchSeat;
++      damageRemaining: number;
++      replacementChoices: ReplacementSelection[];
++    }
+   | {
+       intent: "battleKoReplacement";
+       replacementChoices?: ReplacementSelection[];
+@@ -461,7 +468,7 @@ export type PromptResolutionContext =
+       candidateIds: string[];
+       sourceInstanceId?: string;
+       replacementEffectIndex?: number;
+-      replacementEvent?: "ko" | "leaveField" | "loseGame" | "removeFromField" | "rested";
++      replacementEvent?: "ko" | "leaveField" | "loseGame" | "removeFromField" | "rested" | "takeDamage";
+       replacementEffectKey?: string;
+       replacementAction?: Action;
+     }
+@@ -1345,6 +1352,8 @@ export interface BattleState {
+   attackPower: number;
+   defensePower: number;
+   damageRemaining: number | null;
++  /** damageRemaining value at which the defender declined a damage replacement. */
++  damageReplacementDeclinedAt?: number;
+   result: "pending" | "hit" | "ko" | "blocked" | "no_damage";
+   completionQueued?: boolean;
+   powerCompared?: boolean;
+diff --git a/submodules/one-piece/packages/types/src/effect/action.ts b/submodules/one-piece/packages/types/src/effect/action.ts
+index 0dfefe1..0ff8f63 100644
+--- a/submodules/one-piece/packages/types/src/effect/action.ts
++++ b/submodules/one-piece/packages/types/src/effect/action.ts
+@@ -664,6 +664,8 @@ export interface ActivateEffectAction {
+   action: "activateEffect";
+   effectTrigger: EffectTrigger;
+   target?: Target;
++  /** Activate the cards a preceding action selected, such as a reveal from hand (OP18-105). */
++  previousActionTargets?: boolean;
+   condition?: Condition;
+ }
+ 
+diff --git a/submodules/one-piece/packages/types/src/effect/effect.ts b/submodules/one-piece/packages/types/src/effect/effect.ts
+index 741ac31..db9da30 100644
+--- a/submodules/one-piece/packages/types/src/effect/effect.ts
++++ b/submodules/one-piece/packages/types/src/effect/effect.ts
+@@ -49,7 +49,8 @@ export interface PermanentEffect {
+ }
+ 
+ export interface ReplacementEffect {
+-  replacedEvent: "ko" | "removeFromField" | "loseGame" | "leaveField" | "rested";
++  /** "takeDamage" covers battle damage to the source controller's Leader (EB05-052). */
++  replacedEvent: "ko" | "removeFromField" | "loseGame" | "leaveField" | "rested" | "takeDamage";
+   target?: Target;
+   source?: "opponentEffect" | "opponentCharacterEffect" | "battle" | "effect";
+   replacementAction: Action;
+diff --git a/submodules/one-piece/packages/types/src/effect/target.ts b/submodules/one-piece/packages/types/src/effect/target.ts
+index 55fad9f..fca8d77 100644
+--- a/submodules/one-piece/packages/types/src/effect/target.ts
++++ b/submodules/one-piece/packages/types/src/effect/target.ts
+@@ -124,6 +124,8 @@ export interface AttachedDonFilter {
+ export interface HasKeywordFilter {
+   filter: "hasKeyword";
+   value: Keyword;
++  /** True for printed "without [Keyword]" wordings. */
++  negate?: boolean;
+ }
+ 
+ export interface HasTriggerFilter {

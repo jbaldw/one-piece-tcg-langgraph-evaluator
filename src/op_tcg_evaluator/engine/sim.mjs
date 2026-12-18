@@ -132317,6 +132317,9594 @@ const pMonkeyDLuffy159 = {
 	} }
 };
 //#endregion
+//#region ../cards/src/cards/characters/eb05-001-jewelry-bonney.i18n.ts
+const eb05JewelryBonney001I18n = { en: {
+	name: "Jewelry Bonney",
+	effect: "[On Play] If your Leader has the {Supernovas} type, draw 2 cards and play up to 2 Character cards with 2000 power or less from your hand.[Activate: Main] [Once Per Turn] Give up to 1 of your opponent's Leader or Characters with 6000 power or more-1000 power until the end of your opponent's next End Phase.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-001_OuPDQ0M.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/eb05-001-jewelry-bonney.ts
+const eb05JewelryBonney001 = {
+	id: "EB05-001",
+	canonicalId: "EB05-001",
+	slug: "jewelry-bonney/eb05-001",
+	name: "Jewelry Bonney",
+	printings: [{
+		id: "EB05-001",
+		artId: "EB05-001",
+		setCode: "EB05",
+		collectorNumber: "001",
+		rarity: "SR",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-001_OuPDQ0M.jpg"
+	}, {
+		id: "EB05-001_p1",
+		artId: "EB05-001_p1",
+		setCode: "EB05",
+		collectorNumber: "001",
+		rarity: "SR",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-001_p1_fSMCWTD.jpg",
+		label: "Jewelry Bonney (Super Rare Alternate Art)"
+	}],
+	cardType: "character",
+	color: ["red"],
+	rarity: "SR",
+	setId: "EB05",
+	cost: 5,
+	power: 7e3,
+	traits: ["Supernovas", "Bonney Pirates"],
+	attribute: "special",
+	effect: "[On Play] If your Leader has the {Supernovas} type, draw 2 cards and play up to 2 Character cards with 2000 power or less from your hand.\n[Activate: Main] [Once Per Turn] Give up to 1 of your opponent's Leader or Characters with 6000 power or more −1000 power until the end of your opponent's next End Phase.",
+	effects: { "effects": [{
+		"trigger": "onPlay",
+		"conditions": [{
+			"condition": "leaderTrait",
+			"trait": "Supernovas",
+			"match": "exact"
+		}],
+		"actions": [{
+			"action": "draw",
+			"player": "self",
+			"amount": 2
+		}, {
+			"action": "play",
+			"source": {
+				"player": "self",
+				"zone": "hand"
+			},
+			"count": {
+				"amount": 2,
+				"upTo": true
+			},
+			"filters": [{
+				"filter": "cardCategory",
+				"value": "character"
+			}, {
+				"filter": "power",
+				"comparison": "lte",
+				"value": 2e3
+			}]
+		}]
+	}, {
+		"trigger": "activateMain",
+		"actions": [{
+			"action": "modifyPower",
+			"target": {
+				"player": "opponent",
+				"zones": ["leader", "character"],
+				"count": {
+					"amount": 1,
+					"upTo": true
+				},
+				"filters": [{
+					"filter": "power",
+					"comparison": "gte",
+					"value": 6e3
+				}]
+			},
+			"value": -1e3,
+			"duration": "untilEndOfOpponentNextEndPhase"
+		}],
+		"oncePerTurn": true
+	}] },
+	i18n: eb05JewelryBonney001I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/eb05-002-doll.i18n.ts
+const eb05Doll002I18n = { en: {
+	name: "Doll",
+	effect: "[On Play] Look at 5 cards from the top of your deck; reveal up to 2 {Navy} type cards with a cost of 2 or more and add them to your hand, then place the rest at the bottom of your deck in any order. Then, trash 1 card from your hand.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-002_4P5lyRi.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/eb05-002-doll.ts
+const eb05Doll002 = {
+	id: "EB05-002",
+	canonicalId: "EB05-002",
+	slug: "doll/eb05-002",
+	name: "Doll",
+	printings: [{
+		id: "EB05-002",
+		artId: "EB05-002",
+		setCode: "EB05",
+		collectorNumber: "002",
+		rarity: "R",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-002_4P5lyRi.jpg"
+	}],
+	cardType: "character",
+	color: ["red"],
+	rarity: "R",
+	setId: "EB05",
+	cost: 1,
+	power: 2e3,
+	counter: 1e3,
+	traits: ["Navy"],
+	attribute: "strike",
+	effect: "[On Play] Look at 5 cards from the top of your deck; reveal up to 2 {Navy} type cards with a cost of 2 or more and add them to your hand, then place the rest at the bottom of your deck in any order. Then, trash 1 card from your hand.",
+	effects: { "effects": [{
+		"trigger": "onPlay",
+		"actions": [{
+			"action": "search",
+			"lookCount": 5,
+			"source": {
+				"player": "self",
+				"zone": "deck"
+			},
+			"revealCount": {
+				"amount": 2,
+				"upTo": true
+			},
+			"revealDestination": "hand",
+			"remainderPosition": "bottom",
+			"revealFilters": [{
+				"filter": "trait",
+				"value": "Navy",
+				"match": "exact"
+			}, {
+				"filter": "cost",
+				"comparison": "gte",
+				"value": 2
+			}]
+		}, {
+			"action": "trashFromHand",
+			"player": "self",
+			"amount": 1
+		}]
+	}] },
+	i18n: eb05Doll002I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/eb05-003-pasia.ts
+const eb05Pasia003 = {
+	id: "EB05-003",
+	canonicalId: "EB05-003",
+	slug: "pasia/eb05-003",
+	name: "Pasia",
+	printings: [{
+		id: "EB05-003",
+		artId: "EB05-003",
+		setCode: "EB05",
+		collectorNumber: "003",
+		rarity: "C",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-003_6D8PTZV.jpg"
+	}],
+	cardType: "character",
+	color: ["red"],
+	rarity: "C",
+	setId: "EB05",
+	cost: 1,
+	power: 3e3,
+	counter: 1e3,
+	traits: ["Sabaody Archipelago"],
+	attribute: "wisdom",
+	effect: "",
+	i18n: { en: {
+		name: "Pasia",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-003_6D8PTZV.jpg"
+	} }
+};
+//#endregion
+//#region ../cards/src/cards/characters/eb05-004-baby-5.i18n.ts
+const eb05Baby5004I18n = { en: {
+	name: "Baby 5",
+	effect: "[On Play] You may reveal 2 Event cards from your hand: Draw 2 cards.[On K.O.] Play up to 1 Character card with 6000 power or less from your hand rested.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-004_A5NFkrc.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/eb05-004-baby-5.ts
+const eb05Baby5004 = {
+	id: "EB05-004",
+	canonicalId: "EB05-004",
+	slug: "baby-5/eb05-004",
+	name: "Baby 5",
+	printings: [{
+		id: "EB05-004",
+		artId: "EB05-004",
+		setCode: "EB05",
+		collectorNumber: "004",
+		rarity: "R",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-004_A5NFkrc.jpg"
+	}, {
+		id: "EB05-004_p1",
+		artId: "EB05-004_p1",
+		setCode: "EB05",
+		collectorNumber: "004",
+		rarity: "R",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-004_p1_yhS6mpz.jpg",
+		label: "Baby 5 (Alternate Art)"
+	}],
+	cardType: "character",
+	color: ["red"],
+	rarity: "R",
+	setId: "EB05",
+	cost: 4,
+	power: 6e3,
+	traits: ["Punk Hazard", "Donquixote Pirates"],
+	attribute: "special",
+	effect: "[On Play] You may reveal 2 Event cards from your hand: Draw 2 cards.\n[On K.O.] Play up to 1 Character card with 6000 power or less from your hand rested.",
+	effects: { "effects": [{
+		"trigger": "onPlay",
+		"costs": [{
+			"cost": "revealFromHand",
+			"amount": 2,
+			"filters": [{
+				"filter": "cardCategory",
+				"value": "event"
+			}]
+		}],
+		"actions": [{
+			"action": "draw",
+			"player": "self",
+			"amount": 2
+		}],
+		"optional": true
+	}, {
+		"trigger": "onKo",
+		"actions": [{
+			"action": "play",
+			"source": {
+				"player": "self",
+				"zone": "hand"
+			},
+			"count": {
+				"amount": 1,
+				"upTo": true
+			},
+			"filters": [{
+				"filter": "cardCategory",
+				"value": "character"
+			}, {
+				"filter": "power",
+				"comparison": "lte",
+				"value": 6e3
+			}],
+			"playState": "rested"
+		}]
+	}] },
+	i18n: eb05Baby5004I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/eb05-005-belo-betty.i18n.ts
+const eb05BeloBetty005I18n = { en: {
+	name: "Belo Betty",
+	effect: "[On Play] Up to 3 of your Characters with both the {Revolutionary Army} type and a [Trigger] gain +2000 power during this turn.\n[Activate: Main] You may trash this Character: Give up to 1 of your opponent's Characters -2000 power during this turn.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-005_QG9GKOB.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/eb05-005-belo-betty.ts
+const eb05BeloBetty005 = {
+	id: "EB05-005",
+	canonicalId: "EB05-005",
+	slug: "belo-betty/eb05-005",
+	name: "Belo Betty",
+	printings: [{
+		id: "EB05-005",
+		artId: "EB05-005",
+		setCode: "EB05",
+		collectorNumber: "005",
+		rarity: "C",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-005_QG9GKOB.jpg"
+	}],
+	cardType: "character",
+	color: ["red"],
+	rarity: "C",
+	setId: "EB05",
+	cost: 2,
+	power: 3e3,
+	counter: 1e3,
+	traits: ["Revolutionary Army"],
+	attribute: "special",
+	effect: "[On Play] Up to 3 of your Characters with both the {Revolutionary Army} type and a [Trigger] gain +2000 power during this turn.\n[Activate: Main] You may trash this Character: Give up to 1 of your opponent's Characters −2000 power during this turn.",
+	effects: { "effects": [{
+		"trigger": "onPlay",
+		"actions": [{
+			"action": "modifyPower",
+			"target": {
+				"player": "self",
+				"zones": ["character"],
+				"count": {
+					"amount": 3,
+					"upTo": true
+				},
+				"filters": [{
+					"filter": "trait",
+					"value": "Revolutionary Army",
+					"match": "exact"
+				}, {
+					"filter": "hasTrigger",
+					"value": true
+				}]
+			},
+			"value": 2e3,
+			"duration": "thisTurn"
+		}]
+	}, {
+		"trigger": "activateMain",
+		"costs": [{ "cost": "trashThisCard" }],
+		"actions": [{
+			"action": "modifyPower",
+			"target": {
+				"player": "opponent",
+				"zones": ["character"],
+				"count": {
+					"amount": 1,
+					"upTo": true
+				}
+			},
+			"value": -2e3,
+			"duration": "thisTurn"
+		}],
+		"optional": true
+	}] },
+	i18n: eb05BeloBetty005I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/eb05-006-miss-buckingham-stussy.i18n.ts
+const eb05MissBuckinghamStussy006I18n = { en: {
+	name: "Miss Buckingham Stussy",
+	effect: "[Activate: Main] [Once Per Turn] You may add 1 card from the top of your Life cards to your hand: Choose one:\n• Give up to 1 Character +3000 power during this turn.\n• Give up to 1 Character -4000 power during this turn.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-006_IvVYeAB.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/eb05-006-miss-buckingham-stussy.ts
+const eb05MissBuckinghamStussy006 = {
+	id: "EB05-006",
+	canonicalId: "EB05-006",
+	slug: "miss-buckingham-stussy/eb05-006",
+	name: "Miss Buckingham Stussy",
+	printings: [
+		{
+			id: "EB05-006",
+			artId: "EB05-006",
+			setCode: "EB05",
+			collectorNumber: "006",
+			rarity: "SR",
+			imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-006_IvVYeAB.jpg"
+		},
+		{
+			id: "EB05-006_p1",
+			artId: "EB05-006_p1",
+			setCode: "EB05",
+			collectorNumber: "006",
+			rarity: "SR",
+			imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-006_p1_I5MKjQa.jpg",
+			label: "Miss Buckingham Stussy (Super Rare Alternate Art)"
+		},
+		{
+			id: "EB05-006_p2",
+			artId: "EB05-006_p2",
+			setCode: "EB05",
+			collectorNumber: "006",
+			rarity: "SR",
+			imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-006_p2_aHoWscK.jpg",
+			label: "Miss Buckingham Stussy (SP)"
+		}
+	],
+	cardType: "character",
+	color: ["red"],
+	rarity: "SR",
+	setId: "EB05",
+	cost: 2,
+	power: 2e3,
+	counter: 2e3,
+	traits: ["Rocks Pirates"],
+	attribute: "wisdom",
+	effect: "[Activate: Main] [Once Per Turn] You may add 1 card from the top of your Life cards to your hand: Choose one:\n• Give up to 1 Character +3000 power during this turn.\n• Give up to 1 Character −4000 power during this turn.",
+	effects: { "effects": [{
+		"trigger": "activateMain",
+		"costs": [{
+			"cost": "addLifeToHand",
+			"amount": 1,
+			"position": "top"
+		}],
+		"actions": [{
+			"action": "choice",
+			"options": [[{
+				"action": "modifyPower",
+				"target": {
+					"player": "any",
+					"zones": ["character"],
+					"count": {
+						"amount": 1,
+						"upTo": true
+					}
+				},
+				"value": 3e3,
+				"duration": "thisTurn"
+			}], [{
+				"action": "modifyPower",
+				"target": {
+					"player": "any",
+					"zones": ["character"],
+					"count": {
+						"amount": 1,
+						"upTo": true
+					}
+				},
+				"value": -4e3,
+				"duration": "thisTurn"
+			}]]
+		}],
+		"optional": true,
+		"oncePerTurn": true
+	}] },
+	i18n: eb05MissBuckinghamStussy006I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/eb05-007-monet.i18n.ts
+const eb05Monet007I18n = { en: {
+	name: "Monet",
+	effect: "[On Play] You may reveal a total of 3 Event or {Punk Hazard} type cards from your hand: Draw 1 card.[End of Your Turn] This Character gains +5000 power until the end of your opponent's next End Phase.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-007_4FwTUNL.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/eb05-007-monet.ts
+const eb05Monet007 = {
+	id: "EB05-007",
+	canonicalId: "EB05-007",
+	slug: "monet/eb05-007",
+	name: "Monet",
+	printings: [{
+		id: "EB05-007",
+		artId: "EB05-007",
+		setCode: "EB05",
+		collectorNumber: "007",
+		rarity: "C",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-007_4FwTUNL.jpg"
+	}],
+	cardType: "character",
+	color: ["red"],
+	rarity: "C",
+	setId: "EB05",
+	cost: 2,
+	power: 1e3,
+	counter: 2e3,
+	traits: ["Punk Hazard", "Donquixote Pirates"],
+	attribute: "special",
+	effect: "[On Play] You may reveal a total of 3 Event or {Punk Hazard} type cards from your hand: Draw 1 card.\n[End of Your Turn] This Character gains +5000 power until the end of your opponent's next End Phase.",
+	effects: { "effects": [{
+		"trigger": "onPlay",
+		"costs": [{
+			"cost": "revealFromHand",
+			"amount": 3,
+			"filters": [{
+				"filter": "anyOf",
+				"filters": [{
+					"filter": "cardCategory",
+					"value": "event"
+				}, {
+					"filter": "trait",
+					"value": "Punk Hazard",
+					"match": "exact"
+				}]
+			}]
+		}],
+		"actions": [{
+			"action": "draw",
+			"player": "self",
+			"amount": 1
+		}],
+		"optional": true
+	}, {
+		"trigger": "endOfYourTurn",
+		"actions": [{
+			"action": "modifyPower",
+			"target": {
+				"player": "self",
+				"zones": ["character"],
+				"count": { "amount": 1 },
+				"self": true
+			},
+			"value": 5e3,
+			"duration": "untilEndOfOpponentNextEndPhase"
+		}]
+	}] },
+	i18n: eb05Monet007I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/eb05-011-otohime.i18n.ts
+const eb05Otohime011I18n = { en: {
+	name: "Otohime",
+	effect: "[On Play] If your Leader is [Shirahoshi], you may turn 1 card from the top of your Life cards face-down: Rest up to 1 of your opponent's Characters with a cost of 5 or less.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-011_1FI53ge.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/eb05-011-otohime.ts
+const eb05Otohime011 = {
+	id: "EB05-011",
+	canonicalId: "EB05-011",
+	slug: "otohime/eb05-011",
+	name: "Otohime",
+	printings: [{
+		id: "EB05-011",
+		artId: "EB05-011",
+		setCode: "EB05",
+		collectorNumber: "011",
+		rarity: "C",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-011_1FI53ge.jpg"
+	}],
+	cardType: "character",
+	color: ["green"],
+	rarity: "C",
+	setId: "EB05",
+	cost: 1,
+	power: 0,
+	counter: 2e3,
+	traits: ["Merfolk", "Fish-Man Island"],
+	attribute: "wisdom",
+	effect: "[On Play] If your Leader is [Shirahoshi], you may turn 1 card from the top of your Life cards face-down: Rest up to 1 of your opponent's Characters with a cost of 5 or less.",
+	effects: { "effects": [{
+		"trigger": "onPlay",
+		"conditions": [{
+			"condition": "leaderName",
+			"name": "Shirahoshi"
+		}],
+		"costs": [{
+			"cost": "turnLifeFaceUp",
+			"count": 1,
+			"faceUp": false
+		}],
+		"actions": [{
+			"action": "rest",
+			"target": {
+				"player": "opponent",
+				"zones": ["character"],
+				"count": {
+					"amount": 1,
+					"upTo": true
+				},
+				"filters": [{
+					"filter": "cost",
+					"comparison": "lte",
+					"value": 5
+				}]
+			}
+		}],
+		"optional": true
+	}] },
+	i18n: eb05Otohime011I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/eb05-012-camie.i18n.ts
+const eb05Camie012I18n = { en: {
+	name: "Camie",
+	effect: "[On Play] Rest up to 1 of your opponent's Characters with a cost of 6 or less.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-012_YIi0cGx.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/eb05-012-camie.ts
+const eb05Camie012 = {
+	id: "EB05-012",
+	canonicalId: "EB05-012",
+	slug: "camie/eb05-012",
+	name: "Camie",
+	printings: [{
+		id: "EB05-012",
+		artId: "EB05-012",
+		setCode: "EB05",
+		collectorNumber: "012",
+		rarity: "R",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-012_YIi0cGx.jpg"
+	}],
+	cardType: "character",
+	color: ["green"],
+	rarity: "R",
+	setId: "EB05",
+	cost: 3,
+	power: 0,
+	counter: 2e3,
+	traits: ["Merfolk", "Fish-Man Island"],
+	attribute: "wisdom",
+	effect: "[On Play] Rest up to 1 of your opponent's Characters with a cost of 6 or less.",
+	effects: { "effects": [{
+		"trigger": "onPlay",
+		"actions": [{
+			"action": "rest",
+			"target": {
+				"player": "opponent",
+				"zones": ["character"],
+				"count": {
+					"amount": 1,
+					"upTo": true
+				},
+				"filters": [{
+					"filter": "cost",
+					"comparison": "lte",
+					"value": 6
+				}]
+			}
+		}]
+	}] },
+	i18n: eb05Camie012I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/eb05-013-shirley.i18n.ts
+const eb05Shirley013I18n = { en: {
+	name: "Shirley",
+	effect: "[On Your Opponent's Attack] [Once Per Turn] You may rest 1 of your DON!! cards: Your {Fish-Man} or {Merfolk} type Leader gains +2000 power during this battle.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-013_ZkCRpTc.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/eb05-013-shirley.ts
+const eb05Shirley013 = {
+	id: "EB05-013",
+	canonicalId: "EB05-013",
+	slug: "shirley/eb05-013",
+	name: "Shirley",
+	printings: [{
+		id: "EB05-013",
+		artId: "EB05-013",
+		setCode: "EB05",
+		collectorNumber: "013",
+		rarity: "C",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-013_ZkCRpTc.jpg"
+	}],
+	cardType: "character",
+	color: ["green"],
+	rarity: "C",
+	setId: "EB05",
+	cost: 3,
+	power: 4e3,
+	counter: 1e3,
+	traits: ["Merfolk", "Fish-Man Island"],
+	attribute: "wisdom",
+	effect: "[On Your Opponent's Attack] [Once Per Turn] You may rest 1 of your DON!! cards: Your {Fish-Man} or {Merfolk} type Leader gains +2000 power during this battle.",
+	effects: { "effects": [{
+		"trigger": "onOpponentAttack",
+		"costs": [{
+			"cost": "restDon",
+			"amount": 1
+		}],
+		"actions": [{
+			"action": "modifyPower",
+			"target": {
+				"player": "self",
+				"zones": ["leader"],
+				"count": { "amount": 1 },
+				"filters": [{
+					"filter": "anyOf",
+					"filters": [{
+						"filter": "trait",
+						"value": "Fish-Man",
+						"match": "exact"
+					}, {
+						"filter": "trait",
+						"value": "Merfolk",
+						"match": "exact"
+					}]
+				}]
+			},
+			"value": 2e3,
+			"duration": "thisBattle"
+		}],
+		"optional": true,
+		"oncePerTurn": true
+	}] },
+	i18n: eb05Shirley013I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/eb05-014-shirahoshi.i18n.ts
+const eb05Shirahoshi014I18n = { en: {
+	name: "Shirahoshi",
+	effect: "[On Play] Look at 5 cards from the top of your deck; reveal up to a total of 2 [Megalo] or {Neptunian} type cards and add them to your hand. Then, trash the rest.[Activate: Main] You may rest this Character: Up to 1 of your {Neptunian} type Characters with 6000 power or less gains [Rush] during this turn.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-014_ototXdA.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/eb05-014-shirahoshi.ts
+const eb05Shirahoshi014 = {
+	id: "EB05-014",
+	canonicalId: "EB05-014",
+	slug: "shirahoshi/eb05-014",
+	name: "Shirahoshi",
+	printings: [
+		{
+			id: "EB05-014",
+			artId: "EB05-014",
+			setCode: "EB05",
+			collectorNumber: "014",
+			rarity: "SR",
+			imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-014_ototXdA.jpg"
+		},
+		{
+			id: "EB05-014_p1",
+			artId: "EB05-014",
+			setCode: "EB05",
+			collectorNumber: "014",
+			rarity: "SR",
+			imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-014_4pIX3VX.jpg",
+			label: "Shirahoshi (Super Rare Alternate Art)"
+		},
+		{
+			id: "EB05-014_p2",
+			artId: "EB05-014_p2",
+			setCode: "EB05",
+			collectorNumber: "014",
+			rarity: "SR",
+			imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-014_p2.jpg",
+			label: "Shirahoshi (Manga)"
+		}
+	],
+	cardType: "character",
+	color: ["green"],
+	rarity: "SR",
+	setId: "EB05",
+	cost: 1,
+	power: 0,
+	traits: ["Merfolk", "Fish-Man Island"],
+	attribute: "wisdom",
+	effect: "[On Play] Look at 5 cards from the top of your deck; reveal up to a total of 2 [Megalo] or {Neptunian} type cards and add them to your hand. Then, trash the rest.\n[Activate: Main] You may rest this Character: Up to 1 of your {Neptunian} type Characters with 6000 power or less gains [Rush] during this turn.",
+	effects: { "effects": [{
+		"trigger": "onPlay",
+		"actions": [{
+			"action": "search",
+			"lookCount": 5,
+			"source": {
+				"player": "self",
+				"zone": "deck"
+			},
+			"revealCount": {
+				"amount": 2,
+				"upTo": true
+			},
+			"revealDestination": "hand",
+			"remainderPosition": "trash",
+			"revealFilters": [{
+				"filter": "anyOf",
+				"filters": [{
+					"filter": "name",
+					"value": "Megalo"
+				}, {
+					"filter": "trait",
+					"value": "Neptunian",
+					"match": "exact"
+				}]
+			}]
+		}]
+	}, {
+		"trigger": "activateMain",
+		"costs": [{ "cost": "restThisCard" }],
+		"actions": [{
+			"action": "grantKeyword",
+			"target": {
+				"player": "self",
+				"zones": ["character"],
+				"count": {
+					"amount": 1,
+					"upTo": true
+				},
+				"filters": [{
+					"filter": "trait",
+					"value": "Neptunian",
+					"match": "exact"
+				}, {
+					"filter": "power",
+					"comparison": "lte",
+					"value": 6e3
+				}]
+			},
+			"keyword": "rush",
+			"duration": "thisTurn"
+		}],
+		"optional": true
+	}] },
+	i18n: eb05Shirahoshi014I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/eb05-015-tashigi.ts
+const eb05Tashigi015 = {
+	id: "EB05-015",
+	canonicalId: "EB05-015",
+	slug: "tashigi/eb05-015",
+	name: "Tashigi",
+	printings: [{
+		id: "EB05-015",
+		artId: "EB05-015",
+		setCode: "EB05",
+		collectorNumber: "015",
+		rarity: "C",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-015_X6jtRp5.jpg"
+	}],
+	cardType: "character",
+	color: ["green"],
+	rarity: "C",
+	setId: "EB05",
+	cost: 5,
+	power: 7e3,
+	counter: 1e3,
+	traits: ["East Blue", "Navy"],
+	attribute: "slash",
+	effect: "",
+	i18n: { en: {
+		name: "Tashigi",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-015_X6jtRp5.jpg"
+	} }
+};
+//#endregion
+//#region ../cards/src/cards/characters/eb05-016-nico-robin.i18n.ts
+const eb05NicoRobin016I18n = { en: {
+	name: "Nico Robin",
+	effect: "[Your Turn] [On Play] Play up to 1 Character card with a cost of 5 or less and the \"Wisdom\" attribute from your hand.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-016_A8EFAsg.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/eb05-016-nico-robin.ts
+const eb05NicoRobin016 = {
+	id: "EB05-016",
+	canonicalId: "EB05-016",
+	slug: "nico-robin/eb05-016",
+	name: "Nico Robin",
+	printings: [
+		{
+			id: "EB05-016",
+			artId: "EB05-016",
+			setCode: "EB05",
+			collectorNumber: "016",
+			rarity: "SR",
+			imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-016_A8EFAsg.jpg",
+			label: "Nico Robin (016)"
+		},
+		{
+			id: "EB05-016_p1",
+			artId: "EB05-016_p1",
+			setCode: "EB05",
+			collectorNumber: "016",
+			rarity: "SR",
+			imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-016_p1_g4QPhOj.jpg",
+			label: "Nico Robin (016) (Super Rare Alternate Art)"
+		},
+		{
+			id: "EB05-016_p2",
+			artId: "EB05-016_p2",
+			setCode: "EB05",
+			collectorNumber: "016",
+			rarity: "SR",
+			imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-016_p2_oksEemQ.jpg",
+			label: "Nico Robin (016) (SP)"
+		}
+	],
+	cardType: "character",
+	color: ["green"],
+	rarity: "SR",
+	setId: "EB05",
+	cost: 6,
+	power: 6e3,
+	counter: 1e3,
+	traits: ["Straw Hat Crew"],
+	attribute: "wisdom",
+	effect: "[Your Turn] [On Play] Play up to 1 Character card with a cost of 5 or less and the <Wisdom> attribute from your hand.",
+	trigger: "Rest up to 1 of your opponent's Characters with a cost of 6 or less.",
+	effects: { "effects": [{
+		"trigger": "onPlay",
+		"conditions": [{
+			"condition": "turn",
+			"value": "your"
+		}],
+		"actions": [{
+			"action": "play",
+			"source": {
+				"player": "self",
+				"zone": "hand"
+			},
+			"count": {
+				"amount": 1,
+				"upTo": true
+			},
+			"filters": [
+				{
+					"filter": "cardCategory",
+					"value": "character"
+				},
+				{
+					"filter": "cost",
+					"comparison": "lte",
+					"value": 5
+				},
+				{
+					"filter": "attribute",
+					"value": "wisdom"
+				}
+			]
+		}]
+	}, {
+		"trigger": "trigger",
+		"actions": [{
+			"action": "rest",
+			"target": {
+				"player": "opponent",
+				"zones": ["character"],
+				"count": {
+					"amount": 1,
+					"upTo": true
+				},
+				"filters": [{
+					"filter": "cost",
+					"comparison": "lte",
+					"value": 6
+				}]
+			}
+		}]
+	}] },
+	i18n: eb05NicoRobin016I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/eb05-017-mermaid-cafe-dancers.i18n.ts
+const eb05MermaidCafeDancers017I18n = { en: {
+	name: "Mermaid Cafe Dancers",
+	effect: "[On Your Opponent's Attack] You may rest 1 of your DON!! cards and trash this Character: Your {Fish-Man} or {Merfolk} type Leader gains +4000 power during this battle.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-017_B60330q.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/eb05-017-mermaid-cafe-dancers.ts
+const eb05MermaidCafeDancers017 = {
+	id: "EB05-017",
+	canonicalId: "EB05-017",
+	slug: "mermaid-cafe-dancers/eb05-017",
+	name: "Mermaid Cafe Dancers",
+	printings: [{
+		id: "EB05-017",
+		artId: "EB05-017",
+		setCode: "EB05",
+		collectorNumber: "017",
+		rarity: "C",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-017_B60330q.jpg"
+	}],
+	cardType: "character",
+	color: ["green"],
+	rarity: "C",
+	setId: "EB05",
+	cost: 1,
+	power: 0,
+	counter: 2e3,
+	traits: ["Merfolk", "Fish-Man Island"],
+	attribute: "wisdom",
+	effect: "[On Your Opponent's Attack] You may rest 1 of your DON!! cards and trash this Character: Your {Fish-Man} or {Merfolk} type Leader gains +4000 power during this battle.",
+	effects: { "effects": [{
+		"trigger": "onOpponentAttack",
+		"costs": [{
+			"cost": "restDon",
+			"amount": 1
+		}, { "cost": "trashThisCard" }],
+		"actions": [{
+			"action": "modifyPower",
+			"target": {
+				"player": "self",
+				"zones": ["leader"],
+				"count": { "amount": 1 },
+				"filters": [{
+					"filter": "anyOf",
+					"filters": [{
+						"filter": "trait",
+						"value": "Fish-Man",
+						"match": "exact"
+					}, {
+						"filter": "trait",
+						"value": "Merfolk",
+						"match": "exact"
+					}]
+				}]
+			},
+			"value": 4e3,
+			"duration": "thisBattle"
+		}],
+		"optional": true
+	}] },
+	i18n: eb05MermaidCafeDancers017I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/eb05-018-rebecca.i18n.ts
+const eb05Rebecca018I18n = { en: {
+	name: "Rebecca",
+	effect: "[On Play] Up to 1 of your opponent's rested Characters with a cost of 6 or less will not become active in your opponent's next Refresh Phase.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-018_TdPAt3U.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/eb05-018-rebecca.ts
+const eb05Rebecca018 = {
+	id: "EB05-018",
+	canonicalId: "EB05-018",
+	slug: "rebecca/eb05-018",
+	name: "Rebecca",
+	printings: [{
+		id: "EB05-018",
+		artId: "EB05-018",
+		setCode: "EB05",
+		collectorNumber: "018",
+		rarity: "R",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-018_TdPAt3U.jpg"
+	}, {
+		id: "EB05-018_p1",
+		artId: "EB05-018",
+		setCode: "EB05",
+		collectorNumber: "018",
+		rarity: "R",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-018_KeVWmeC.jpg",
+		label: "Rebecca (Alternate Art)"
+	}],
+	cardType: "character",
+	color: ["green"],
+	rarity: "R",
+	setId: "EB05",
+	cost: 1,
+	power: 1e3,
+	counter: 2e3,
+	traits: ["Dressrosa"],
+	attribute: "slash",
+	effect: "[On Play] Up to 1 of your opponent's rested Characters with a cost of 6 or less will not become active in your opponent's next Refresh Phase.",
+	effects: { "effects": [{
+		"trigger": "onPlay",
+		"actions": [{
+			"action": "freeze",
+			"target": {
+				"player": "opponent",
+				"zones": ["character"],
+				"count": {
+					"amount": 1,
+					"upTo": true
+				},
+				"filters": [{
+					"filter": "state",
+					"value": "rested"
+				}, {
+					"filter": "cost",
+					"comparison": "lte",
+					"value": 6
+				}]
+			}
+		}]
+	}] },
+	i18n: eb05Rebecca018I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/eb05-021-alvida.i18n.ts
+const eb05Alvida021I18n = { en: {
+	name: "Alvida",
+	effect: "[On Play] Draw 2 cards and play up to 1 {Cross Guild} type Character card with a cost of 8 or less from your hand. Then, you cannot play Character cards during this turn.\n[When Attacking] Negate the effect of up to 1 of your opponent's Characters during this turn.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-021_UC0jwJC.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/eb05-021-alvida.ts
+const eb05Alvida021 = {
+	id: "EB05-021",
+	canonicalId: "EB05-021",
+	slug: "alvida/eb05-021",
+	name: "Alvida",
+	printings: [{
+		id: "EB05-021",
+		artId: "EB05-021",
+		setCode: "EB05",
+		collectorNumber: "021",
+		rarity: "SR",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-021_UC0jwJC.jpg"
+	}, {
+		id: "EB05-021_p1",
+		artId: "EB05-021_p1",
+		setCode: "EB05",
+		collectorNumber: "021",
+		rarity: "SR",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-021_p1_7YPtxu1.jpg",
+		label: "Alvida (Super Rare Alternate Art)"
+	}],
+	cardType: "character",
+	color: ["blue"],
+	rarity: "SR",
+	setId: "EB05",
+	cost: 9,
+	power: 7e3,
+	counter: 1e3,
+	traits: ["Cross Guild"],
+	attribute: "strike",
+	effect: "[On Play] Draw 2 cards and play up to 1 {Cross Guild} type Character card with a cost of 8 or less from your hand. Then, you cannot play Character cards during this turn.\n[When Attacking] Negate the effect of up to 1 of your opponent's Characters during this turn.",
+	effects: { "effects": [{
+		"trigger": "onPlay",
+		"actions": [
+			{
+				"action": "draw",
+				"player": "self",
+				"amount": 2
+			},
+			{
+				"action": "play",
+				"source": {
+					"player": "self",
+					"zone": "hand"
+				},
+				"count": {
+					"amount": 1,
+					"upTo": true
+				},
+				"filters": [
+					{
+						"filter": "cardCategory",
+						"value": "character"
+					},
+					{
+						"filter": "trait",
+						"value": "Cross Guild",
+						"match": "exact"
+					},
+					{
+						"filter": "cost",
+						"comparison": "lte",
+						"value": 8
+					}
+				]
+			},
+			{
+				"action": "playRestriction",
+				"restriction": "cannotPlay",
+				"filters": [{
+					"filter": "cardCategory",
+					"value": "character"
+				}],
+				"duration": "thisTurn"
+			}
+		]
+	}, {
+		"trigger": "whenAttacking",
+		"actions": [{
+			"action": "negateEffects",
+			"target": {
+				"player": "opponent",
+				"zones": ["character"],
+				"count": {
+					"amount": 1,
+					"upTo": true
+				}
+			},
+			"duration": "thisTurn"
+		}]
+	}] },
+	i18n: eb05Alvida021I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/eb05-022-octopako.i18n.ts
+const eb05Octopako022I18n = { en: {
+	name: "Octopako",
+	effect: "[On K.O.] Draw 2 cards.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-022_yohtHQ6.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/eb05-022-octopako.ts
+const eb05Octopako022 = {
+	id: "EB05-022",
+	canonicalId: "EB05-022",
+	slug: "octopako/eb05-022",
+	name: "Octopako",
+	printings: [{
+		id: "EB05-022",
+		artId: "EB05-022",
+		setCode: "EB05",
+		collectorNumber: "022",
+		rarity: "C",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-022_yohtHQ6.jpg"
+	}],
+	cardType: "character",
+	color: ["blue"],
+	rarity: "C",
+	setId: "EB05",
+	cost: 1,
+	power: 2e3,
+	counter: 1e3,
+	traits: ["Fish-Man", "Fish-Man Island"],
+	attribute: "wisdom",
+	effect: "[On K.O.] Draw 2 cards.",
+	effects: { "effects": [{
+		"trigger": "onKo",
+		"actions": [{
+			"action": "draw",
+			"player": "self",
+			"amount": 2
+		}]
+	}] },
+	i18n: eb05Octopako022I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/eb05-023-osome.i18n.ts
+const eb05Osome023I18n = { en: {
+	name: "Osome",
+	effect: "[On Play] You may trash 2 Events from your hand: Draw 3 cards.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-023_rcO6Fss.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/eb05-023-osome.ts
+const eb05Osome023 = {
+	id: "EB05-023",
+	canonicalId: "EB05-023",
+	slug: "osome/eb05-023",
+	name: "Osome",
+	printings: [{
+		id: "EB05-023",
+		artId: "EB05-023",
+		setCode: "EB05",
+		collectorNumber: "023",
+		rarity: "C",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-023_rcO6Fss.jpg"
+	}],
+	cardType: "character",
+	color: ["blue"],
+	rarity: "C",
+	setId: "EB05",
+	cost: 1,
+	power: 0,
+	counter: 2e3,
+	traits: ["Land of Wano"],
+	attribute: "wisdom",
+	effect: "[On Play] You may trash 2 Events from your hand: Draw 3 cards.",
+	effects: { "effects": [{
+		"trigger": "onPlay",
+		"costs": [{
+			"cost": "trashFromHand",
+			"amount": 2,
+			"filters": [{
+				"filter": "cardCategory",
+				"value": "event"
+			}]
+		}],
+		"actions": [{
+			"action": "draw",
+			"player": "self",
+			"amount": 3
+		}],
+		"optional": true
+	}] },
+	i18n: eb05Osome023I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/eb05-024-little-sadi.i18n.ts
+const eb05LittleSadi024I18n = { en: {
+	name: "Little Sadi",
+	effect: "If your Leader has the {Impel Down} type, this Character gains [Blocker] and +2 cost.\n(After your opponent declares an attack, you may rest this card to make it the new target of the attack.)",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-024_tVcd5ja.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/eb05-024-little-sadi.ts
+const eb05LittleSadi024 = {
+	id: "EB05-024",
+	canonicalId: "EB05-024",
+	slug: "little-sadi/eb05-024",
+	name: "Little Sadi",
+	printings: [{
+		id: "EB05-024",
+		artId: "EB05-024",
+		setCode: "EB05",
+		collectorNumber: "024",
+		rarity: "R",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-024_tVcd5ja.jpg"
+	}],
+	cardType: "character",
+	color: ["blue"],
+	rarity: "R",
+	setId: "EB05",
+	cost: 1,
+	power: 0,
+	counter: 1e3,
+	traits: ["Impel Down"],
+	attribute: "wisdom",
+	effect: "If your Leader has the {Impel Down} type, this Character gains [Blocker] and +2 cost.\n(After your opponent declares an attack, you may rest this card to make it the new target of the attack.)",
+	effects: { "permanentEffects": [{
+		"conditions": [{
+			"condition": "leaderTrait",
+			"trait": "Impel Down",
+			"match": "exact"
+		}],
+		"actions": [{
+			"action": "grantKeyword",
+			"target": {
+				"player": "self",
+				"zones": ["character"],
+				"count": { "amount": 1 },
+				"self": true
+			},
+			"keyword": "blocker",
+			"duration": "permanent"
+		}, {
+			"action": "modifyCost",
+			"target": {
+				"player": "self",
+				"zones": ["character"],
+				"count": { "amount": 1 },
+				"self": true
+			},
+			"value": 2,
+			"duration": "permanent"
+		}]
+	}] },
+	i18n: eb05LittleSadi024I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/eb05-025-domino.i18n.ts
+const eb05Domino025I18n = { en: {
+	name: "Domino",
+	effect: "[On Play] Look at 3 cards from the top of your deck; reveal up to 1 {Impel Down} type card and add it to your hand. Then, place the rest at the bottom of your deck in any order.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-025_JK6zJcF.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/eb05-025-domino.ts
+const eb05Domino025 = {
+	id: "EB05-025",
+	canonicalId: "EB05-025",
+	slug: "domino/eb05-025",
+	name: "Domino",
+	printings: [{
+		id: "EB05-025",
+		artId: "EB05-025",
+		setCode: "EB05",
+		collectorNumber: "025",
+		rarity: "C",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-025_JK6zJcF.jpg"
+	}],
+	cardType: "character",
+	color: ["blue"],
+	rarity: "C",
+	setId: "EB05",
+	cost: 2,
+	power: 3e3,
+	counter: 1e3,
+	traits: ["Impel Down"],
+	attribute: "wisdom",
+	effect: "[On Play] Look at 3 cards from the top of your deck; reveal up to 1 {Impel Down} type card and add it to your hand. Then, place the rest at the bottom of your deck in any order.",
+	trigger: "Activate this card's [On Play] effect.",
+	effects: { "effects": [{
+		"trigger": "onPlay",
+		"actions": [{
+			"action": "search",
+			"lookCount": 3,
+			"source": {
+				"player": "self",
+				"zone": "deck"
+			},
+			"revealCount": {
+				"amount": 1,
+				"upTo": true
+			},
+			"revealDestination": "hand",
+			"remainderPosition": "bottom",
+			"revealFilters": [{
+				"filter": "trait",
+				"value": "Impel Down",
+				"match": "exact"
+			}]
+		}]
+	}, {
+		"trigger": "trigger",
+		"actions": [{
+			"action": "activateEffect",
+			"effectTrigger": "onPlay"
+		}]
+	}] },
+	i18n: eb05Domino025I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/eb05-026-hina.ts
+const eb05Hina026 = {
+	id: "EB05-026",
+	canonicalId: "EB05-026",
+	slug: "hina/eb05-026",
+	name: "Hina",
+	printings: [{
+		id: "EB05-026",
+		artId: "EB05-026",
+		setCode: "EB05",
+		collectorNumber: "026",
+		rarity: "C",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-026_wJMnp0V.jpg"
+	}],
+	cardType: "character",
+	color: ["blue"],
+	rarity: "C",
+	setId: "EB05",
+	cost: 7,
+	power: 8e3,
+	counter: 2e3,
+	traits: ["Navy"],
+	attribute: "special",
+	effect: "",
+	i18n: { en: {
+		name: "Hina",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-026_wJMnp0V.jpg"
+	} }
+};
+//#endregion
+//#region ../cards/src/cards/characters/eb05-027-hibari.i18n.ts
+const eb05Hibari027I18n = { en: {
+	name: "Hibari",
+	effect: "[On Play] Draw 3 cards and trash 2 cards from your hand. Then, place up to 1 Character with a cost of 2 or less at the bottom of the owner's deck.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-027_lM6VtxM.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/eb05-027-hibari.ts
+const eb05Hibari027 = {
+	id: "EB05-027",
+	canonicalId: "EB05-027",
+	slug: "hibari/eb05-027",
+	name: "Hibari",
+	printings: [{
+		id: "EB05-027",
+		artId: "EB05-027",
+		setCode: "EB05",
+		collectorNumber: "027",
+		rarity: "R",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-027_lM6VtxM.jpg"
+	}],
+	cardType: "character",
+	color: ["blue"],
+	rarity: "R",
+	setId: "EB05",
+	cost: 5,
+	power: 6e3,
+	counter: 1e3,
+	traits: ["Navy", "SWORD"],
+	attribute: "ranged",
+	effect: "[On Play] Draw 3 cards and trash 2 cards from your hand. Then, place up to 1 Character with a cost of 2 or less at the bottom of the owner's deck.",
+	effects: { "effects": [{
+		"trigger": "onPlay",
+		"actions": [
+			{
+				"action": "draw",
+				"player": "self",
+				"amount": 3
+			},
+			{
+				"action": "trashFromHand",
+				"player": "self",
+				"amount": 2
+			},
+			{
+				"action": "returnToDeck",
+				"target": {
+					"player": "any",
+					"zones": ["character"],
+					"count": {
+						"amount": 1,
+						"upTo": true
+					},
+					"filters": [{
+						"filter": "cost",
+						"comparison": "lte",
+						"value": 2
+					}]
+				},
+				"position": "bottom"
+			}
+		]
+	}] },
+	i18n: eb05Hibari027I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/eb05-028-boa-hancock.i18n.ts
+const eb05BoaHancock028I18n = { en: {
+	name: "Boa Hancock",
+	effect: "[On Play] If your opponent has 9 or more cards in their hand, they trash 4 cards from their hand.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-028_TLD6aZQ.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/eb05-028-boa-hancock.ts
+const eb05BoaHancock028 = {
+	id: "EB05-028",
+	canonicalId: "EB05-028",
+	slug: "boa-hancock/eb05-028",
+	name: "Boa Hancock",
+	printings: [{
+		id: "EB05-028",
+		artId: "EB05-028",
+		setCode: "EB05",
+		collectorNumber: "028",
+		rarity: "R",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-028_TLD6aZQ.jpg",
+		label: "Boa Hancock (028)"
+	}, {
+		id: "EB05-028_p1",
+		artId: "EB05-028",
+		setCode: "EB05",
+		collectorNumber: "028",
+		rarity: "R",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-028_l7boGa1.jpg",
+		label: "Boa Hancock (028) (Alternate Art)"
+	}],
+	cardType: "character",
+	color: ["blue"],
+	rarity: "R",
+	setId: "EB05",
+	cost: 4,
+	power: 5e3,
+	counter: 1e3,
+	traits: [
+		"Impel Down",
+		"The Seven Warlords of the Sea",
+		"Kuja Pirates"
+	],
+	attribute: "special",
+	effect: "[On Play] If your opponent has 9 or more cards in their hand, they trash 4 cards from their hand.",
+	effects: { "effects": [{
+		"trigger": "onPlay",
+		"conditions": [{
+			"condition": "handCount",
+			"player": "opponent",
+			"comparison": "gte",
+			"value": 9
+		}],
+		"actions": [{
+			"action": "trashFromHand",
+			"player": "opponent",
+			"amount": 4
+		}]
+	}] },
+	i18n: eb05BoaHancock028I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/eb05-031-vinsmoke-reiju.i18n.ts
+const eb05VinsmokeReiju031I18n = { en: {
+	name: "Vinsmoke Reiju",
+	effect: "[On Play] DON!! -1: If your Leader has the {The Vinsmoke Family} type, trash 10 cards from the top of your deck.[Activate: Main] You may trash this Character: If your opponent has a Character with 8000 base power or more, add up to 4 DON!! cards as active from your DON!! deck.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-031_Yfd5VjE.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/eb05-031-vinsmoke-reiju.ts
+const eb05VinsmokeReiju031 = {
+	id: "EB05-031",
+	canonicalId: "EB05-031",
+	slug: "vinsmoke-reiju/eb05-031",
+	name: "Vinsmoke Reiju",
+	printings: [{
+		id: "EB05-031",
+		artId: "EB05-031",
+		setCode: "EB05",
+		collectorNumber: "031",
+		rarity: "R",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-031_Yfd5VjE.jpg"
+	}, {
+		id: "EB05-031_p1",
+		artId: "EB05-031_p1",
+		setCode: "EB05",
+		collectorNumber: "031",
+		rarity: "R",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-031_p1_QwD66di.jpg",
+		label: "Vinsmoke Reiju (SP)"
+	}],
+	cardType: "character",
+	color: ["purple"],
+	rarity: "R",
+	setId: "EB05",
+	cost: 4,
+	power: 5e3,
+	counter: 1e3,
+	traits: ["The Vinsmoke Family", "GERMA 66"],
+	attribute: "special",
+	effect: "[On Play] DON!! −1: If your Leader has the {The Vinsmoke Family} type, trash 10 cards from the top of your deck.\n[Activate: Main] You may trash this Character: If your opponent has a Character with 8000 base power or more, add up to 4 DON!! cards as active from your DON!! deck.",
+	effects: { "effects": [{
+		"trigger": "onPlay",
+		"costs": [{
+			"cost": "returnDon",
+			"amount": 1
+		}],
+		"actions": [{
+			"action": "trashFromDeck",
+			"player": "self",
+			"amount": 10,
+			"condition": {
+				"condition": "leaderTrait",
+				"trait": "The Vinsmoke Family",
+				"match": "exact"
+			}
+		}],
+		"optional": true
+	}, {
+		"trigger": "activateMain",
+		"costs": [{ "cost": "trashThisCard" }],
+		"actions": [{
+			"action": "addDon",
+			"count": {
+				"amount": 4,
+				"upTo": true
+			},
+			"state": "active",
+			"condition": {
+				"condition": "hasCard",
+				"player": "opponent",
+				"zone": "character",
+				"filters": [{
+					"filter": "basePower",
+					"comparison": "gte",
+					"value": 8e3
+				}]
+			}
+		}],
+		"optional": true
+	}] },
+	i18n: eb05VinsmokeReiju031I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/eb05-032-ulti.ts
+const eb05Ulti032 = {
+	id: "EB05-032",
+	canonicalId: "EB05-032",
+	slug: "ulti/eb05-032",
+	name: "Ulti",
+	printings: [{
+		id: "EB05-032",
+		artId: "EB05-032",
+		setCode: "EB05",
+		collectorNumber: "032",
+		rarity: "C",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-032_Y2I5nOw.jpg"
+	}],
+	cardType: "character",
+	color: ["purple"],
+	rarity: "C",
+	setId: "EB05",
+	cost: 4,
+	power: 6e3,
+	counter: 1e3,
+	traits: ["Animal Kingdom Pirates"],
+	attribute: "strike",
+	effect: "",
+	i18n: { en: {
+		name: "Ulti",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-032_Y2I5nOw.jpg"
+	} }
+};
+//#endregion
+//#region ../cards/src/cards/characters/eb05-033-nico-robin.i18n.ts
+const eb05NicoRobin033I18n = { en: {
+	name: "Nico Robin",
+	effect: "[On Play] If your Leader has the {Straw Hat Crew} type and the number of DON!! cards on your field is at least 6 less than the number on your opponent's field, draw 3 cards and trash 2 cards from your hand. Then, add up to 4 DON!! cards as rested from your DON!! deck.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-033_iJ2kOF6.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/eb05-033-nico-robin.ts
+const eb05NicoRobin033 = {
+	id: "EB05-033",
+	canonicalId: "EB05-033",
+	slug: "nico-robin/eb05-033",
+	name: "Nico Robin",
+	printings: [{
+		id: "EB05-033",
+		artId: "EB05-033",
+		setCode: "EB05",
+		collectorNumber: "033",
+		rarity: "R",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-033_iJ2kOF6.jpg",
+		label: "Nico Robin (033)"
+	}],
+	cardType: "character",
+	color: ["purple"],
+	rarity: "R",
+	setId: "EB05",
+	cost: 1,
+	power: 2e3,
+	counter: 2e3,
+	traits: ["Straw Hat Crew"],
+	attribute: "strike",
+	effect: "[On Play] If your Leader has the {Straw Hat Crew} type and the number of DON!! cards on your field is at least 6 less than the number on your opponent's field, draw 3 cards and trash 2 cards from your hand. Then, add up to 4 DON!! cards as rested from your DON!! deck.",
+	effects: { "effects": [{
+		"trigger": "onPlay",
+		"conditions": [{
+			"condition": "leaderTrait",
+			"trait": "Straw Hat Crew",
+			"match": "exact"
+		}, {
+			"condition": "donFieldComparison",
+			"selfComparison": "lt",
+			"difference": 6
+		}],
+		"actions": [
+			{
+				"action": "draw",
+				"player": "self",
+				"amount": 3
+			},
+			{
+				"action": "trashFromHand",
+				"player": "self",
+				"amount": 2
+			},
+			{
+				"action": "addDon",
+				"count": {
+					"amount": 4,
+					"upTo": true
+				},
+				"state": "rested"
+			}
+		]
+	}] },
+	i18n: eb05NicoRobin033I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/eb05-034-sugar.i18n.ts
+const eb05Sugar034I18n = { en: {
+	name: "Sugar",
+	effect: "[On Play] DON!! -2: If you have 7 or more DON!! cards on your field, give up to 1 of your opponent's Characters-4000 power during this turn.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-034_9felJtZ.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/eb05-034-sugar.ts
+const eb05Sugar034 = {
+	id: "EB05-034",
+	canonicalId: "EB05-034",
+	slug: "sugar/eb05-034",
+	name: "Sugar",
+	printings: [{
+		id: "EB05-034",
+		artId: "EB05-034",
+		setCode: "EB05",
+		collectorNumber: "034",
+		rarity: "SR",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-034_9felJtZ.jpg"
+	}, {
+		id: "EB05-034_p1",
+		artId: "EB05-034",
+		setCode: "EB05",
+		collectorNumber: "034",
+		rarity: "SR",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-034_2iJcyZI.jpg",
+		label: "Sugar (Super Rare Alternate Art)"
+	}],
+	cardType: "character",
+	color: ["purple"],
+	rarity: "SR",
+	setId: "EB05",
+	cost: 2,
+	power: 0,
+	counter: 2e3,
+	traits: ["Donquixote Pirates"],
+	attribute: "special",
+	effect: "[On Play] DON!! −2: If you have 7 or more DON!! cards on your field, give up to 1 of your opponent's Characters −4000 power during this turn.",
+	effects: { "effects": [{
+		"trigger": "onPlay",
+		"costs": [{
+			"cost": "returnDon",
+			"amount": 2
+		}],
+		"actions": [{
+			"action": "modifyPower",
+			"target": {
+				"player": "opponent",
+				"zones": ["character"],
+				"count": {
+					"amount": 1,
+					"upTo": true
+				}
+			},
+			"value": -4e3,
+			"duration": "thisTurn",
+			"condition": {
+				"condition": "donFieldCount",
+				"player": "self",
+				"comparison": "gte",
+				"value": 7
+			}
+		}],
+		"optional": true
+	}] },
+	i18n: eb05Sugar034I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/eb05-035-speed.i18n.ts
+const eb05Speed035I18n = { en: {
+	name: "Speed",
+	effect: "[On Play] DON!! -1: Look at 5 cards from the top of your deck; reveal up to 2 {SMILE} type cards and add them to your hand, then place the rest at the bottom of your deck in any order. Then, play up to 2 {SMILE} type Character cards with 5000 power or less from your hand.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-035_kew2Jmp.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/eb05-035-speed.ts
+const eb05Speed035 = {
+	id: "EB05-035",
+	canonicalId: "EB05-035",
+	slug: "speed/eb05-035",
+	name: "Speed",
+	printings: [{
+		id: "EB05-035",
+		artId: "EB05-035",
+		setCode: "EB05",
+		collectorNumber: "035",
+		rarity: "C",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-035_kew2Jmp.jpg"
+	}],
+	cardType: "character",
+	color: ["purple"],
+	rarity: "C",
+	setId: "EB05",
+	cost: 6,
+	power: 6e3,
+	counter: 1e3,
+	traits: ["SMILE", "Animal Kingdom Pirates"],
+	attribute: "strike",
+	effect: "[On Play] DON!! −1: Look at 5 cards from the top of your deck; reveal up to 2 {SMILE} type cards and add them to your hand, then place the rest at the bottom of your deck in any order. Then, play up to 2 {SMILE} type Character cards with 5000 power or less from your hand.",
+	effects: { "effects": [{
+		"trigger": "onPlay",
+		"costs": [{
+			"cost": "returnDon",
+			"amount": 1
+		}],
+		"actions": [{
+			"action": "search",
+			"lookCount": 5,
+			"source": {
+				"player": "self",
+				"zone": "deck"
+			},
+			"revealCount": {
+				"amount": 2,
+				"upTo": true
+			},
+			"revealDestination": "hand",
+			"remainderPosition": "bottom",
+			"revealFilters": [{
+				"filter": "trait",
+				"value": "SMILE",
+				"match": "exact"
+			}]
+		}, {
+			"action": "play",
+			"source": {
+				"player": "self",
+				"zone": "hand"
+			},
+			"count": {
+				"amount": 2,
+				"upTo": true
+			},
+			"filters": [
+				{
+					"filter": "cardCategory",
+					"value": "character"
+				},
+				{
+					"filter": "trait",
+					"value": "SMILE",
+					"match": "exact"
+				},
+				{
+					"filter": "power",
+					"comparison": "lte",
+					"value": 5e3
+				}
+			]
+		}],
+		"optional": true
+	}] },
+	i18n: eb05Speed035I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/eb05-036-tsuru.i18n.ts
+const eb05Tsuru036I18n = { en: {
+	name: "Tsuru",
+	effect: "[On Play] If your Leader has the {Navy} type, draw 1 card, and add up to 1 DON!! card as rested from your DON!! deck.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-036_JKeQAkg.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/eb05-036-tsuru.ts
+const eb05Tsuru036 = {
+	id: "EB05-036",
+	canonicalId: "EB05-036",
+	slug: "tsuru/eb05-036",
+	name: "Tsuru",
+	printings: [{
+		id: "EB05-036",
+		artId: "EB05-036",
+		setCode: "EB05",
+		collectorNumber: "036",
+		rarity: "C",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-036_JKeQAkg.jpg"
+	}],
+	cardType: "character",
+	color: ["purple"],
+	rarity: "C",
+	setId: "EB05",
+	cost: 4,
+	power: 0,
+	counter: 1e3,
+	traits: ["Navy"],
+	attribute: "special",
+	effect: "[On Play] If your Leader has the {Navy} type, draw 1 card, and add up to 1 DON!! card as rested from your DON!! deck.",
+	effects: { "effects": [{
+		"trigger": "onPlay",
+		"conditions": [{
+			"condition": "leaderTrait",
+			"trait": "Navy",
+			"match": "exact"
+		}],
+		"actions": [{
+			"action": "draw",
+			"player": "self",
+			"amount": 1
+		}, {
+			"action": "addDon",
+			"count": {
+				"amount": 1,
+				"upTo": true
+			},
+			"state": "rested"
+		}]
+	}] },
+	i18n: eb05Tsuru036I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/eb05-037-black-maria.i18n.ts
+const eb05BlackMaria037I18n = { en: {
+	name: "Black Maria",
+	effect: "[On Play] Look at 3 cards from the top of your deck; reveal up to 1 {Animal Kingdom Pirates} type card and add it to your hand. Then, place the rest at the bottom of your deck in any order.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-037_VbMSZno.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/eb05-037-black-maria.ts
+const eb05BlackMaria037 = {
+	id: "EB05-037",
+	canonicalId: "EB05-037",
+	slug: "black-maria/eb05-037",
+	name: "Black Maria",
+	printings: [{
+		id: "EB05-037",
+		artId: "EB05-037",
+		setCode: "EB05",
+		collectorNumber: "037",
+		rarity: "R",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-037_VbMSZno.jpg"
+	}, {
+		id: "EB05-037_p1",
+		artId: "EB05-037",
+		setCode: "EB05",
+		collectorNumber: "037",
+		rarity: "R",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-037_2IpwgqG.jpg",
+		label: "Black Maria (Alternate Art)"
+	}],
+	cardType: "character",
+	color: ["purple"],
+	rarity: "R",
+	setId: "EB05",
+	cost: 1,
+	power: 2e3,
+	counter: 2e3,
+	traits: ["Animal Kingdom Pirates"],
+	attribute: "special",
+	effect: "[On Play] Look at 3 cards from the top of your deck; reveal up to 1 {Animal Kingdom Pirates} type card and add it to your hand. Then, place the rest at the bottom of your deck in any order.",
+	effects: { "effects": [{
+		"trigger": "onPlay",
+		"actions": [{
+			"action": "search",
+			"lookCount": 3,
+			"source": {
+				"player": "self",
+				"zone": "deck"
+			},
+			"revealCount": {
+				"amount": 1,
+				"upTo": true
+			},
+			"revealDestination": "hand",
+			"remainderPosition": "bottom",
+			"revealFilters": [{
+				"filter": "trait",
+				"value": "Animal Kingdom Pirates",
+				"match": "exact"
+			}]
+		}]
+	}] },
+	i18n: eb05BlackMaria037I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/eb05-038-russian.i18n.ts
+const eb05Russian038I18n = { en: {
+	name: "Russian",
+	effect: "[On Play] Up to 1 of your [Senor Pink] cards gains +3000 power during this turn.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-038_0AMqLC9.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/eb05-038-russian.ts
+const eb05Russian038 = {
+	id: "EB05-038",
+	canonicalId: "EB05-038",
+	slug: "russian/eb05-038",
+	name: "Russian",
+	printings: [{
+		id: "EB05-038",
+		artId: "EB05-038",
+		setCode: "EB05",
+		collectorNumber: "038",
+		rarity: "C",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-038_0AMqLC9.jpg"
+	}],
+	cardType: "character",
+	color: ["purple"],
+	rarity: "C",
+	setId: "EB05",
+	cost: 1,
+	power: 0,
+	counter: 2e3,
+	traits: ["Senor Pink's Wife"],
+	attribute: "wisdom",
+	effect: "[On Play] Up to 1 of your [Senor Pink] cards gains +3000 power during this turn.",
+	effects: { "effects": [{
+		"trigger": "onPlay",
+		"actions": [{
+			"action": "modifyPower",
+			"target": {
+				"player": "self",
+				"zones": ["leader", "character"],
+				"count": {
+					"amount": 1,
+					"upTo": true
+				},
+				"filters": [{
+					"filter": "name",
+					"value": "Senor Pink"
+				}]
+			},
+			"value": 3e3,
+			"duration": "thisTurn"
+		}]
+	}] },
+	i18n: eb05Russian038I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/eb05-041-koala.ts
+const eb05Koala041 = {
+	id: "EB05-041",
+	canonicalId: "EB05-041",
+	slug: "koala/eb05-041",
+	name: "Koala",
+	printings: [{
+		id: "EB05-041",
+		artId: "EB05-041",
+		setCode: "EB05",
+		collectorNumber: "041",
+		rarity: "C",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-041_rqAPddy.jpg"
+	}],
+	cardType: "character",
+	color: ["black"],
+	rarity: "C",
+	setId: "EB05",
+	cost: 2,
+	power: 4e3,
+	counter: 1e3,
+	traits: ["Dressrosa", "Revolutionary Army"],
+	attribute: "strike",
+	effect: "",
+	i18n: { en: {
+		name: "Koala",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-041_rqAPddy.jpg"
+	} }
+};
+//#endregion
+//#region ../cards/src/cards/characters/eb05-042-shinobu.i18n.ts
+const eb05Shinobu042I18n = { en: {
+	name: "Shinobu",
+	effect: "[On Play] Draw 2 cards and trash 2 cards from your hand.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-042_qSRCJXE.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/eb05-042-shinobu.ts
+const eb05Shinobu042 = {
+	id: "EB05-042",
+	canonicalId: "EB05-042",
+	slug: "shinobu/eb05-042",
+	name: "Shinobu",
+	printings: [{
+		id: "EB05-042",
+		artId: "EB05-042",
+		setCode: "EB05",
+		collectorNumber: "042",
+		rarity: "C",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-042_qSRCJXE.jpg"
+	}],
+	cardType: "character",
+	color: ["black"],
+	rarity: "C",
+	setId: "EB05",
+	cost: 4,
+	power: 5e3,
+	counter: 2e3,
+	traits: ["Land of Wano"],
+	attribute: "special",
+	effect: "[On Play] Draw 2 cards and trash 2 cards from your hand.",
+	effects: { "effects": [{
+		"trigger": "onPlay",
+		"actions": [{
+			"action": "draw",
+			"player": "self",
+			"amount": 2
+		}, {
+			"action": "trashFromHand",
+			"player": "self",
+			"amount": 2
+		}]
+	}] },
+	i18n: eb05Shinobu042I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/eb05-043-perona.i18n.ts
+const eb05Perona043I18n = { en: {
+	name: "Perona",
+	effect: "[On K.O.] K.O. or rest up to 1 of your opponent's Characters with a cost of 6 or less.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-043_KzeHlX6.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/eb05-043-perona.ts
+const eb05Perona043 = {
+	id: "EB05-043",
+	canonicalId: "EB05-043",
+	slug: "perona/eb05-043",
+	name: "Perona",
+	printings: [{
+		id: "EB05-043",
+		artId: "EB05-043",
+		setCode: "EB05",
+		collectorNumber: "043",
+		rarity: "R",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-043_KzeHlX6.jpg"
+	}, {
+		id: "EB05-043_p1",
+		artId: "EB05-043",
+		setCode: "EB05",
+		collectorNumber: "043",
+		rarity: "R",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-043_cAwYMcA.jpg",
+		label: "Perona (Alternate Art)"
+	}],
+	cardType: "character",
+	color: ["black"],
+	rarity: "R",
+	setId: "EB05",
+	cost: 4,
+	power: 5e3,
+	counter: 2e3,
+	traits: ["Thriller Bark Pirates"],
+	attribute: "special",
+	effect: "[On K.O.] K.O. or rest up to 1 of your opponent's Characters with a cost of 6 or less.",
+	effects: { "effects": [{
+		"trigger": "onKo",
+		"actions": [{
+			"action": "choice",
+			"options": [[{
+				"action": "ko",
+				"target": {
+					"player": "opponent",
+					"zones": ["character"],
+					"count": {
+						"amount": 1,
+						"upTo": true
+					},
+					"filters": [{
+						"filter": "cost",
+						"comparison": "lte",
+						"value": 6
+					}]
+				}
+			}], [{
+				"action": "rest",
+				"target": {
+					"player": "opponent",
+					"zones": ["character"],
+					"count": {
+						"amount": 1,
+						"upTo": true
+					},
+					"filters": [{
+						"filter": "cost",
+						"comparison": "lte",
+						"value": 6
+					}]
+				}
+			}]]
+		}]
+	}] },
+	i18n: eb05Perona043I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/eb05-044-ms-father-s-day.i18n.ts
+const eb05MsFatherSDay044I18n = { en: {
+	name: "Ms. Father's Day",
+	effect: "[On Play] If your Leader's type includes \"Baroque Works\" and your opponent has a Character with a cost of 0, give your opponent's Leader -1000 power during this turn.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-044_Ri8eal7.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/eb05-044-ms-father-s-day.ts
+const eb05MsFatherSDay044 = {
+	id: "EB05-044",
+	canonicalId: "EB05-044",
+	slug: "ms-father-s-day/eb05-044",
+	name: "Ms. Father's Day",
+	printings: [{
+		id: "EB05-044",
+		artId: "EB05-044",
+		setCode: "EB05",
+		collectorNumber: "044",
+		rarity: "R",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-044_Ri8eal7.jpg"
+	}],
+	cardType: "character",
+	color: ["black"],
+	rarity: "R",
+	setId: "EB05",
+	cost: 2,
+	power: 2e3,
+	counter: 2e3,
+	traits: ["Baroque Works"],
+	attribute: "ranged",
+	effect: "[On Play] If your Leader's type includes \"Baroque Works\" and your opponent has a Character with a cost of 0, give your opponent's Leader −1000 power during this turn.",
+	effects: { "effects": [{
+		"trigger": "onPlay",
+		"conditions": [{
+			"condition": "leaderTrait",
+			"trait": "Baroque Works",
+			"match": "includes"
+		}, {
+			"condition": "hasCard",
+			"player": "opponent",
+			"zone": "character",
+			"filters": [{
+				"filter": "cost",
+				"comparison": "eq",
+				"value": 0
+			}]
+		}],
+		"actions": [{
+			"action": "modifyPower",
+			"target": {
+				"player": "opponent",
+				"zones": ["leader"],
+				"count": { "amount": 1 }
+			},
+			"value": -1e3,
+			"duration": "thisTurn"
+		}]
+	}] },
+	i18n: eb05MsFatherSDay044I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/eb05-045-ms-monday.i18n.ts
+const eb05MsMonday045I18n = { en: {
+	name: "Ms. Monday",
+	effect: "[On Play] K.O. up to 1 of your Characters with a type including \"Baroque Works\".\n[On K.O.] Look at 3 cards from the top of your deck; reveal up to 1 card with a type including \"Baroque Works\" and add it to your hand. Then, trash the rest.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-045_32YHbyA.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/eb05-045-ms-monday.ts
+const eb05MsMonday045 = {
+	id: "EB05-045",
+	canonicalId: "EB05-045",
+	slug: "ms-monday/eb05-045",
+	name: "Ms. Monday",
+	printings: [{
+		id: "EB05-045",
+		artId: "EB05-045",
+		setCode: "EB05",
+		collectorNumber: "045",
+		rarity: "C",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-045_32YHbyA.jpg"
+	}],
+	cardType: "character",
+	color: ["black"],
+	rarity: "C",
+	setId: "EB05",
+	cost: 2,
+	power: 3e3,
+	counter: 1e3,
+	traits: ["Baroque Works"],
+	attribute: "strike",
+	effect: "[On Play] K.O. up to 1 of your Characters with a type including \"Baroque Works\".\n[On K.O.] Look at 3 cards from the top of your deck; reveal up to 1 card with a type including \"Baroque Works\" and add it to your hand. Then, trash the rest.",
+	effects: { "effects": [{
+		"trigger": "onPlay",
+		"actions": [{
+			"action": "ko",
+			"target": {
+				"player": "self",
+				"zones": ["character"],
+				"count": {
+					"amount": 1,
+					"upTo": true
+				},
+				"filters": [{
+					"filter": "trait",
+					"value": "Baroque Works",
+					"match": "includes"
+				}]
+			}
+		}]
+	}, {
+		"trigger": "onKo",
+		"actions": [{
+			"action": "search",
+			"lookCount": 3,
+			"source": {
+				"player": "self",
+				"zone": "deck"
+			},
+			"revealCount": {
+				"amount": 1,
+				"upTo": true
+			},
+			"revealDestination": "hand",
+			"remainderPosition": "trash",
+			"revealFilters": [{
+				"filter": "trait",
+				"value": "Baroque Works",
+				"match": "includes"
+			}]
+		}]
+	}] },
+	i18n: eb05MsMonday045I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/eb05-046-yamato.i18n.ts
+const eb05Yamato046I18n = { en: {
+	name: "Yamato",
+	effect: "If your opponent has a Character with 8000 base power or more, this Character gains [Blocker] and +3000 power.\n[On Your Opponent's Attack] You may trash 1 card from your hand: If you have 10 or more cards in your trash, your Leader's base power becomes 7000 during this turn.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-046_EctTl5w.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/eb05-046-yamato.ts
+const eb05Yamato046 = {
+	id: "EB05-046",
+	canonicalId: "EB05-046",
+	slug: "yamato/eb05-046",
+	name: "Yamato",
+	printings: [{
+		id: "EB05-046",
+		artId: "EB05-046",
+		setCode: "EB05",
+		collectorNumber: "046",
+		rarity: "SR",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-046_EctTl5w.jpg"
+	}, {
+		id: "EB05-046_p1",
+		artId: "EB05-046_p1",
+		setCode: "EB05",
+		collectorNumber: "046",
+		rarity: "SR",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-046_p1_REztKEz.jpg",
+		label: "Yamato (Super Rare Alternate Art)"
+	}],
+	cardType: "character",
+	color: ["black"],
+	rarity: "SR",
+	setId: "EB05",
+	cost: 4,
+	power: 5e3,
+	counter: 1e3,
+	traits: ["Land of Wano"],
+	attribute: "strike",
+	effect: "If your opponent has a Character with 8000 base power or more, this Character gains [Blocker] and +3000 power.\n[On Your Opponent's Attack]  You may trash 1 card from your hand: If you have 10 or more cards in your trash, your Leader's base power becomes 7000 during this turn.",
+	effects: {
+		"effects": [{
+			"trigger": "onOpponentAttack",
+			"costs": [{
+				"cost": "trashFromHand",
+				"amount": 1
+			}],
+			"actions": [{
+				"action": "setBasePower",
+				"target": {
+					"player": "self",
+					"zones": ["leader"],
+					"count": { "amount": 1 }
+				},
+				"value": 7e3,
+				"duration": "thisTurn"
+			}],
+			"optional": true,
+			"postCostConditions": [{
+				"condition": "zoneCount",
+				"player": "self",
+				"zone": "trash",
+				"comparison": "gte",
+				"value": 10
+			}]
+		}],
+		"permanentEffects": [{
+			"conditions": [{
+				"condition": "hasCard",
+				"player": "opponent",
+				"zone": "character",
+				"filters": [{
+					"filter": "basePower",
+					"comparison": "gte",
+					"value": 8e3
+				}]
+			}],
+			"actions": [{
+				"action": "grantKeyword",
+				"target": {
+					"player": "self",
+					"zones": ["character"],
+					"count": { "amount": 1 },
+					"self": true
+				},
+				"keyword": "blocker",
+				"duration": "permanent"
+			}, {
+				"action": "modifyPower",
+				"target": {
+					"player": "self",
+					"zones": ["character"],
+					"count": { "amount": 1 },
+					"self": true
+				},
+				"value": 3e3,
+				"duration": "permanent"
+			}]
+		}]
+	},
+	i18n: eb05Yamato046I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/eb05-047-ripley.i18n.ts
+const eb05Ripley047I18n = { en: {
+	name: "Ripley",
+	effect: "This Character gains +12 cost.[On Play] You may trash 1 card from your hand: Play up to 1 Character card with a cost of 2 or less from your trash.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-047_rqaM0Tp.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/eb05-047-ripley.ts
+const eb05Ripley047 = {
+	id: "EB05-047",
+	canonicalId: "EB05-047",
+	slug: "ripley/eb05-047",
+	name: "Ripley",
+	printings: [{
+		id: "EB05-047",
+		artId: "EB05-047",
+		setCode: "EB05",
+		collectorNumber: "047",
+		rarity: "R",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-047_rqaM0Tp.jpg"
+	}],
+	cardType: "character",
+	color: ["black"],
+	rarity: "R",
+	setId: "EB05",
+	cost: 4,
+	power: 4e3,
+	counter: 2e3,
+	traits: ["Giant", "Elbaph"],
+	attribute: "wisdom",
+	effect: "This Character gains +12 cost.\n[On Play] You may trash 1 card from your hand: Play up to 1 Character card with a cost of 2 or less from your trash.",
+	effects: {
+		"effects": [{
+			"trigger": "onPlay",
+			"costs": [{
+				"cost": "trashFromHand",
+				"amount": 1
+			}],
+			"actions": [{
+				"action": "play",
+				"source": {
+					"player": "self",
+					"zone": "trash"
+				},
+				"count": {
+					"amount": 1,
+					"upTo": true
+				},
+				"filters": [{
+					"filter": "cardCategory",
+					"value": "character"
+				}, {
+					"filter": "cost",
+					"comparison": "lte",
+					"value": 2
+				}]
+			}],
+			"optional": true
+		}],
+		"permanentEffects": [{ "actions": [{
+			"action": "modifyCost",
+			"target": {
+				"player": "self",
+				"zones": ["character"],
+				"count": { "amount": 1 },
+				"self": true
+			},
+			"value": 12,
+			"duration": "permanent"
+		}] }]
+	},
+	i18n: eb05Ripley047I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/eb05-050-atlas.i18n.ts
+const eb05Atlas050I18n = { en: {
+	name: "Atlas",
+	effect: "[On Play] Look at 4 cards from the top of your deck; reveal up to 1 card with the \"Wisdom\" attribute and add it to your hand. Then, place the rest at the bottom of your deck in any order.[Trigger] Activate this card's [On Play] effect.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-050_yLIItTS.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/eb05-050-atlas.ts
+const eb05Atlas050 = {
+	id: "EB05-050",
+	canonicalId: "EB05-050",
+	slug: "atlas/eb05-050",
+	name: "Atlas",
+	printings: [{
+		id: "EB05-050",
+		artId: "EB05-050",
+		setCode: "EB05",
+		collectorNumber: "050",
+		rarity: "R",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-050_yLIItTS.jpg"
+	}],
+	cardType: "character",
+	color: ["yellow"],
+	rarity: "R",
+	setId: "EB05",
+	cost: 1,
+	power: 2e3,
+	counter: 1e3,
+	traits: ["Egghead", "Scientist"],
+	attribute: "wisdom",
+	effect: "[On Play] Look at 4 cards from the top of your deck; reveal up to 1 card with the <Wisdom> attribute and add it to your hand. Then, place the rest at the bottom of your deck in any order.",
+	trigger: "Activate this card's [On Play] effect.",
+	effects: { "effects": [{
+		"trigger": "onPlay",
+		"actions": [{
+			"action": "search",
+			"lookCount": 4,
+			"source": {
+				"player": "self",
+				"zone": "deck"
+			},
+			"revealCount": {
+				"amount": 1,
+				"upTo": true
+			},
+			"revealDestination": "hand",
+			"remainderPosition": "bottom",
+			"revealFilters": [{
+				"filter": "attribute",
+				"value": "wisdom"
+			}]
+		}]
+	}, {
+		"trigger": "trigger",
+		"actions": [{
+			"action": "activateEffect",
+			"effectTrigger": "onPlay"
+		}]
+	}] },
+	i18n: eb05Atlas050I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/eb05-051-ahiru.i18n.ts
+const eb05Ahiru051I18n = { en: {
+	name: "Ahiru",
+	effect: "[On Play] Rest up to 1 of your opponent's Characters with a cost equal to or less than the total of your and your opponent's Life cards.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-051_JIAVBqD.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/eb05-051-ahiru.ts
+const eb05Ahiru051 = {
+	id: "EB05-051",
+	canonicalId: "EB05-051",
+	slug: "ahiru/eb05-051",
+	name: "Ahiru",
+	printings: [{
+		id: "EB05-051",
+		artId: "EB05-051",
+		setCode: "EB05",
+		collectorNumber: "051",
+		rarity: "C",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-051_JIAVBqD.jpg"
+	}],
+	cardType: "character",
+	color: ["yellow"],
+	rarity: "C",
+	setId: "EB05",
+	cost: 3,
+	power: 4e3,
+	counter: 1e3,
+	traits: ["Revolutionary Army"],
+	attribute: "ranged",
+	effect: "[On Play] Rest up to 1 of your opponent's Characters with a cost equal to or less than the total of your and your opponent's Life cards.",
+	trigger: "Play this card.",
+	effects: { "effects": [{
+		"trigger": "onPlay",
+		"actions": [{
+			"action": "rest",
+			"target": {
+				"player": "opponent",
+				"zones": ["character"],
+				"count": {
+					"amount": 1,
+					"upTo": true
+				},
+				"filters": [{
+					"filter": "dynamicCost",
+					"comparison": "lte",
+					"source": "totalLifeCount"
+				}]
+			}
+		}]
+	}, {
+		"trigger": "trigger",
+		"actions": [{ "action": "playThisCard" }]
+	}] },
+	i18n: eb05Ahiru051I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/eb05-052-gloriosa.i18n.ts
+const eb05Gloriosa052I18n = { en: {
+	name: "Gloriosa",
+	effect: "If you would take damage, you may trash this Character instead.[Trigger] Draw 2 cards and trash 1 card from your hand.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-052_NVjTA0X.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/eb05-052-gloriosa.ts
+const eb05Gloriosa052 = {
+	id: "EB05-052",
+	canonicalId: "EB05-052",
+	slug: "gloriosa/eb05-052",
+	name: "Gloriosa",
+	printings: [{
+		id: "EB05-052",
+		artId: "EB05-052",
+		setCode: "EB05",
+		collectorNumber: "052",
+		rarity: "SR",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-052_NVjTA0X.jpg"
+	}, {
+		id: "EB05-052_p1",
+		artId: "EB05-052_p1",
+		setCode: "EB05",
+		collectorNumber: "052",
+		rarity: "SR",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-052_p1_VmAhKFL.jpg",
+		label: "Gloriosa (Super Rare Alternate Art)"
+	}],
+	cardType: "character",
+	color: ["yellow"],
+	rarity: "SR",
+	setId: "EB05",
+	cost: 4,
+	power: 6e3,
+	traits: ["Amazon Lily", "Rocks Pirates"],
+	attribute: "wisdom",
+	effect: "If you would take damage, you may trash this Character instead.",
+	trigger: "Draw 2 cards and trash 1 card from your hand.",
+	effects: {
+		"effects": [{
+			"trigger": "trigger",
+			"actions": [{
+				"action": "draw",
+				"player": "self",
+				"amount": 2
+			}, {
+				"action": "trashFromHand",
+				"player": "self",
+				"amount": 1
+			}]
+		}],
+		"replacementEffects": [{
+			"replacedEvent": "takeDamage",
+			"replacementAction": {
+				"action": "trashFromField",
+				"target": {
+					"player": "self",
+					"zones": ["character"],
+					"count": { "amount": 1 },
+					"self": true
+				}
+			},
+			"eventFilter": { "player": "self" }
+		}]
+	},
+	i18n: eb05Gloriosa052I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/eb05-053-charlotte-praline.i18n.ts
+const eb05CharlottePraline053I18n = { en: {
+	name: "Charlotte Praline",
+	effect: "[When Attacking] [Once Per Turn] If your opponent has 9 or more cards in their hand, add up to 1 card from your hand to the top of your Life cards.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-053_ggR4Yj6.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/eb05-053-charlotte-praline.ts
+const eb05CharlottePraline053 = {
+	id: "EB05-053",
+	canonicalId: "EB05-053",
+	slug: "charlotte-praline/eb05-053",
+	name: "Charlotte Praline",
+	printings: [{
+		id: "EB05-053",
+		artId: "EB05-053",
+		setCode: "EB05",
+		collectorNumber: "053",
+		rarity: "C",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-053_ggR4Yj6.jpg"
+	}],
+	cardType: "character",
+	color: ["yellow"],
+	rarity: "C",
+	setId: "EB05",
+	cost: 4,
+	power: 5e3,
+	counter: 1e3,
+	traits: [
+		"Merfolk",
+		"Fish-Man Island",
+		"The Sun Pirates"
+	],
+	attribute: "wisdom",
+	effect: "[When Attacking] [Once Per Turn] If your opponent has 9 or more cards in their hand, add up to 1 card from your hand to the top of your Life cards.",
+	trigger: "You may trash 1 card from your hand: If you have 2 or less Life cards, play this card.",
+	effects: { "effects": [{
+		"trigger": "whenAttacking",
+		"conditions": [{
+			"condition": "handCount",
+			"player": "opponent",
+			"comparison": "gte",
+			"value": 9
+		}],
+		"actions": [{
+			"action": "addToLife",
+			"target": {
+				"player": "self",
+				"zones": ["hand"],
+				"count": {
+					"amount": 1,
+					"upTo": true
+				}
+			},
+			"position": "top"
+		}],
+		"oncePerTurn": true
+	}, {
+		"trigger": "trigger",
+		"costs": [{
+			"cost": "trashFromHand",
+			"amount": 1
+		}],
+		"actions": [{
+			"action": "playThisCard",
+			"condition": {
+				"condition": "lifeCount",
+				"player": "self",
+				"comparison": "lte",
+				"value": 2
+			}
+		}],
+		"optional": true
+	}] },
+	i18n: eb05CharlottePraline053I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/eb05-054-charlotte-brulee.i18n.ts
+const eb05CharlotteBrulee054I18n = { en: {
+	name: "Charlotte Brulee",
+	effect: "[Trigger] Play up to 2 {Big Mom Pirates} type Character cards with 4000 power from your hand.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-054_IBUFcp1.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/eb05-054-charlotte-brulee.ts
+const eb05CharlotteBrulee054 = {
+	id: "EB05-054",
+	canonicalId: "EB05-054",
+	slug: "charlotte-brulee/eb05-054",
+	name: "Charlotte Brulee",
+	printings: [{
+		id: "EB05-054",
+		artId: "EB05-054",
+		setCode: "EB05",
+		collectorNumber: "054",
+		rarity: "C",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-054_IBUFcp1.jpg"
+	}],
+	cardType: "character",
+	color: ["yellow"],
+	rarity: "C",
+	setId: "EB05",
+	cost: 3,
+	power: 4e3,
+	counter: 1e3,
+	traits: ["Big Mom Pirates"],
+	attribute: "special",
+	effect: "",
+	trigger: "Play up to 2 {Big Mom Pirates} type Character cards with 4000 power from your hand.",
+	effects: { "effects": [{
+		"trigger": "trigger",
+		"actions": [{
+			"action": "play",
+			"source": {
+				"player": "self",
+				"zone": "hand"
+			},
+			"count": {
+				"amount": 2,
+				"upTo": true
+			},
+			"filters": [
+				{
+					"filter": "cardCategory",
+					"value": "character"
+				},
+				{
+					"filter": "trait",
+					"value": "Big Mom Pirates",
+					"match": "exact"
+				},
+				{
+					"filter": "power",
+					"comparison": "eq",
+					"value": 4e3
+				}
+			]
+		}]
+	}] },
+	i18n: eb05CharlotteBrulee054I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/eb05-055-nami.i18n.ts
+const eb05Nami055I18n = { en: {
+	name: "Nami",
+	effect: "[Your Turn] [On Play] If your Leader has the \"Wisdom\" attribute, add up to 1 card from the top of your deck to the top of your Life cards.[Trigger] You may trash 1 card from your hand: If you have 2 or less Life cards, play this card.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-055_JIc5kgj.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/eb05-055-nami.ts
+const eb05Nami055 = {
+	id: "EB05-055",
+	canonicalId: "EB05-055",
+	slug: "nami/eb05-055",
+	name: "Nami",
+	printings: [
+		{
+			id: "EB05-055",
+			artId: "EB05-055",
+			setCode: "EB05",
+			collectorNumber: "055",
+			rarity: "SR",
+			imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-055_JIc5kgj.jpg",
+			label: "Nami (055)"
+		},
+		{
+			id: "EB05-055_p1",
+			artId: "EB05-055",
+			setCode: "EB05",
+			collectorNumber: "055",
+			rarity: "SR",
+			imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-055_xKLfSx4.jpg",
+			label: "Nami (055) (Kentaro Yabuki)"
+		},
+		{
+			id: "EB05-055_p2",
+			artId: "EB05-055_p1",
+			setCode: "EB05",
+			collectorNumber: "055",
+			rarity: "SR",
+			imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-055_p1_N063a9B.jpg",
+			label: "Nami (055) (Super Rare Alternate Art)"
+		},
+		{
+			id: "EB05-055_p3",
+			artId: "EB05-055_p3",
+			setCode: "EB05",
+			collectorNumber: "055",
+			rarity: "SR",
+			imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-055_p3_r341fMd.jpg",
+			label: "Nami (055) (Kentaro Yabuki) (Gold Stamped)"
+		}
+	],
+	cardType: "character",
+	color: ["yellow"],
+	rarity: "SR",
+	setId: "EB05",
+	cost: 5,
+	power: 6e3,
+	traits: ["East Blue", "Straw Hat Crew"],
+	attribute: "wisdom",
+	effect: "[Your Turn] [On Play] If your Leader has the <Wisdom> attribute, add up to 1 card from the top of your deck to the top of your Life cards.",
+	trigger: "You may trash 1 card from your hand: If you have 2 or less Life cards, play this card.",
+	effects: { "effects": [{
+		"trigger": "onPlay",
+		"conditions": [{
+			"condition": "turn",
+			"value": "your"
+		}, {
+			"condition": "leaderAttribute",
+			"attribute": "wisdom"
+		}],
+		"actions": [{
+			"action": "addToLife",
+			"target": {
+				"player": "self",
+				"zones": ["deck"],
+				"count": {
+					"amount": 1,
+					"upTo": true
+				}
+			},
+			"position": "top"
+		}]
+	}, {
+		"trigger": "trigger",
+		"costs": [{
+			"cost": "trashFromHand",
+			"amount": 1
+		}],
+		"actions": [{
+			"action": "playThisCard",
+			"condition": {
+				"condition": "lifeCount",
+				"player": "self",
+				"comparison": "lte",
+				"value": 2
+			}
+		}],
+		"optional": true
+	}] },
+	i18n: eb05Nami055I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/eb05-056-nico-olvia.i18n.ts
+const eb05NicoOlvia056I18n = { en: {
+	name: "Nico Olvia",
+	effect: "[On Play] You may trash 1 card with a Trigger from your hand: If your Leader is [Nico Robin], draw 2 cards.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-056_oJjCklB.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/eb05-056-nico-olvia.ts
+const eb05NicoOlvia056 = {
+	id: "EB05-056",
+	canonicalId: "EB05-056",
+	slug: "nico-olvia/eb05-056",
+	name: "Nico Olvia",
+	printings: [{
+		id: "EB05-056",
+		artId: "EB05-056",
+		setCode: "EB05",
+		collectorNumber: "056",
+		rarity: "C",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-056_oJjCklB.jpg"
+	}],
+	cardType: "character",
+	color: ["yellow"],
+	rarity: "C",
+	setId: "EB05",
+	cost: 1,
+	power: 0,
+	counter: 2e3,
+	traits: ["Ohara"],
+	attribute: "wisdom",
+	effect: "[On Play] You may trash 1 card with a [Trigger] from your hand: If your Leader is [Nico Robin], draw 2 cards.",
+	trigger: "Play this card.",
+	effects: { "effects": [{
+		"trigger": "onPlay",
+		"costs": [{
+			"cost": "trashFromHand",
+			"amount": 1,
+			"filters": [{
+				"filter": "hasTrigger",
+				"value": true
+			}]
+		}],
+		"actions": [{
+			"action": "draw",
+			"player": "self",
+			"amount": 2,
+			"condition": {
+				"condition": "leaderName",
+				"name": "Nico Robin"
+			}
+		}],
+		"optional": true
+	}, {
+		"trigger": "trigger",
+		"actions": [{ "action": "playThisCard" }]
+	}] },
+	i18n: eb05NicoOlvia056I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/eb05-057-nojiko.i18n.ts
+const eb05Nojiko057I18n = { en: {
+	name: "Nojiko",
+	effect: "[Activate: Main] [Once Per Turn] Give up to 1 rested DON!! card to 1 of your Leader or Character cards with the \"Special\" or \"Wisdom\" Attribute.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-057_GFQwUEf.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/eb05-057-nojiko.ts
+const eb05Nojiko057 = {
+	id: "EB05-057",
+	canonicalId: "EB05-057",
+	slug: "nojiko/eb05-057",
+	name: "Nojiko",
+	printings: [{
+		id: "EB05-057",
+		artId: "EB05-057",
+		setCode: "EB05",
+		collectorNumber: "057",
+		rarity: "R",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-057_GFQwUEf.jpg"
+	}, {
+		id: "EB05-057_p1",
+		artId: "EB05-057",
+		setCode: "EB05",
+		collectorNumber: "057",
+		rarity: "R",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-057_MoF5fCs.jpg",
+		label: "Nojiko (Alternate Art)"
+	}],
+	cardType: "character",
+	color: ["yellow"],
+	rarity: "R",
+	setId: "EB05",
+	cost: 2,
+	power: 0,
+	counter: 2e3,
+	traits: ["East Blue"],
+	attribute: "wisdom",
+	effect: "[Activate: Main] [Once Per Turn] Give up to 1 rested DON!! card to 1 of your Leader or Character cards with the <Special> or <Wisdom> attribute.",
+	trigger: "If you have 2 or less Life cards, play up to 1 Character card with 6000 power or less and a [Trigger] from your hand.",
+	effects: { "effects": [{
+		"trigger": "activateMain",
+		"actions": [{
+			"action": "giveDon",
+			"target": {
+				"player": "self",
+				"zones": ["leader", "character"],
+				"count": { "amount": 1 },
+				"filters": [{
+					"filter": "anyOf",
+					"filters": [{
+						"filter": "attribute",
+						"value": "special"
+					}, {
+						"filter": "attribute",
+						"value": "wisdom"
+					}]
+				}]
+			},
+			"count": {
+				"amount": 1,
+				"upTo": true
+			},
+			"donState": "rested"
+		}],
+		"oncePerTurn": true
+	}, {
+		"trigger": "trigger",
+		"conditions": [{
+			"condition": "lifeCount",
+			"player": "self",
+			"comparison": "lte",
+			"value": 2
+		}],
+		"actions": [{
+			"action": "play",
+			"source": {
+				"player": "self",
+				"zone": "hand"
+			},
+			"count": {
+				"amount": 1,
+				"upTo": true
+			},
+			"filters": [
+				{
+					"filter": "cardCategory",
+					"value": "character"
+				},
+				{
+					"filter": "power",
+					"comparison": "lte",
+					"value": 6e3
+				},
+				{
+					"filter": "hasTrigger",
+					"value": true
+				}
+			]
+		}]
+	}] },
+	i18n: eb05Nojiko057I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/eb05-058-bell-mere.ts
+const eb05BellMere058 = {
+	id: "EB05-058",
+	canonicalId: "EB05-058",
+	slug: "bell-mere/eb05-058",
+	name: "Bell-mère",
+	printings: [{
+		id: "EB05-058",
+		artId: "EB05-058",
+		setCode: "EB05",
+		collectorNumber: "058",
+		rarity: "C",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-058_kFies8p.jpg"
+	}],
+	cardType: "character",
+	color: ["yellow"],
+	rarity: "C",
+	setId: "EB05",
+	cost: 4,
+	power: 6e3,
+	counter: 1e3,
+	traits: ["East Blue", "Former Navy"],
+	attribute: "ranged",
+	effect: "",
+	i18n: { en: {
+		name: "Bell-mere",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-058_kFies8p.jpg"
+	} }
+};
+//#endregion
+//#region ../cards/src/cards/characters/eb05-061-nami.i18n.ts
+const eb05Nami061I18n = { en: {
+	name: "Nami",
+	effect: "[Once Per Turn] If one of your Characters with 6000 base power or less would be removed from the field by your opponent, you may add 1 card from the top of your Life cards to your hand instead.\n[On Play] Play up to 1 red Character card with a cost of 2 or less from your hand.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-061_ZNZ4pSv.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/eb05-061-nami.ts
+const eb05Nami061 = {
+	id: "EB05-061",
+	canonicalId: "EB05-061",
+	slug: "nami/eb05-061",
+	name: "Nami",
+	printings: [{
+		id: "EB05-061",
+		artId: "EB05-061",
+		setCode: "EB05",
+		collectorNumber: "061",
+		rarity: "SEC",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-061_ZNZ4pSv.jpg",
+		label: "Nami (061)"
+	}, {
+		id: "EB05-061_p1",
+		artId: "EB05-061",
+		setCode: "EB05",
+		collectorNumber: "061",
+		rarity: "SEC",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-061_i92XWTH.jpg",
+		label: "Nami (061) (Alternate Art)"
+	}],
+	cardType: "character",
+	color: ["red"],
+	rarity: "SEC",
+	setId: "EB05",
+	cost: 3,
+	power: 4e3,
+	counter: 2e3,
+	traits: ["Straw Hat Crew"],
+	attribute: "special",
+	effect: "[Once Per Turn] If one of your Characters with 6000 base power or less would be removed from the field by your opponent, you may add 1 card from the top of your Life cards to your hand instead.\n[On Play] Play up to 1 red Character card with a cost of 2 or less from your hand.",
+	effects: {
+		"effects": [{
+			"trigger": "onPlay",
+			"actions": [{
+				"action": "play",
+				"source": {
+					"player": "self",
+					"zone": "hand"
+				},
+				"count": {
+					"amount": 1,
+					"upTo": true
+				},
+				"filters": [
+					{
+						"filter": "cardCategory",
+						"value": "character"
+					},
+					{
+						"filter": "color",
+						"value": "red"
+					},
+					{
+						"filter": "cost",
+						"comparison": "lte",
+						"value": 2
+					}
+				]
+			}]
+		}],
+		"replacementEffects": [{
+			"replacedEvent": "removeFromField",
+			"target": {
+				"player": "self",
+				"zones": ["character"],
+				"count": { "amount": 1 },
+				"filters": [{
+					"filter": "basePower",
+					"comparison": "lte",
+					"value": 6e3
+				}]
+			},
+			"source": "opponentEffect",
+			"replacementAction": {
+				"action": "removeFromLife",
+				"player": "self",
+				"count": { "amount": 1 },
+				"destination": "hand",
+				"position": "top"
+			},
+			"oncePerTurn": true,
+			"oncePerTurnKey": "eb05-061-nami"
+		}, {
+			"replacedEvent": "removeFromField",
+			"target": {
+				"player": "self",
+				"zones": ["character"],
+				"count": { "amount": 1 },
+				"filters": [{
+					"filter": "basePower",
+					"comparison": "lte",
+					"value": 6e3
+				}]
+			},
+			"source": "battle",
+			"replacementAction": {
+				"action": "removeFromLife",
+				"player": "self",
+				"count": { "amount": 1 },
+				"destination": "hand",
+				"position": "top"
+			},
+			"oncePerTurn": true,
+			"oncePerTurnKey": "eb05-061-nami"
+		}]
+	},
+	i18n: eb05Nami061I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/op18-002-igaram.i18n.ts
+const op18Igaram002I18n = { en: {
+	name: "Igaram",
+	effect: "[On Play] You may trash 1 {Alabasta} type card from your hand: Draw 2 cards.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-002_K0LJZnu.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/op18-002-igaram.ts
+const op18Igaram002 = {
+	id: "OP18-002",
+	canonicalId: "OP18-002",
+	slug: "igaram/op18-002",
+	name: "Igaram",
+	printings: [{
+		id: "OP18-002",
+		artId: "OP18-002",
+		setCode: "OP18",
+		collectorNumber: "002",
+		rarity: "UC",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-002_K0LJZnu.jpg"
+	}],
+	cardType: "character",
+	color: ["red"],
+	rarity: "UC",
+	setId: "OP18",
+	cost: 1,
+	power: 2e3,
+	counter: 1e3,
+	traits: ["Alabasta"],
+	attribute: "ranged",
+	effect: "[On Play] You may trash 1 {Alabasta} type card from your hand: Draw 2 cards.",
+	effects: { "effects": [{
+		"trigger": "onPlay",
+		"costs": [{
+			"cost": "trashFromHand",
+			"amount": 1,
+			"filters": [{
+				"filter": "trait",
+				"value": "Alabasta",
+				"match": "exact"
+			}]
+		}],
+		"actions": [{
+			"action": "draw",
+			"player": "self",
+			"amount": 2
+		}],
+		"optional": true
+	}] },
+	i18n: op18Igaram002I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/op18-003-sea-cat.ts
+const op18SeaCat003 = {
+	id: "OP18-003",
+	canonicalId: "OP18-003",
+	slug: "sea-cat/op18-003",
+	name: "Sea Cat",
+	printings: [{
+		id: "OP18-003",
+		artId: "OP18-003",
+		setCode: "OP18",
+		collectorNumber: "003",
+		rarity: "C",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-003_Gv4b7dE.jpg"
+	}],
+	cardType: "character",
+	color: ["red"],
+	rarity: "C",
+	setId: "OP18",
+	cost: 5,
+	power: 6e3,
+	counter: 2e3,
+	traits: ["Animal", "Alabasta"],
+	attribute: "wisdom",
+	effect: "",
+	i18n: { en: {
+		name: "Sea Cat",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-003_Gv4b7dE.jpg"
+	} }
+};
+//#endregion
+//#region ../cards/src/cards/characters/op18-004-karoo.i18n.ts
+const op18Karoo004I18n = { en: {
+	name: "Karoo",
+	effect: "Apply each of the following effects based on this Character's power:\n• If it has 5000 power or more, this Character gains [Rush].\n• If it has 6000 power or more, this Character gains [Banish].\n• If it has 7000 power or more, this Character gains [Unblockable].",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-004_RSulIHQ.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/op18-004-karoo.ts
+const op18Karoo004 = {
+	id: "OP18-004",
+	canonicalId: "OP18-004",
+	slug: "karoo/op18-004",
+	name: "Karoo",
+	printings: [{
+		id: "OP18-004",
+		artId: "OP18-004",
+		setCode: "OP18",
+		collectorNumber: "004",
+		rarity: "R",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-004_RSulIHQ.jpg",
+		label: "Karoo (004)"
+	}, {
+		id: "OP18-004_p1",
+		artId: "OP18-004_p1",
+		setCode: "OP18",
+		collectorNumber: "004",
+		rarity: "R",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-004_p1_URjiBUL.jpg",
+		label: "Karoo (004) (Alternate Art)"
+	}],
+	cardType: "character",
+	color: ["red"],
+	rarity: "R",
+	setId: "OP18",
+	attribute: "strike",
+	cost: 3,
+	power: 4e3,
+	counter: 1e3,
+	traits: ["Animal", "Alabasta"],
+	effect: "Apply each of the following effects based on this Character's power:\n• If it has 5000 power or more, this Character gains [Rush].\n• If it has 6000 power or more, this Character gains [Banish].\n• If it has 7000 power or more, this Character gains [Unblockable].",
+	effects: { "permanentEffects": [
+		{
+			"conditions": [{
+				"condition": "cardState",
+				"target": "this",
+				"property": "power",
+				"comparison": "gte",
+				"value": 5e3
+			}],
+			"actions": [{
+				"action": "grantKeyword",
+				"target": {
+					"player": "self",
+					"zones": ["character"],
+					"count": { "amount": 1 },
+					"self": true
+				},
+				"keyword": "rush",
+				"duration": "permanent"
+			}]
+		},
+		{
+			"conditions": [{
+				"condition": "cardState",
+				"target": "this",
+				"property": "power",
+				"comparison": "gte",
+				"value": 6e3
+			}],
+			"actions": [{
+				"action": "grantKeyword",
+				"target": {
+					"player": "self",
+					"zones": ["character"],
+					"count": { "amount": 1 },
+					"self": true
+				},
+				"keyword": "banish",
+				"duration": "permanent"
+			}]
+		},
+		{
+			"conditions": [{
+				"condition": "cardState",
+				"target": "this",
+				"property": "power",
+				"comparison": "gte",
+				"value": 7e3
+			}],
+			"actions": [{
+				"action": "grantKeyword",
+				"target": {
+					"player": "self",
+					"zones": ["character"],
+					"count": { "amount": 1 },
+					"self": true
+				},
+				"keyword": "unblockable",
+				"duration": "permanent"
+			}]
+		}
+	] },
+	i18n: op18Karoo004I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/op18-005-kung-fu-jugon.i18n.ts
+const op18KungFuJugon005I18n = { en: {
+	name: "Kung Fu Jugon",
+	effect: "[Your Turn] This Character gains +1000 power for every [Kung Fu Jugon].",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-005_4n15KQy.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/op18-005-kung-fu-jugon.ts
+const op18KungFuJugon005 = {
+	id: "OP18-005",
+	canonicalId: "OP18-005",
+	slug: "kung-fu-jugon/op18-005",
+	name: "Kung Fu Jugon",
+	printings: [{
+		id: "OP18-005",
+		artId: "OP18-005",
+		setCode: "OP18",
+		collectorNumber: "005",
+		rarity: "C",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-005_4n15KQy.jpg"
+	}],
+	cardType: "character",
+	color: ["red"],
+	rarity: "C",
+	setId: "OP18",
+	counter: 1e3,
+	power: 0,
+	cost: 1,
+	traits: ["Animal", "Alabasta"],
+	attribute: "strike",
+	effect: "[Your Turn] This Character gains +1000 power for every [Kung Fu Jugon].",
+	effects: { "permanentEffects": [{
+		"conditions": [{
+			"condition": "turn",
+			"value": "your"
+		}],
+		"actions": [{
+			"action": "modifyPower",
+			"target": {
+				"player": "self",
+				"zones": ["character"],
+				"count": { "amount": 1 },
+				"self": true
+			},
+			"value": 1e3,
+			"duration": "permanent",
+			"valuePerCardGroup": {
+				"size": 1,
+				"target": {
+					"player": "self",
+					"zones": ["character"],
+					"count": { "amount": "all" },
+					"filters": [{
+						"filter": "name",
+						"value": "Kung Fu Jugon"
+					}]
+				}
+			}
+		}]
+	}] },
+	i18n: op18KungFuJugon005I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/op18-006-koza.i18n.ts
+const op18Koza006I18n = { en: {
+	name: "Koza",
+	effect: "If you have [Nefeltari Vivi], this Character gains [Rush] and +1000 power.\n(This card can attack on the turn in which it is played.)",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-006_eEjEygm.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/op18-006-koza.ts
+const op18Koza006 = {
+	id: "OP18-006",
+	canonicalId: "OP18-006",
+	slug: "koza/op18-006",
+	name: "Koza",
+	printings: [{
+		id: "OP18-006",
+		artId: "OP18-006",
+		setCode: "OP18",
+		collectorNumber: "006",
+		rarity: "C",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-006_eEjEygm.jpg"
+	}],
+	cardType: "character",
+	color: ["red"],
+	rarity: "C",
+	setId: "OP18",
+	cost: 3,
+	power: 4e3,
+	counter: 2e3,
+	traits: ["Alabasta"],
+	attribute: "slash",
+	effect: "If you have [Nefeltari Vivi], this Character gains [Rush] and +1000 power.\n(This card can attack on the turn in which it is played.)",
+	effects: { "permanentEffects": [{
+		"conditions": [{
+			"condition": "hasCard",
+			"player": "self",
+			"zone": "field",
+			"filters": [{
+				"filter": "name",
+				"value": "Nefeltari Vivi"
+			}]
+		}],
+		"actions": [{
+			"action": "grantKeyword",
+			"target": {
+				"player": "self",
+				"zones": ["character"],
+				"count": { "amount": 1 },
+				"self": true
+			},
+			"keyword": "rush",
+			"duration": "permanent"
+		}, {
+			"action": "modifyPower",
+			"target": {
+				"player": "self",
+				"zones": ["character"],
+				"count": { "amount": 1 },
+				"self": true
+			},
+			"value": 1e3,
+			"duration": "permanent"
+		}]
+	}] },
+	i18n: op18Koza006I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/op18-007-smoker.i18n.ts
+const op18Smoker007I18n = { en: {
+	name: "Smoker",
+	effect: "If your Leader has the {Navy} type, this Character gains [Banish] and +1000 power.\n(When this card deals damage, the target card is trashed without activating its Trigger.)",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-007_Rd1izTK.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/op18-007-smoker.ts
+const op18Smoker007 = {
+	id: "OP18-007",
+	canonicalId: "OP18-007",
+	slug: "smoker/op18-007",
+	name: "Smoker",
+	printings: [{
+		id: "OP18-007",
+		artId: "OP18-007",
+		setCode: "OP18",
+		collectorNumber: "007",
+		rarity: "C",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-007_Rd1izTK.jpg"
+	}],
+	cardType: "character",
+	color: ["red"],
+	rarity: "C",
+	setId: "OP18",
+	cost: 4,
+	power: 5e3,
+	counter: 1e3,
+	traits: ["Alabasta", "Navy"],
+	attribute: "special",
+	effect: "If your Leader has the {Navy} type, this Character gains [Banish] and +1000 power.\n(When this card deals damage, the target card is trashed without activating its Trigger.)",
+	effects: { "permanentEffects": [{
+		"conditions": [{
+			"condition": "leaderTrait",
+			"trait": "Navy",
+			"match": "exact"
+		}],
+		"actions": [{
+			"action": "grantKeyword",
+			"target": {
+				"player": "self",
+				"zones": ["character"],
+				"count": { "amount": 1 },
+				"self": true
+			},
+			"keyword": "banish",
+			"duration": "permanent"
+		}, {
+			"action": "modifyPower",
+			"target": {
+				"player": "self",
+				"zones": ["character"],
+				"count": { "amount": 1 },
+				"self": true
+			},
+			"value": 1e3,
+			"duration": "permanent"
+		}]
+	}] },
+	i18n: op18Smoker007I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/op18-008-chaka.i18n.ts
+const op18Chaka008I18n = { en: {
+	name: "Chaka",
+	effect: "If your Leader has the {Alabasta} type, this Character gains [Rush].\n[On Play] You may trash 1 Character card with 5000 power or less from your hand: Draw 2 cards and this Character gains [Banish] during this turn.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-008_gehmQCx.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/op18-008-chaka.ts
+const op18Chaka008 = {
+	id: "OP18-008",
+	canonicalId: "OP18-008",
+	slug: "chaka/op18-008",
+	name: "Chaka",
+	printings: [{
+		id: "OP18-008",
+		artId: "OP18-008",
+		setCode: "OP18",
+		collectorNumber: "008",
+		rarity: "R",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-008_gehmQCx.jpg"
+	}],
+	cardType: "character",
+	color: ["red"],
+	rarity: "R",
+	setId: "OP18",
+	cost: 5,
+	power: 6e3,
+	counter: 1e3,
+	traits: ["Alabasta"],
+	attribute: "slash",
+	effect: "If your Leader has the {Alabasta} type, this Character gains [Rush].\n[On Play] You may trash 1 Character card with 5000 power or less from your hand: Draw 2 cards and this Character gains [Banish] during this turn.",
+	effects: {
+		"effects": [{
+			"trigger": "onPlay",
+			"costs": [{
+				"cost": "trashFromHand",
+				"amount": 1,
+				"filters": [{
+					"filter": "cardCategory",
+					"value": "character"
+				}, {
+					"filter": "power",
+					"comparison": "lte",
+					"value": 5e3
+				}]
+			}],
+			"actions": [{
+				"action": "draw",
+				"player": "self",
+				"amount": 2
+			}, {
+				"action": "grantKeyword",
+				"target": {
+					"player": "self",
+					"zones": ["character"],
+					"count": { "amount": 1 },
+					"self": true
+				},
+				"keyword": "banish",
+				"duration": "thisTurn"
+			}],
+			"optional": true
+		}],
+		"permanentEffects": [{
+			"conditions": [{
+				"condition": "leaderTrait",
+				"trait": "Alabasta",
+				"match": "exact"
+			}],
+			"actions": [{
+				"action": "grantKeyword",
+				"target": {
+					"player": "self",
+					"zones": ["character"],
+					"count": { "amount": 1 },
+					"self": true
+				},
+				"keyword": "rush",
+				"duration": "permanent"
+			}]
+		}]
+	},
+	i18n: op18Chaka008I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/op18-009-super-spot-billed-duck-troops.i18n.ts
+const op18SuperSpotBilledDuckTroops009I18n = { en: {
+	name: "Super Spot-Billed Duck Troops",
+	effect: "[Rush] (This card can attack on the turn in which it is played.)\n[Activate: Main] You may trash this Character: If you have 9 or more DON!! cards on your field, play up to 1 [Karoo] from your hand.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-009_moPiAlY.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/op18-009-super-spot-billed-duck-troops.ts
+const op18SuperSpotBilledDuckTroops009 = {
+	id: "OP18-009",
+	canonicalId: "OP18-009",
+	slug: "super-spot-billed-duck-troops/op18-009",
+	name: "Super Spot-Billed Duck Troops",
+	printings: [{
+		id: "OP18-009",
+		artId: "OP18-009",
+		setCode: "OP18",
+		collectorNumber: "009",
+		rarity: "R",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-009_moPiAlY.jpg"
+	}],
+	cardType: "character",
+	color: ["red"],
+	rarity: "R",
+	setId: "OP18",
+	cost: 4,
+	power: 5e3,
+	traits: ["Animal", "Alabasta"],
+	attribute: "strike",
+	effect: "[Rush] (This card can attack on the turn in which it is played.)\n[Activate: Main] You may trash this Character: If you have 9 or more DON!! cards on your field, play up to 1 [Karoo] from your hand.",
+	effects: {
+		"keywords": ["rush"],
+		"effects": [{
+			"trigger": "activateMain",
+			"costs": [{ "cost": "trashThisCard" }],
+			"actions": [{
+				"action": "play",
+				"source": {
+					"player": "self",
+					"zone": "hand"
+				},
+				"count": {
+					"amount": 1,
+					"upTo": true
+				},
+				"filters": [{
+					"filter": "name",
+					"value": "Karoo"
+				}, {
+					"filter": "cardCategory",
+					"value": "character"
+				}],
+				"condition": {
+					"condition": "donFieldCount",
+					"player": "self",
+					"comparison": "gte",
+					"value": 9
+				}
+			}],
+			"optional": true
+		}]
+	},
+	i18n: op18SuperSpotBilledDuckTroops009I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/op18-010-tony-tony-chopper.i18n.ts
+const op18TonyTonyChopper010I18n = { en: {
+	name: "Tony Tony.Chopper",
+	effect: "[On K.O.] Add up to 1 Character card with 4000 power or less from your trash to your hand.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-010_AIzAfw1.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/op18-010-tony-tony-chopper.ts
+const op18TonyTonyChopper010 = {
+	id: "OP18-010",
+	canonicalId: "OP18-010",
+	slug: "tony-tony-chopper/op18-010",
+	name: "Tony Tony.Chopper",
+	printings: [{
+		id: "OP18-010",
+		artId: "OP18-010",
+		setCode: "OP18",
+		collectorNumber: "010",
+		rarity: "UC",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-010_AIzAfw1.jpg",
+		label: "Tony Tony.Chopper (010)"
+	}],
+	cardType: "character",
+	color: ["red"],
+	rarity: "UC",
+	setId: "OP18",
+	cost: 4,
+	power: 5e3,
+	counter: 2e3,
+	traits: [
+		"Animal",
+		"Alabasta",
+		"Straw Hat Crew"
+	],
+	attribute: "strike",
+	effect: "[On K.O.] Add up to 1 Character card with 4000 power or less from your trash to your hand.",
+	effects: { "effects": [{
+		"trigger": "onKo",
+		"actions": [{
+			"action": "returnToHand",
+			"target": {
+				"player": "self",
+				"zones": ["trash"],
+				"count": {
+					"amount": 1,
+					"upTo": true
+				},
+				"filters": [{
+					"filter": "cardCategory",
+					"value": "character"
+				}, {
+					"filter": "power",
+					"comparison": "lte",
+					"value": 4e3
+				}]
+			}
+		}]
+	}] },
+	i18n: op18TonyTonyChopper010I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/op18-011-nefeltari-vivi.i18n.ts
+const op18NefeltariVivi011I18n = { en: {
+	name: "Nefeltari Vivi",
+	effect: "All of your Characters with both the {Animal} and {Alabasta} types gain +1000 power.\n[Opponent's Turn] This Character gains [Blocker] and +6000 power.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-011_B0JFku4.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/op18-011-nefeltari-vivi.ts
+const op18NefeltariVivi011 = {
+	id: "OP18-011",
+	canonicalId: "OP18-011",
+	slug: "nefeltari-vivi/op18-011",
+	name: "Nefeltari Vivi",
+	printings: [{
+		id: "OP18-011",
+		artId: "OP18-011",
+		setCode: "OP18",
+		collectorNumber: "011",
+		rarity: "SR",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-011_B0JFku4.jpg"
+	}, {
+		id: "OP18-011_p1",
+		artId: "OP18-011_p1",
+		setCode: "OP18",
+		collectorNumber: "011",
+		rarity: "SR",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-011_p1_OuTkHtC.jpg",
+		label: "Nefeltari Vivi (Alternate Art)"
+	}],
+	cardType: "character",
+	color: ["red"],
+	rarity: "SR",
+	setId: "OP18",
+	counter: 1e3,
+	power: 0,
+	cost: 2,
+	traits: ["Alabasta"],
+	attribute: "wisdom",
+	effect: "All of your Characters with both the {Animal} and {Alabasta} types gain +1000 power.\n[Opponent's Turn] This Character gains [Blocker] and +6000 power.",
+	effects: { "permanentEffects": [{ "actions": [{
+		"action": "modifyPower",
+		"target": {
+			"player": "self",
+			"zones": ["character"],
+			"count": { "amount": "all" },
+			"filters": [{
+				"filter": "trait",
+				"value": "Animal",
+				"match": "exact"
+			}, {
+				"filter": "trait",
+				"value": "Alabasta",
+				"match": "exact"
+			}]
+		},
+		"value": 1e3,
+		"duration": "permanent"
+	}] }, {
+		"conditions": [{
+			"condition": "turn",
+			"value": "opponent"
+		}],
+		"actions": [{
+			"action": "grantKeyword",
+			"target": {
+				"player": "self",
+				"zones": ["character"],
+				"count": { "amount": 1 },
+				"self": true
+			},
+			"keyword": "blocker",
+			"duration": "permanent"
+		}, {
+			"action": "modifyPower",
+			"target": {
+				"player": "self",
+				"zones": ["character"],
+				"count": { "amount": 1 },
+				"self": true
+			},
+			"value": 6e3,
+			"duration": "permanent"
+		}]
+	}] },
+	i18n: op18NefeltariVivi011I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/op18-012-pincers.i18n.ts
+const op18Pincers012I18n = { en: {
+	name: "Pincers",
+	effect: "[When Attacking] Up to 1 of your Characters with both the {Animal} and {Alabasta} types gains +1000 power during this turn.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-012_vzPvj07.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/op18-012-pincers.ts
+const op18Pincers012 = {
+	id: "OP18-012",
+	canonicalId: "OP18-012",
+	slug: "pincers/op18-012",
+	name: "Pincers",
+	printings: [{
+		id: "OP18-012",
+		artId: "OP18-012",
+		setCode: "OP18",
+		collectorNumber: "012",
+		rarity: "UC",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-012_vzPvj07.jpg"
+	}],
+	cardType: "character",
+	color: ["red"],
+	rarity: "UC",
+	setId: "OP18",
+	counter: 2e3,
+	power: 0,
+	cost: 1,
+	traits: ["Animal", "Alabasta"],
+	attribute: "strike",
+	effect: "[When Attacking] Up to 1 of your Characters with both the {Animal} and {Alabasta} types gains +1000 power during this turn.",
+	effects: { "effects": [{
+		"trigger": "whenAttacking",
+		"actions": [{
+			"action": "modifyPower",
+			"target": {
+				"player": "self",
+				"zones": ["character"],
+				"count": {
+					"amount": 1,
+					"upTo": true
+				},
+				"filters": [{
+					"filter": "trait",
+					"value": "Animal",
+					"match": "exact"
+				}, {
+					"filter": "trait",
+					"value": "Alabasta",
+					"match": "exact"
+				}]
+			},
+			"value": 1e3,
+			"duration": "thisTurn"
+		}]
+	}] },
+	i18n: op18Pincers012I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/op18-013-pell.i18n.ts
+const op18Pell013I18n = { en: {
+	name: "Pell",
+	effect: "If your Leader has the {Alabasta} type, this Character gains [Rush]\n[On Play] You may trash 1 Character card with 5000 power or less from your hand: Draw 2 cards and trash up to 1 of your opponent's Characters with 3000 base power or less.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-013_XBAyEHa.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/op18-013-pell.ts
+const op18Pell013 = {
+	id: "OP18-013",
+	canonicalId: "OP18-013",
+	slug: "pell/op18-013",
+	name: "Pell",
+	printings: [{
+		id: "OP18-013",
+		artId: "OP18-013",
+		setCode: "OP18",
+		collectorNumber: "013",
+		rarity: "R",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-013_XBAyEHa.jpg"
+	}],
+	cardType: "character",
+	color: ["red"],
+	rarity: "R",
+	setId: "OP18",
+	cost: 5,
+	power: 6e3,
+	counter: 1e3,
+	traits: ["Alabasta"],
+	attribute: "slash",
+	effect: "If your Leader has the {Alabasta} type, this Character gains [Rush].\n[On Play] You may trash 1 Character card with 5000 power or less from your hand: Draw 2 cards and trash up to 1 of your opponent's Characters with 3000 base power or less.",
+	effects: {
+		"effects": [{
+			"trigger": "onPlay",
+			"costs": [{
+				"cost": "trashFromHand",
+				"amount": 1,
+				"filters": [{
+					"filter": "cardCategory",
+					"value": "character"
+				}, {
+					"filter": "power",
+					"comparison": "lte",
+					"value": 5e3
+				}]
+			}],
+			"actions": [{
+				"action": "draw",
+				"player": "self",
+				"amount": 2
+			}, {
+				"action": "trashFromField",
+				"target": {
+					"player": "opponent",
+					"zones": ["character"],
+					"count": {
+						"amount": 1,
+						"upTo": true
+					},
+					"filters": [{
+						"filter": "basePower",
+						"comparison": "lte",
+						"value": 3e3
+					}]
+				}
+			}],
+			"optional": true
+		}],
+		"permanentEffects": [{
+			"conditions": [{
+				"condition": "leaderTrait",
+				"trait": "Alabasta",
+				"match": "exact"
+			}],
+			"actions": [{
+				"action": "grantKeyword",
+				"target": {
+					"player": "self",
+					"zones": ["character"],
+					"count": { "amount": 1 },
+					"self": true
+				},
+				"keyword": "rush",
+				"duration": "permanent"
+			}]
+		}]
+	},
+	i18n: op18Pell013I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/op18-014-portgas-d-ace.i18n.ts
+const op18PortgasDAce014I18n = { en: {
+	name: "Portgas.D.Ace",
+	effect: "[When Attacking] Up to 1 of your {Alabasta} type Characters gains [Rush] during this turn.\n(This card can attack on the turn in which it is played.)",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-014_CWPYrmk.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/op18-014-portgas-d-ace.ts
+const op18PortgasDAce014 = {
+	id: "OP18-014",
+	canonicalId: "OP18-014",
+	slug: "portgas-d-ace/op18-014",
+	name: "Portgas.D.Ace",
+	printings: [{
+		id: "OP18-014",
+		artId: "OP18-014",
+		setCode: "OP18",
+		collectorNumber: "014",
+		rarity: "C",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-014_CWPYrmk.jpg"
+	}],
+	cardType: "character",
+	color: ["red"],
+	rarity: "C",
+	setId: "OP18",
+	cost: 3,
+	power: 5e3,
+	traits: ["Alabasta", "Whitebeard Pirates"],
+	attribute: "special",
+	effect: "[When Attacking] Up to 1 of your {Alabasta} type Characters gains [Rush] during this turn.\n(This card can attack on the turn in which it is played.)",
+	effects: { "effects": [{
+		"trigger": "whenAttacking",
+		"actions": [{
+			"action": "grantKeyword",
+			"target": {
+				"player": "self",
+				"zones": ["character"],
+				"count": {
+					"amount": 1,
+					"upTo": true
+				},
+				"filters": [{
+					"filter": "trait",
+					"value": "Alabasta",
+					"match": "exact"
+				}]
+			},
+			"keyword": "rush",
+			"duration": "thisTurn"
+		}]
+	}] },
+	i18n: op18PortgasDAce014I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/op18-015-eyelashes.i18n.ts
+const op18Eyelashes015I18n = { en: {
+	name: "Eyelashes",
+	effect: "[On your Opponent's Attack] You may trash this Character:\nIf your Leader has the {Alabasta} type, give up to 1 of your opponent's Leader or Characters -3000 power during this turn.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-015_QyCoDtS.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/op18-015-eyelashes.ts
+const op18Eyelashes015 = {
+	id: "OP18-015",
+	canonicalId: "OP18-015",
+	slug: "eyelashes/op18-015",
+	name: "Eyelashes",
+	printings: [{
+		id: "OP18-015",
+		artId: "OP18-015",
+		setCode: "OP18",
+		collectorNumber: "015",
+		rarity: "UC",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-015_QyCoDtS.jpg"
+	}],
+	cardType: "character",
+	color: ["red"],
+	rarity: "UC",
+	setId: "OP18",
+	cost: 1,
+	power: 0,
+	counter: 2e3,
+	traits: ["Animal", "Alabasta"],
+	attribute: "strike",
+	effect: "[On Your Opponent's Attack] You may trash this Character: If your Leader has the {Alabasta} type, give up to 1 of your opponent's Leader or Characters −3000 power during this turn.",
+	effects: { "effects": [{
+		"trigger": "onOpponentAttack",
+		"costs": [{ "cost": "trashThisCard" }],
+		"actions": [{
+			"action": "modifyPower",
+			"target": {
+				"player": "opponent",
+				"zones": ["leader", "character"],
+				"count": {
+					"amount": 1,
+					"upTo": true
+				}
+			},
+			"value": -3e3,
+			"duration": "thisTurn",
+			"condition": {
+				"condition": "leaderTrait",
+				"trait": "Alabasta",
+				"match": "exact"
+			}
+		}],
+		"optional": true
+	}] },
+	i18n: op18Eyelashes015I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/op18-016-monkey-d-luffy.i18n.ts
+const op18MonkeyDLuffy016I18n = { en: {
+	name: "Monkey.D.Luffy",
+	effect: "[Banish]\n[On K.O.] Play up to 1 {Alabasta} type Character card with 6000 power or less from your hand.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-016_k1gxVYp.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/op18-016-monkey-d-luffy.ts
+const op18MonkeyDLuffy016 = {
+	id: "OP18-016",
+	canonicalId: "OP18-016",
+	slug: "monkey-d-luffy/op18-016",
+	name: "Monkey.D.Luffy",
+	printings: [{
+		id: "OP18-016",
+		artId: "OP18-016",
+		setCode: "OP18",
+		collectorNumber: "016",
+		rarity: "C",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-016_k1gxVYp.jpg",
+		label: "Monkey.D.Luffy (016)"
+	}],
+	cardType: "character",
+	color: ["red"],
+	rarity: "C",
+	setId: "OP18",
+	cost: 6,
+	power: 7e3,
+	counter: 1e3,
+	traits: ["Alabasta", "Straw Hat Crew"],
+	attribute: "strike",
+	effect: "[Banish]\n[On K.O.] Play up to 1 {Alabasta} type Character card with 6000 power or less from your hand.",
+	effects: {
+		"keywords": ["banish"],
+		"effects": [{
+			"trigger": "onKo",
+			"actions": [{
+				"action": "play",
+				"source": {
+					"player": "self",
+					"zone": "hand"
+				},
+				"count": {
+					"amount": 1,
+					"upTo": true
+				},
+				"filters": [
+					{
+						"filter": "cardCategory",
+						"value": "character"
+					},
+					{
+						"filter": "trait",
+						"value": "Alabasta",
+						"match": "exact"
+					},
+					{
+						"filter": "power",
+						"comparison": "lte",
+						"value": 6e3
+					}
+				]
+			}]
+		}]
+	},
+	i18n: op18MonkeyDLuffy016I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/op18-017-roronoa-zoro.i18n.ts
+const op18RoronoaZoro017I18n = { en: {
+	name: "Roronoa Zoro",
+	effect: "[Once Per Turn] If your {Alabasta} type Character would be removed from the field by your opponent's effect, you may give your Leader -2000 power during this turn instead.\n[When Attacking] Up to 1 of your {Alabasta} type Characters gains [Rush] during this turn.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-017_EGU48qh.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/op18-017-roronoa-zoro.ts
+const op18RoronoaZoro017 = {
+	id: "OP18-017",
+	canonicalId: "OP18-017",
+	slug: "roronoa-zoro/op18-017",
+	name: "Roronoa Zoro",
+	printings: [{
+		id: "OP18-017",
+		artId: "OP18-017",
+		setCode: "OP18",
+		collectorNumber: "017",
+		rarity: "C",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-017_EGU48qh.jpg",
+		label: "Roronoa Zoro (017)"
+	}],
+	cardType: "character",
+	color: ["red"],
+	rarity: "C",
+	setId: "OP18",
+	cost: 4,
+	power: 4e3,
+	counter: 1e3,
+	traits: ["Alabasta", "Straw Hat Crew"],
+	attribute: "slash",
+	effect: "[Once Per Turn] If your {Alabasta} type Character would be removed from the field by your opponent's effect, you may give your Leader −2000 power during this turn instead.\n[When Attacking] Up to 1 of your {Alabasta} type Characters gains [Rush] during this turn.",
+	effects: {
+		"effects": [{
+			"trigger": "whenAttacking",
+			"actions": [{
+				"action": "grantKeyword",
+				"target": {
+					"player": "self",
+					"zones": ["character"],
+					"count": {
+						"amount": 1,
+						"upTo": true
+					},
+					"filters": [{
+						"filter": "trait",
+						"value": "Alabasta",
+						"match": "exact"
+					}]
+				},
+				"keyword": "rush",
+				"duration": "thisTurn"
+			}]
+		}],
+		"replacementEffects": [{
+			"replacedEvent": "removeFromField",
+			"target": {
+				"player": "self",
+				"zones": ["character"],
+				"count": { "amount": 1 },
+				"filters": [{
+					"filter": "trait",
+					"value": "Alabasta",
+					"match": "exact"
+				}]
+			},
+			"source": "opponentEffect",
+			"replacementAction": {
+				"action": "modifyPower",
+				"target": {
+					"player": "self",
+					"zones": ["leader"],
+					"count": { "amount": 1 }
+				},
+				"value": -2e3,
+				"duration": "thisTurn"
+			},
+			"oncePerTurn": true
+		}]
+	},
+	i18n: op18RoronoaZoro017I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/op18-023-gaimon.i18n.ts
+const op18Gaimon023I18n = { en: {
+	name: "Gaimon",
+	effect: "[On Play] Up to 1 of your {East Blue} type Leader or Characters gains [Banish] during this turn.\n(When this card deals damage, the target card is trashed without activating its Trigger.)",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-023_YhF2Nwh.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/op18-023-gaimon.ts
+const op18Gaimon023 = {
+	id: "OP18-023",
+	canonicalId: "OP18-023",
+	slug: "gaimon/op18-023",
+	name: "Gaimon",
+	printings: [{
+		id: "OP18-023",
+		artId: "OP18-023",
+		setCode: "OP18",
+		collectorNumber: "023",
+		rarity: "C",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-023_YhF2Nwh.jpg"
+	}],
+	cardType: "character",
+	color: ["green"],
+	rarity: "C",
+	setId: "OP18",
+	counter: 2e3,
+	power: 0,
+	cost: 1,
+	traits: ["East Blue"],
+	attribute: "wisdom",
+	effect: "[On Play] Up to 1 of your {East Blue} type Leader or Characters gains [Banish] during this turn.\n(When this card deals damage, the target card is trashed without activating its Trigger.)",
+	effects: { "effects": [{
+		"trigger": "onPlay",
+		"actions": [{
+			"action": "grantKeyword",
+			"target": {
+				"player": "self",
+				"zones": ["leader", "character"],
+				"count": {
+					"amount": 1,
+					"upTo": true
+				},
+				"filters": [{
+					"filter": "trait",
+					"value": "East Blue",
+					"match": "exact"
+				}]
+			},
+			"keyword": "banish",
+			"duration": "thisTurn"
+		}]
+	}] },
+	i18n: op18Gaimon023I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/op18-024-kokoro.i18n.ts
+const op18Kokoro024I18n = { en: {
+	name: "Kokoro",
+	effect: "[Blocker] (After your opponent declares an attack, you may rest this card to make it the new target of the attack.)\n[End of Your Turn] You may trash this Character: Set your Leader as active.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-024_4Ip3T8M.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/op18-024-kokoro.ts
+const op18Kokoro024 = {
+	id: "OP18-024",
+	canonicalId: "OP18-024",
+	slug: "kokoro/op18-024",
+	name: "Kokoro",
+	printings: [{
+		id: "OP18-024",
+		artId: "OP18-024",
+		setCode: "OP18",
+		collectorNumber: "024",
+		rarity: "C",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-024_4Ip3T8M.jpg"
+	}],
+	cardType: "character",
+	color: ["green"],
+	rarity: "C",
+	setId: "OP18",
+	cost: 2,
+	power: 0,
+	counter: 1e3,
+	traits: ["Merfolk", "Water Seven"],
+	attribute: "wisdom",
+	effect: "[Blocker] (After your opponent declares an attack, you may rest this card to make it the new target of the attack.)\n[End of Your Turn] You may trash this Character: Set your Leader as active.",
+	effects: {
+		"keywords": ["blocker"],
+		"effects": [{
+			"trigger": "endOfYourTurn",
+			"costs": [{ "cost": "trashThisCard" }],
+			"actions": [{
+				"action": "setActive",
+				"target": {
+					"player": "self",
+					"zones": ["leader"],
+					"count": { "amount": 1 }
+				}
+			}],
+			"optional": true
+		}]
+	},
+	i18n: op18Kokoro024I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/op18-025-gonbe.i18n.ts
+const op18Gonbe025I18n = { en: {
+	name: "Gonbe",
+	effect: "[End of Your Turn] If this Character is rested, set your Leader as active.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-025_fZA3qgo.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/op18-025-gonbe.ts
+const op18Gonbe025 = {
+	id: "OP18-025",
+	canonicalId: "OP18-025",
+	slug: "gonbe/op18-025",
+	name: "Gonbe",
+	printings: [{
+		id: "OP18-025",
+		artId: "OP18-025",
+		setCode: "OP18",
+		collectorNumber: "025",
+		rarity: "C",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-025_fZA3qgo.jpg"
+	}],
+	cardType: "character",
+	color: ["green"],
+	rarity: "C",
+	setId: "OP18",
+	cost: 1,
+	power: 0,
+	counter: 1e3,
+	traits: ["Animal", "Water Seven"],
+	attribute: "wisdom",
+	effect: "[End of Your Turn] If this Character is rested, set your Leader as active.",
+	effects: { "effects": [{
+		"trigger": "endOfYourTurn",
+		"conditions": [{
+			"condition": "cardState",
+			"target": "this",
+			"property": "state",
+			"comparison": "eq",
+			"value": "rested"
+		}],
+		"actions": [{
+			"action": "setActive",
+			"target": {
+				"player": "self",
+				"zones": ["leader"],
+				"count": { "amount": 1 }
+			}
+		}]
+	}] },
+	i18n: op18Gonbe025I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/op18-026-sanji.i18n.ts
+const op18Sanji026I18n = { en: {
+	name: "Sanji",
+	effect: "If your {Straw Hat Crew} type Character would be removed from the field by your opponent's effect, you may trash this Character instead.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-026_sISGU2F.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/op18-026-sanji.ts
+const op18Sanji026 = {
+	id: "OP18-026",
+	canonicalId: "OP18-026",
+	slug: "sanji/op18-026",
+	name: "Sanji",
+	printings: [{
+		id: "OP18-026",
+		artId: "OP18-026",
+		setCode: "OP18",
+		collectorNumber: "026",
+		rarity: "R",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-026_sISGU2F.jpg"
+	}],
+	cardType: "character",
+	color: ["green"],
+	rarity: "R",
+	setId: "OP18",
+	cost: 2,
+	power: 2e3,
+	counter: 2e3,
+	traits: ["Water Seven", "Straw Hat Crew"],
+	attribute: "strike",
+	effect: "If your {Straw Hat Crew} type Character would be removed from the field by your opponent's effect, you may trash this Character instead.",
+	effects: { "replacementEffects": [{
+		"replacedEvent": "removeFromField",
+		"target": {
+			"player": "self",
+			"zones": ["character"],
+			"count": { "amount": 1 },
+			"filters": [{
+				"filter": "trait",
+				"value": "Straw Hat Crew",
+				"match": "exact"
+			}]
+		},
+		"source": "opponentEffect",
+		"replacementAction": { "action": "trashThisCard" }
+	}] },
+	i18n: op18Sanji026I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/op18-027-zoro-sogeking.i18n.ts
+const op18ZoroSogeking027I18n = { en: {
+	name: "Zoro & Sogeking",
+	effect: "[Opponent's Turn] The base power of your active [Monkey.D.Luffy] Leader with 3 or more DON!! cards given becomes 7000.\n[On Play] Set up to 2 of your DON!! cards as active. Then, up to 1 of your opponent's Characters with a cost of 6 or less cannot be rested until the end of your opponent's next End Phase.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-027_LS3Xzdo.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/op18-027-zoro-sogeking.ts
+const op18ZoroSogeking027 = {
+	id: "OP18-027",
+	canonicalId: "OP18-027",
+	slug: "zoro-sogeking/op18-027",
+	name: "Zoro & Sogeking",
+	printings: [{
+		id: "OP18-027",
+		artId: "OP18-027",
+		setCode: "OP18",
+		collectorNumber: "027",
+		rarity: "R",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-027_LS3Xzdo.jpg"
+	}],
+	cardType: "character",
+	color: ["green"],
+	rarity: "R",
+	setId: "OP18",
+	cost: 5,
+	power: 6e3,
+	traits: [
+		"Sniper Island",
+		"Water Seven",
+		"Straw Hat Crew"
+	],
+	attribute: ["slash", "ranged"],
+	effect: "[Opponent's Turn] The base power of your active [Monkey.D.Luffy] Leader with 3 or more DON!! cards given becomes 7000.\n[On Play] Set up to 2 of your DON!! cards as active. Then, up to 1 of your opponent's Characters with a cost of 6 or less cannot be rested until the end of your opponent's next End Phase.",
+	effects: {
+		"effects": [{
+			"trigger": "onPlay",
+			"actions": [{
+				"action": "setActive",
+				"target": {
+					"player": "self",
+					"zones": ["costArea"],
+					"count": {
+						"amount": 2,
+						"upTo": true
+					}
+				}
+			}, {
+				"action": "cannotBeRested",
+				"target": {
+					"player": "opponent",
+					"zones": ["character"],
+					"count": {
+						"amount": 1,
+						"upTo": true
+					},
+					"filters": [{
+						"filter": "cost",
+						"comparison": "lte",
+						"value": 6
+					}]
+				},
+				"duration": "untilEndOfOpponentNextEndPhase"
+			}]
+		}],
+		"permanentEffects": [{
+			"conditions": [{
+				"condition": "turn",
+				"value": "opponent"
+			}],
+			"actions": [{
+				"action": "setBasePower",
+				"target": {
+					"player": "self",
+					"zones": ["leader"],
+					"count": { "amount": 1 },
+					"filters": [
+						{
+							"filter": "name",
+							"value": "Monkey.D.Luffy"
+						},
+						{
+							"filter": "state",
+							"value": "active"
+						},
+						{
+							"filter": "attachedDon",
+							"comparison": "gte",
+							"value": 3
+						}
+					]
+				},
+				"value": 7e3,
+				"duration": "permanent"
+			}]
+		}]
+	},
+	i18n: op18ZoroSogeking027I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/op18-028-chimney.i18n.ts
+const op18Chimney028I18n = { en: {
+	name: "Chimney",
+	effect: "[Activate: Main] You may rest 1 of your [Gonbe] and this Character: Set your [Monkey.D.Luffy] Leader as active.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-028_VUfdGYZ.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/op18-028-chimney.ts
+const op18Chimney028 = {
+	id: "OP18-028",
+	canonicalId: "OP18-028",
+	slug: "chimney/op18-028",
+	name: "Chimney",
+	printings: [{
+		id: "OP18-028",
+		artId: "OP18-028",
+		setCode: "OP18",
+		collectorNumber: "028",
+		rarity: "C",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-028_VUfdGYZ.jpg"
+	}],
+	cardType: "character",
+	color: ["green"],
+	rarity: "C",
+	setId: "OP18",
+	cost: 2,
+	power: 0,
+	counter: 1e3,
+	traits: ["Water Seven"],
+	attribute: "wisdom",
+	effect: "[Activate: Main] You may rest 1 of your [Gonbe] and this Character: Set your [Monkey.D.Luffy] Leader as active.",
+	effects: { "effects": [{
+		"trigger": "activateMain",
+		"costs": [{
+			"cost": "restCards",
+			"amount": 1,
+			"filters": [{
+				"filter": "name",
+				"value": "Gonbe"
+			}, {
+				"filter": "cardCategory",
+				"value": "character"
+			}]
+		}, { "cost": "restThisCard" }],
+		"actions": [{
+			"action": "setActive",
+			"target": {
+				"player": "self",
+				"zones": ["leader"],
+				"count": { "amount": 1 },
+				"filters": [{
+					"filter": "name",
+					"value": "Monkey.D.Luffy"
+				}]
+			}
+		}],
+		"optional": true
+	}] },
+	i18n: op18Chimney028I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/op18-029-tony-tony-chopper.i18n.ts
+const op18TonyTonyChopper029I18n = { en: {
+	name: "Tony Tony.Chopper",
+	effect: "[Rush]\n[When Attacking] [Once Per Turn] Give up to 3 rested DON!! cards to your Leader and set this Character as active. Then, this Character will not become active in your next Refresh Phase.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-029_4PKdQAd.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/op18-029-tony-tony-chopper.ts
+const op18TonyTonyChopper029 = {
+	id: "OP18-029",
+	canonicalId: "OP18-029",
+	slug: "tony-tony-chopper/op18-029",
+	name: "Tony Tony.Chopper",
+	printings: [{
+		id: "OP18-029",
+		artId: "OP18-029",
+		setCode: "OP18",
+		collectorNumber: "029",
+		rarity: "R",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-029_4PKdQAd.jpg",
+		label: "Tony Tony.Chopper (029)"
+	}, {
+		id: "OP18-029_p1",
+		artId: "OP18-029_p1",
+		setCode: "OP18",
+		collectorNumber: "029",
+		rarity: "R",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-029_p1_mNqWbVg.jpg",
+		label: "Tony Tony.Chopper (029) (Alternate Art)"
+	}],
+	cardType: "character",
+	color: ["green"],
+	rarity: "R",
+	setId: "OP18",
+	cost: 9,
+	power: 6e3,
+	counter: 1e3,
+	traits: [
+		"Animal",
+		"Water Seven",
+		"Straw Hat Crew"
+	],
+	attribute: "strike",
+	effect: "[Rush]\n[When Attacking] [Once Per Turn] Give up to 3 rested DON!! cards to your Leader and set this Character as active. Then, this Character will not become active in your next Refresh Phase.",
+	effects: {
+		"keywords": ["rush"],
+		"effects": [{
+			"trigger": "whenAttacking",
+			"actions": [
+				{
+					"action": "giveDon",
+					"target": {
+						"player": "self",
+						"zones": ["leader"],
+						"count": { "amount": 1 }
+					},
+					"count": {
+						"amount": 3,
+						"upTo": true
+					},
+					"donState": "rested"
+				},
+				{
+					"action": "setActive",
+					"target": {
+						"player": "self",
+						"zones": ["character"],
+						"count": { "amount": 1 },
+						"self": true
+					}
+				},
+				{
+					"action": "freeze",
+					"target": {
+						"player": "self",
+						"zones": ["character"],
+						"count": { "amount": 1 },
+						"self": true
+					},
+					"refreshPlayer": "self"
+				}
+			],
+			"oncePerTurn": true
+		}]
+	},
+	i18n: op18TonyTonyChopper029I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/op18-030-nami.i18n.ts
+const op18Nami030I18n = { en: {
+	name: "Nami",
+	effect: "[Opponent's Turn] If this Character is rested, give this Character 2000 power.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-030_wJZroI0.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/op18-030-nami.ts
+const op18Nami030 = {
+	id: "OP18-030",
+	canonicalId: "OP18-030",
+	slug: "nami/op18-030",
+	name: "Nami",
+	printings: [{
+		id: "OP18-030",
+		artId: "OP18-030",
+		setCode: "OP18",
+		collectorNumber: "030",
+		rarity: "UC",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-030_wJZroI0.jpg"
+	}],
+	cardType: "character",
+	color: ["green"],
+	rarity: "UC",
+	setId: "OP18",
+	cost: 4,
+	power: 6e3,
+	counter: 2e3,
+	traits: ["Water Seven", "Straw Hat Crew"],
+	attribute: "wisdom",
+	effect: "[Opponent's Turn] If this Character is rested, give this Character −2000 power.",
+	effects: { "permanentEffects": [{
+		"conditions": [{
+			"condition": "turn",
+			"value": "opponent"
+		}, {
+			"condition": "cardState",
+			"target": "this",
+			"property": "state",
+			"comparison": "eq",
+			"value": "rested"
+		}],
+		"actions": [{
+			"action": "modifyPower",
+			"target": {
+				"player": "self",
+				"zones": ["character"],
+				"count": { "amount": 1 },
+				"self": true
+			},
+			"value": -2e3,
+			"duration": "permanent"
+		}]
+	}] },
+	i18n: op18Nami030I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/op18-031-nico-robin.i18n.ts
+const op18NicoRobin031I18n = { en: {
+	name: "Nico Robin",
+	effect: "[Opponent's Turn] If your Character would be removed from the field by your opponent's effect, you may rest this Character instead.\n[End of Your Turn] Set up to 1 of your {Water Seven} type cards and up to 1 of your DON!! cards as active.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-031_mFVAJgi.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/op18-031-nico-robin.ts
+const op18NicoRobin031 = {
+	id: "OP18-031",
+	canonicalId: "OP18-031",
+	slug: "nico-robin/op18-031",
+	name: "Nico Robin",
+	printings: [
+		{
+			id: "OP18-031",
+			artId: "OP18-031",
+			setCode: "OP18",
+			collectorNumber: "031",
+			rarity: "SR",
+			imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-031_mFVAJgi.jpg"
+		},
+		{
+			id: "OP18-031_p1",
+			artId: "OP18-031",
+			setCode: "OP18",
+			collectorNumber: "031",
+			rarity: "SR",
+			imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-031_1hK2aIF.jpg",
+			label: "Nico Robin (Manga)"
+		},
+		{
+			id: "OP18-031_p2",
+			artId: "OP18-031_p1",
+			setCode: "OP18",
+			collectorNumber: "031",
+			rarity: "SR",
+			imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-031_p1_xuIxMYV.jpg",
+			label: "Nico Robin (Alternate Art)"
+		}
+	],
+	cardType: "character",
+	color: ["green"],
+	rarity: "SR",
+	setId: "OP18",
+	cost: 4,
+	power: 5e3,
+	counter: 1e3,
+	traits: ["Water Seven", "Straw Hat Crew"],
+	attribute: "wisdom",
+	effect: "[Opponent's Turn] If your Character would be removed from the field by your opponent's effect, you may rest this Character instead.\n[End of Your Turn] Set up to 1 of your {Water Seven} type cards and up to 1 of your DON!! cards as active.",
+	effects: {
+		"effects": [{
+			"trigger": "endOfYourTurn",
+			"actions": [{
+				"action": "setActive",
+				"target": {
+					"player": "self",
+					"zones": [
+						"leader",
+						"character",
+						"stage"
+					],
+					"count": {
+						"amount": 1,
+						"upTo": true
+					},
+					"filters": [{
+						"filter": "trait",
+						"value": "Water Seven",
+						"match": "exact"
+					}]
+				}
+			}, {
+				"action": "setActive",
+				"target": {
+					"player": "self",
+					"zones": ["costArea"],
+					"count": {
+						"amount": 1,
+						"upTo": true
+					}
+				}
+			}]
+		}],
+		"replacementEffects": [{
+			"replacedEvent": "removeFromField",
+			"target": {
+				"player": "self",
+				"zones": ["character"],
+				"count": { "amount": 1 }
+			},
+			"source": "opponentEffect",
+			"conditions": [{
+				"condition": "turn",
+				"value": "opponent"
+			}],
+			"replacementAction": {
+				"action": "rest",
+				"target": {
+					"player": "self",
+					"zones": ["character"],
+					"count": { "amount": 1 },
+					"self": true
+				}
+			}
+		}]
+	},
+	i18n: op18NicoRobin031I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/op18-032-buggy.i18n.ts
+const op18Buggy032I18n = { en: {
+	name: "Buggy",
+	effect: "[On Play] / [On K.O.] Up to 1 of your opponent's rested Characters with 8000 power or less will not become active in your opponent's next Refresh Phase.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-032_DAOH6W4.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/op18-032-buggy.ts
+const op18Buggy032 = {
+	id: "OP18-032",
+	canonicalId: "OP18-032",
+	slug: "buggy/op18-032",
+	name: "Buggy",
+	printings: [{
+		id: "OP18-032",
+		artId: "OP18-032",
+		setCode: "OP18",
+		collectorNumber: "032",
+		rarity: "UC",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-032_DAOH6W4.jpg"
+	}],
+	cardType: "character",
+	color: ["green"],
+	rarity: "UC",
+	setId: "OP18",
+	cost: 5,
+	power: 6e3,
+	counter: 1e3,
+	traits: ["East Blue", "Buggy Pirates"],
+	attribute: "slash",
+	effect: "[On Play]/[On K.O.] Up to 1 of your opponent's rested Characters with 8000 power or less will not become active in your opponent's next Refresh Phase.",
+	effects: { "effects": [{
+		"trigger": "onPlay",
+		"actions": [{
+			"action": "freeze",
+			"target": {
+				"player": "opponent",
+				"zones": ["character"],
+				"count": {
+					"amount": 1,
+					"upTo": true
+				},
+				"filters": [{
+					"filter": "state",
+					"value": "rested"
+				}, {
+					"filter": "power",
+					"comparison": "lte",
+					"value": 8e3
+				}]
+			}
+		}]
+	}, {
+		"trigger": "onKo",
+		"actions": [{
+			"action": "freeze",
+			"target": {
+				"player": "opponent",
+				"zones": ["character"],
+				"count": {
+					"amount": 1,
+					"upTo": true
+				},
+				"filters": [{
+					"filter": "state",
+					"value": "rested"
+				}, {
+					"filter": "power",
+					"comparison": "lte",
+					"value": 8e3
+				}]
+			}
+		}]
+	}] },
+	i18n: op18Buggy032I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/op18-033-banban.i18n.ts
+const op18Banban033I18n = { en: {
+	name: "Banban",
+	effect: "[Blocker] (After your opponent declares an attack, you may rest this card to make it the new target of the attack.)\n[End of Your Turn] You may trash this Character: Set up to 1 of your Characters as active.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-033_QTVhH4s.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/op18-033-banban.ts
+const op18Banban033 = {
+	id: "OP18-033",
+	canonicalId: "OP18-033",
+	slug: "banban/op18-033",
+	name: "Banban",
+	printings: [{
+		id: "OP18-033",
+		artId: "OP18-033",
+		setCode: "OP18",
+		collectorNumber: "033",
+		rarity: "C",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-033_QTVhH4s.jpg"
+	}],
+	cardType: "character",
+	color: ["green"],
+	rarity: "C",
+	setId: "OP18",
+	counter: 1e3,
+	power: 0,
+	cost: 2,
+	traits: ["Water Seven"],
+	attribute: "wisdom",
+	effect: "[Blocker] (After your opponent declares an attack, you may rest this card to make it the new target of the attack.)\n[End of Your Turn] You may trash this Character: Set up to 1 of your Characters as active.",
+	effects: {
+		"keywords": ["blocker"],
+		"effects": [{
+			"trigger": "endOfYourTurn",
+			"costs": [{ "cost": "trashThisCard" }],
+			"actions": [{
+				"action": "setActive",
+				"target": {
+					"player": "self",
+					"zones": ["character"],
+					"count": {
+						"amount": 1,
+						"upTo": true
+					}
+				}
+			}],
+			"optional": true
+		}]
+	},
+	i18n: op18Banban033I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/op18-034-franky.i18n.ts
+const op18Franky034I18n = { en: {
+	name: "Franky",
+	effect: "[On Play] Play up to 1 {The Franky Family} or {Straw Hat Crew} type card with a cost of 5 or less from your hand. Then, if you have a Stage with a cost of 5 or more, rest up to 1 of your opponent's Characters with a cost of 6 or less.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-034_7BWXf4N.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/op18-034-franky.ts
+const op18Franky034 = {
+	id: "OP18-034",
+	canonicalId: "OP18-034",
+	slug: "franky/op18-034",
+	name: "Franky",
+	printings: [{
+		id: "OP18-034",
+		artId: "OP18-034",
+		setCode: "OP18",
+		collectorNumber: "034",
+		rarity: "SR",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-034_7BWXf4N.jpg",
+		label: "Franky (034)"
+	}, {
+		id: "OP18-034_p1",
+		artId: "OP18-034_p1",
+		setCode: "OP18",
+		collectorNumber: "034",
+		rarity: "SR",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-034_p1_D3WNGdu.jpg",
+		label: "Franky (034) (Alternate Art)"
+	}],
+	cardType: "character",
+	color: ["green"],
+	rarity: "SR",
+	setId: "OP18",
+	cost: 6,
+	power: 7e3,
+	traits: [
+		"Water Seven",
+		"The Franky Family",
+		"Straw Hat Crew"
+	],
+	attribute: "strike",
+	effect: "[On Play] Play up to 1 {The Franky Family} or {Straw Hat Crew} type card with a cost of 5 or less from your hand. Then, if you have a Stage with a cost of 5 or more, rest up to 1 of your opponent's Characters with a cost of 6 or less.",
+	effects: { "effects": [{
+		"trigger": "onPlay",
+		"actions": [{
+			"action": "play",
+			"source": {
+				"player": "self",
+				"zone": "hand"
+			},
+			"count": {
+				"amount": 1,
+				"upTo": true
+			},
+			"filters": [
+				{
+					"filter": "anyOf",
+					"filters": [{
+						"filter": "trait",
+						"value": "The Franky Family",
+						"match": "exact"
+					}, {
+						"filter": "trait",
+						"value": "Straw Hat Crew",
+						"match": "exact"
+					}]
+				},
+				{
+					"filter": "anyOf",
+					"filters": [{
+						"filter": "cardCategory",
+						"value": "character"
+					}, {
+						"filter": "cardCategory",
+						"value": "stage"
+					}]
+				},
+				{
+					"filter": "cost",
+					"comparison": "lte",
+					"value": 5
+				}
+			]
+		}, {
+			"action": "rest",
+			"target": {
+				"player": "opponent",
+				"zones": ["character"],
+				"count": {
+					"amount": 1,
+					"upTo": true
+				},
+				"filters": [{
+					"filter": "cost",
+					"comparison": "lte",
+					"value": 6
+				}]
+			},
+			"condition": {
+				"condition": "hasCard",
+				"player": "self",
+				"zone": "stage",
+				"filters": [{
+					"filter": "cost",
+					"comparison": "gte",
+					"value": 5
+				}]
+			}
+		}]
+	}] },
+	i18n: op18Franky034I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/op18-035-michael-hoichael.ts
+const op18MichaelHoichael035 = {
+	id: "OP18-035",
+	canonicalId: "OP18-035",
+	slug: "michael-hoichael/op18-035",
+	name: "Michael & Hoichael",
+	printings: [{
+		id: "OP18-035",
+		artId: "OP18-035",
+		setCode: "OP18",
+		collectorNumber: "035",
+		rarity: "C",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-035_9NwvBew.jpg"
+	}],
+	cardType: "character",
+	color: ["green"],
+	rarity: "C",
+	setId: "OP18",
+	cost: 3,
+	power: 5e3,
+	counter: 1e3,
+	traits: ["Water Seven"],
+	attribute: "wisdom",
+	effect: "",
+	i18n: { en: {
+		name: "Michael & Hoichael",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-035_9NwvBew.jpg"
+	} }
+};
+//#endregion
+//#region ../cards/src/cards/characters/op18-036-monkey-d-luffy.i18n.ts
+const op18MonkeyDLuffy036I18n = { en: {
+	name: "Monkey.D.Luffy",
+	effect: "[End of Your Turn] You may trash this Character: Draw 1 card and set your Leader as active.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-036_3qwXUvN.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/op18-036-monkey-d-luffy.ts
+const op18MonkeyDLuffy036 = {
+	id: "OP18-036",
+	canonicalId: "OP18-036",
+	slug: "monkey-d-luffy/op18-036",
+	name: "Monkey.D.Luffy",
+	printings: [{
+		id: "OP18-036",
+		artId: "OP18-036",
+		setCode: "OP18",
+		collectorNumber: "036",
+		rarity: "UC",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-036_3qwXUvN.jpg",
+		label: "Monkey.D.Luffy (036)"
+	}],
+	cardType: "character",
+	color: ["green"],
+	rarity: "UC",
+	setId: "OP18",
+	cost: 2,
+	power: 0,
+	counter: 2e3,
+	traits: ["Water Seven", "Straw Hat Crew"],
+	attribute: "strike",
+	effect: "[End of Your Turn] You may trash this Character: Draw 1 card and set your Leader as active.",
+	effects: { "effects": [{
+		"trigger": "endOfYourTurn",
+		"costs": [{ "cost": "trashThisCard" }],
+		"actions": [{
+			"action": "draw",
+			"player": "self",
+			"amount": 1
+		}, {
+			"action": "setActive",
+			"target": {
+				"player": "self",
+				"zones": ["leader"],
+				"count": { "amount": 1 }
+			}
+		}],
+		"optional": true
+	}] },
+	i18n: op18MonkeyDLuffy036I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/op18-037-yokozuna.i18n.ts
+const op18Yokozuna037I18n = { en: {
+	name: "Yokozuna",
+	effect: "[Blocker] (After your opponent declares an attack, you may rest this card to make it the new target of the attack.)\n[On K.O.] Rest up to 1 of your opponent's cards.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-037_B6IQZAY.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/op18-037-yokozuna.ts
+const op18Yokozuna037 = {
+	id: "OP18-037",
+	canonicalId: "OP18-037",
+	slug: "yokozuna/op18-037",
+	name: "Yokozuna",
+	printings: [{
+		id: "OP18-037",
+		artId: "OP18-037",
+		setCode: "OP18",
+		collectorNumber: "037",
+		rarity: "UC",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-037_B6IQZAY.jpg"
+	}],
+	cardType: "character",
+	color: ["green"],
+	rarity: "UC",
+	setId: "OP18",
+	cost: 4,
+	power: 2e3,
+	counter: 1e3,
+	traits: ["Animal", "Water Seven"],
+	attribute: "strike",
+	effect: "[Blocker] (After your opponent declares an attack, you may rest this card to make it the new target of the attack.)\n[On K.O.] Rest up to 1 of your opponent's cards.",
+	effects: {
+		"keywords": ["blocker"],
+		"effects": [{
+			"trigger": "onKo",
+			"actions": [{
+				"action": "rest",
+				"target": {
+					"player": "opponent",
+					"zones": [
+						"leader",
+						"character",
+						"stage",
+						"costArea"
+					],
+					"count": {
+						"amount": 1,
+						"upTo": true
+					}
+				}
+			}]
+		}]
+	},
+	i18n: op18Yokozuna037I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/op18-042-hack.i18n.ts
+const op18Hack042I18n = { en: {
+	name: "Hack",
+	effect: "[On K.O.] Draw 1 card.\n[Activate: Main] [Once Per Turn] Give up to 1 rested DON!! card to 1 of your {Dressrosa} type Leader or Characters.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-042_rR0SAUO.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/op18-042-hack.ts
+const op18Hack042 = {
+	id: "OP18-042",
+	canonicalId: "OP18-042",
+	slug: "hack/op18-042",
+	name: "Hack",
+	printings: [{
+		id: "OP18-042",
+		artId: "OP18-042",
+		setCode: "OP18",
+		collectorNumber: "042",
+		rarity: "C",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-042_rR0SAUO.jpg"
+	}],
+	cardType: "character",
+	color: ["blue"],
+	rarity: "C",
+	setId: "OP18",
+	cost: 3,
+	power: 4e3,
+	traits: [
+		"Fish-Man",
+		"Dressrosa",
+		"Revolutionary Army"
+	],
+	attribute: "strike",
+	effect: "[On K.O.] Draw 1 card.\n[Activate: Main] [Once Per Turn] Give up to 1 rested DON!! card to 1 of your {Dressrosa} type Leader or Characters.",
+	effects: { "effects": [{
+		"trigger": "onKo",
+		"actions": [{
+			"action": "draw",
+			"player": "self",
+			"amount": 1
+		}]
+	}, {
+		"trigger": "activateMain",
+		"actions": [{
+			"action": "giveDon",
+			"target": {
+				"player": "self",
+				"zones": ["leader", "character"],
+				"count": { "amount": 1 },
+				"filters": [{
+					"filter": "trait",
+					"value": "Dressrosa",
+					"match": "exact"
+				}]
+			},
+			"count": {
+				"amount": 1,
+				"upTo": true
+			},
+			"donState": "rested"
+		}],
+		"oncePerTurn": true
+	}] },
+	i18n: op18Hack042I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/op18-043-accelegator.ts
+const op18Accelegator043 = {
+	id: "OP18-043",
+	canonicalId: "OP18-043",
+	slug: "accelegator/op18-043",
+	name: "Accelegator",
+	printings: [{
+		id: "OP18-043",
+		artId: "OP18-043",
+		setCode: "OP18",
+		collectorNumber: "043",
+		rarity: "C",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-043_sZXvF1e.jpg"
+	}],
+	cardType: "character",
+	color: ["blue"],
+	rarity: "C",
+	setId: "OP18",
+	cost: 4,
+	power: 6e3,
+	counter: 1e3,
+	traits: [
+		"Animal",
+		"Alabasta",
+		"Baroque Works"
+	],
+	attribute: "strike",
+	effect: "",
+	i18n: { en: {
+		name: "Accelegator",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-043_sZXvF1e.jpg"
+	} }
+};
+//#endregion
+//#region ../cards/src/cards/characters/op18-044-mr-beans-miss-katherina.i18n.ts
+const op18MrBeansMissKatherina044I18n = { en: {
+	name: "Mr.Beans & Miss.Katherina",
+	effect: "[DON!!×1] This Character gains +1000 power.\n[On Play] Draw 1 card and trash 1 card from your hand.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-044_by2n60r.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/op18-044-mr-beans-miss-katherina.ts
+const op18MrBeansMissKatherina044 = {
+	id: "OP18-044",
+	canonicalId: "OP18-044",
+	slug: "mr-beans-miss-katherina/op18-044",
+	name: "Mr.Beans & Miss.Katherina",
+	printings: [{
+		id: "OP18-044",
+		artId: "OP18-044",
+		setCode: "OP18",
+		collectorNumber: "044",
+		rarity: "C",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-044_by2n60r.jpg"
+	}],
+	cardType: "character",
+	color: ["blue"],
+	rarity: "C",
+	setId: "OP18",
+	cost: 3,
+	power: 4e3,
+	counter: 1e3,
+	traits: ["Baroque Works"],
+	attribute: "wisdom",
+	effect: "[DON!! x1] This Character gains +1000 power.\n[On Play] Draw 1 card and trash 1 card from your hand.",
+	effects: {
+		"effects": [{
+			"trigger": "onPlay",
+			"actions": [{
+				"action": "draw",
+				"player": "self",
+				"amount": 1
+			}, {
+				"action": "trashFromHand",
+				"player": "self",
+				"amount": 1
+			}]
+		}],
+		"permanentEffects": [{
+			"conditions": [{
+				"condition": "donAttached",
+				"amount": 1
+			}],
+			"actions": [{
+				"action": "modifyPower",
+				"target": {
+					"player": "self",
+					"zones": ["character"],
+					"count": { "amount": 1 },
+					"self": true
+				},
+				"value": 1e3,
+				"duration": "permanent"
+			}]
+		}]
+	},
+	i18n: op18MrBeansMissKatherina044I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/op18-045-mr-prince.i18n.ts
+const op18MrPrince045I18n = { en: {
+	name: "Mr.Prince",
+	effect: "Also treat this card's name as [Sanji] according to the rules.\nThis Character gains +1000 power for every 5 Events in your trash.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-045_75NFJWF.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/op18-045-mr-prince.ts
+const op18MrPrince045 = {
+	id: "OP18-045",
+	canonicalId: "OP18-045",
+	slug: "mr-prince/op18-045",
+	name: "Mr.Prince",
+	printings: [{
+		id: "OP18-045",
+		artId: "OP18-045",
+		setCode: "OP18",
+		collectorNumber: "045",
+		rarity: "C",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-045_75NFJWF.jpg"
+	}],
+	cardType: "character",
+	color: ["blue"],
+	rarity: "C",
+	setId: "OP18",
+	cost: 3,
+	power: 4e3,
+	counter: 2e3,
+	traits: ["Alabasta", "Straw Hat Crew"],
+	attribute: "strike",
+	effect: "Also treat this card's name as [Sanji] according to the rules.\nThis Character gains +1000 power for every 5 Events in your trash.",
+	alternateNames: ["Sanji"],
+	effects: { "permanentEffects": [{ "actions": [{
+		"action": "modifyPower",
+		"target": {
+			"player": "self",
+			"zones": ["character"],
+			"count": { "amount": 1 },
+			"self": true
+		},
+		"value": 1e3,
+		"duration": "permanent",
+		"valuePerCardGroup": {
+			"size": 5,
+			"target": {
+				"player": "self",
+				"zones": ["trash"],
+				"count": { "amount": "all" },
+				"filters": [{
+					"filter": "cardCategory",
+					"value": "event"
+				}]
+			}
+		}
+	}] }] },
+	i18n: op18MrPrince045I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/op18-046-mr-0-ms-all-sunday.i18n.ts
+const op18Mr0MsAllSunday046I18n = { en: {
+	name: "Mr.0 & Ms. All Sunday",
+	effect: "[On Play] Draw 2 cards and give your Leader and all of your Characters up to 2 rested DON!! cards each.\n[On Your Opponent's Attack] You may trash 1 card from your hand: The base power of your Leader with a type including \"Baroque Works\" becomes 7000 during this turn.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-046_YxPVwzV.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/op18-046-mr-0-ms-all-sunday.ts
+const op18Mr0MsAllSunday046 = {
+	id: "OP18-046",
+	canonicalId: "OP18-046",
+	slug: "mr-0-ms-all-sunday/op18-046",
+	name: "Mr.0 & Ms. All Sunday",
+	printings: [{
+		id: "OP18-046",
+		artId: "OP18-046",
+		setCode: "OP18",
+		collectorNumber: "046",
+		rarity: "SR",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-046_YxPVwzV.jpg"
+	}, {
+		id: "OP18-046_p1",
+		artId: "OP18-046_p1",
+		setCode: "OP18",
+		collectorNumber: "046",
+		rarity: "SR",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-046_p1_4IdMopo.jpg",
+		label: "Mr.0 & Ms. All Sunday (Alternate Art)"
+	}],
+	cardType: "character",
+	color: ["blue"],
+	rarity: "SR",
+	setId: "OP18",
+	cost: 9,
+	power: 1e4,
+	traits: ["The Seven Warlords of the Sea", "Baroque Works"],
+	attribute: ["special", "wisdom"],
+	effect: "[On Play] Draw 2 cards and give your Leader and all of your Characters up to 2 rested DON!! cards each.\n[On Your Opponent's Attack] You may trash 1 card from your hand: The base power of your Leader with a type including \"Baroque Works\" becomes 7000 during this turn.",
+	effects: { "effects": [{
+		"trigger": "onPlay",
+		"actions": [{
+			"action": "draw",
+			"player": "self",
+			"amount": 2
+		}, {
+			"action": "giveDon",
+			"target": {
+				"player": "self",
+				"zones": ["leader", "character"],
+				"count": { "amount": "all" }
+			},
+			"count": {
+				"amount": 2,
+				"upTo": true
+			},
+			"donState": "rested",
+			"distribution": "each"
+		}]
+	}, {
+		"trigger": "onOpponentAttack",
+		"costs": [{
+			"cost": "trashFromHand",
+			"amount": 1
+		}],
+		"actions": [{
+			"action": "setBasePower",
+			"target": {
+				"player": "self",
+				"zones": ["leader"],
+				"count": { "amount": 1 },
+				"filters": [{
+					"filter": "trait",
+					"value": "Baroque Works",
+					"match": "includes"
+				}]
+			},
+			"value": 7e3,
+			"duration": "thisTurn"
+		}],
+		"optional": true
+	}] },
+	i18n: op18Mr0MsAllSunday046I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/op18-047-mr-1-daz-bonez.i18n.ts
+const op18Mr1DazBonez047I18n = { en: {
+	name: "Mr.1 (Daz.Bonez)",
+	effect: "[On Play] Your Leader with the {Cross Guild} type or a type including \"Baroque Works\" gains [Unblockable] during this turn.\n(This card cannot be blocked.)",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-047_UsCpuqp.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/op18-047-mr-1-daz-bonez.ts
+const op18Mr1DazBonez047 = {
+	id: "OP18-047",
+	canonicalId: "OP18-047",
+	slug: "mr-1-daz-bonez/op18-047",
+	name: "Mr.1(Daz.Bonez)",
+	printings: [{
+		id: "OP18-047",
+		artId: "OP18-047",
+		setCode: "OP18",
+		collectorNumber: "047",
+		rarity: "UC",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-047_UsCpuqp.jpg"
+	}],
+	cardType: "character",
+	color: ["blue"],
+	rarity: "UC",
+	setId: "OP18",
+	cost: 2,
+	power: 3e3,
+	counter: 2e3,
+	traits: ["Cross Guild", "Former Baroque Works"],
+	attribute: "slash",
+	effect: "[On Play] Your Leader with the {Cross Guild} type or a type including \"Baroque Works\" gains [Unblockable] during this turn.\n(This card cannot be blocked.)",
+	effects: { "effects": [{
+		"trigger": "onPlay",
+		"actions": [{
+			"action": "grantKeyword",
+			"target": {
+				"player": "self",
+				"zones": ["leader"],
+				"count": { "amount": 1 },
+				"filters": [{
+					"filter": "anyOf",
+					"filters": [{
+						"filter": "trait",
+						"value": "Cross Guild",
+						"match": "exact"
+					}, {
+						"filter": "trait",
+						"value": "Baroque Works",
+						"match": "includes"
+					}]
+				}]
+			},
+			"keyword": "unblockable",
+			"duration": "thisTurn"
+		}]
+	}] },
+	i18n: op18Mr1DazBonez047I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/op18-048-mr-1-miss-doublefinger.i18n.ts
+const op18Mr1MissDoublefinger048I18n = { en: {
+	name: "Mr.1 & Miss Doublefinger",
+	effect: "[Rush] (This card can attack on the turn in which it is played.)\n[On Play] Play up to 1 Character card with a type including \"Baroque Works\" and a cost of 5 or less from your hand.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-048_VnNn7pB.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/op18-048-mr-1-miss-doublefinger.ts
+const op18Mr1MissDoublefinger048 = {
+	id: "OP18-048",
+	canonicalId: "OP18-048",
+	slug: "mr-1-miss-doublefinger/op18-048",
+	name: "Mr.1 & Miss Doublefinger",
+	printings: [{
+		id: "OP18-048",
+		artId: "OP18-048",
+		setCode: "OP18",
+		collectorNumber: "048",
+		rarity: "SR",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-048_VnNn7pB.jpg"
+	}, {
+		id: "OP18-048_p1",
+		artId: "OP18-048_p1",
+		setCode: "OP18",
+		collectorNumber: "048",
+		rarity: "SR",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-048_p1_IT5sEaf.jpg",
+		label: "Mr.1 & Miss Doublefinger (Alternate Art)"
+	}],
+	cardType: "character",
+	color: ["blue"],
+	rarity: "SR",
+	setId: "OP18",
+	cost: 6,
+	power: 6e3,
+	traits: ["Baroque Works"],
+	attribute: "slash",
+	effect: "[Rush] (This card can attack on the turn in which it is played.)\n[On Play] Play up to 1 Character card with a type including \"Baroque Works\" and a cost of 5 or less from your hand.",
+	effects: {
+		"keywords": ["rush"],
+		"effects": [{
+			"trigger": "onPlay",
+			"actions": [{
+				"action": "play",
+				"source": {
+					"player": "self",
+					"zone": "hand"
+				},
+				"count": {
+					"amount": 1,
+					"upTo": true
+				},
+				"filters": [
+					{
+						"filter": "cardCategory",
+						"value": "character"
+					},
+					{
+						"filter": "trait",
+						"value": "Baroque Works",
+						"match": "includes"
+					},
+					{
+						"filter": "cost",
+						"comparison": "lte",
+						"value": 5
+					}
+				]
+			}]
+		}]
+	},
+	i18n: op18Mr1MissDoublefinger048I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/op18-049-mr-2-bon-kurei.i18n.ts
+const op18Mr2BonKurei049I18n = { en: {
+	name: "Mr.2.Bon.Kurei",
+	effect: "[On Play] Look at 5 cards from the top of your deck; reveal up to 1 card with a type including \"Baroque Works\", add it to your hand and place the rest at the bottom of your deck in any order. Then, give up to 1 rested DON!! card to your Leader or 1 of your Characters.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-049_t2xUoFL.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/op18-049-mr-2-bon-kurei.ts
+const op18Mr2BonKurei049 = {
+	id: "OP18-049",
+	canonicalId: "OP18-049",
+	slug: "mr-2-bon-kurei/op18-049",
+	name: "Mr.2.Bon.Kurei(Bentham)",
+	printings: [{
+		id: "OP18-049",
+		artId: "OP18-049",
+		setCode: "OP18",
+		collectorNumber: "049",
+		rarity: "R",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-049_t2xUoFL.jpg",
+		label: "Mr.2.Bon.Kurei(Bentham)"
+	}, {
+		id: "OP18-049_p1",
+		artId: "OP18-049",
+		setCode: "OP18",
+		collectorNumber: "049",
+		rarity: "R",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-049_f0JBTOE.jpg",
+		label: "Mr.2.Bon.Kurei(Bentham) (TR)"
+	}],
+	cardType: "character",
+	color: ["blue"],
+	rarity: "R",
+	setId: "OP18",
+	cost: 5,
+	power: 6e3,
+	counter: 1e3,
+	traits: ["Baroque Works"],
+	attribute: "strike",
+	effect: "[On Play] Look at 5 cards from the top of your deck; reveal up to 1 card with a type including \"Baroque Works\", add it to your hand and place the rest at the bottom of your deck in any order. Then, give up to 1 rested DON!! card to your Leader or 1 of your Characters.",
+	effects: { "effects": [{
+		"trigger": "onPlay",
+		"actions": [{
+			"action": "search",
+			"lookCount": 5,
+			"source": {
+				"player": "self",
+				"zone": "deck"
+			},
+			"revealCount": {
+				"amount": 1,
+				"upTo": true
+			},
+			"revealDestination": "hand",
+			"remainderPosition": "bottom",
+			"revealFilters": [{
+				"filter": "trait",
+				"value": "Baroque Works",
+				"match": "includes"
+			}]
+		}, {
+			"action": "giveDon",
+			"target": {
+				"player": "self",
+				"zones": ["leader", "character"],
+				"count": { "amount": 1 }
+			},
+			"count": {
+				"amount": 1,
+				"upTo": true
+			},
+			"donState": "rested"
+		}]
+	}] },
+	i18n: op18Mr2BonKurei049I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/op18-050-mr-3-miss-goldenweek.i18n.ts
+const op18Mr3MissGoldenweek050I18n = { en: {
+	name: "Mr.3 & Miss.Goldenweek",
+	effect: "[Blocker]\n[On Play] If your Leader's type includes \"Baroque Works\", up to 1 of your opponent's Characters with a cost of 7 or less cannot attack until the end of your opponent's next End Phase.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-050_QlCiNJQ.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/op18-050-mr-3-miss-goldenweek.ts
+const op18Mr3MissGoldenweek050 = {
+	id: "OP18-050",
+	canonicalId: "OP18-050",
+	slug: "mr-3-miss-goldenweek/op18-050",
+	name: "Mr.3 & Miss.Goldenweek",
+	printings: [{
+		id: "OP18-050",
+		artId: "OP18-050",
+		setCode: "OP18",
+		collectorNumber: "050",
+		rarity: "R",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-050_QlCiNJQ.jpg"
+	}],
+	cardType: "character",
+	color: ["blue"],
+	rarity: "R",
+	setId: "OP18",
+	cost: 5,
+	power: 6e3,
+	counter: 1e3,
+	traits: ["Baroque Works"],
+	attribute: ["special", "wisdom"],
+	effect: "[Blocker]\n[On Play] If your Leader's type includes \"Baroque Works\", up to 1 of your opponent's Characters with a cost of 7 or less cannot attack until the end of your opponent's next End Phase.",
+	effects: {
+		"keywords": ["blocker"],
+		"effects": [{
+			"trigger": "onPlay",
+			"conditions": [{
+				"condition": "leaderTrait",
+				"trait": "Baroque Works",
+				"match": "includes"
+			}],
+			"actions": [{
+				"action": "cannotAttack",
+				"target": {
+					"player": "opponent",
+					"zones": ["character"],
+					"count": {
+						"amount": 1,
+						"upTo": true
+					},
+					"filters": [{
+						"filter": "cost",
+						"comparison": "lte",
+						"value": 7
+					}]
+				},
+				"duration": "untilEndOfOpponentNextEndPhase"
+			}]
+		}]
+	},
+	i18n: op18Mr3MissGoldenweek050I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/op18-051-mr-4-miss-merry-christmas.i18n.ts
+const op18Mr4MissMerryChristmas051I18n = { en: {
+	name: "Mr.4 & Miss.Merry Christmas",
+	effect: "[DON!!×1] This Character gains +1000 power.\n[On Play] You may rest 5 of your DON!! cards: Place up to 1 Character with a cost of 6 or less and up to 1 Character with a cost of 5 or less at the bottom of the owner's deck in any order of the owner's choosing.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-051_HqeuNlz.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/op18-051-mr-4-miss-merry-christmas.ts
+const op18Mr4MissMerryChristmas051 = {
+	id: "OP18-051",
+	canonicalId: "OP18-051",
+	slug: "mr-4-miss-merry-christmas/op18-051",
+	name: "Mr.4 & Miss.MerryChristmas",
+	printings: [{
+		id: "OP18-051",
+		artId: "OP18-051",
+		setCode: "OP18",
+		collectorNumber: "051",
+		rarity: "R",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-051_HqeuNlz.jpg"
+	}, {
+		id: "OP18-051_p1",
+		artId: "OP18-051_p1",
+		setCode: "OP18",
+		collectorNumber: "051",
+		rarity: "R",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-051_p1_oc8z3Yw.jpg",
+		label: "Mr.4 & Miss.Merry Christmas (Alternate Art)"
+	}],
+	cardType: "character",
+	color: ["blue"],
+	rarity: "R",
+	setId: "OP18",
+	cost: 2,
+	power: 3e3,
+	counter: 1e3,
+	traits: ["Baroque Works"],
+	attribute: ["slash", "strike"],
+	effect: "[DON!! x1] This Character gains +1000 power.\n[On Play] You may rest 5 of your DON!! cards: Place up to 1 Character with a cost of 6 or less and up to 1 Character with a cost of 5 or less at the bottom of the owner's deck in any order of the owner's choosing.",
+	effects: {
+		"effects": [{
+			"trigger": "onPlay",
+			"costs": [{
+				"cost": "restDon",
+				"amount": 5
+			}],
+			"actions": [{
+				"action": "returnToDeck",
+				"position": "bottom",
+				"target": {
+					"player": "any",
+					"zones": ["character"],
+					"count": {
+						"amount": 2,
+						"upTo": true
+					}
+				},
+				"targetGroups": [{
+					"player": "any",
+					"zones": ["character"],
+					"count": {
+						"amount": 1,
+						"upTo": true
+					},
+					"filters": [{
+						"filter": "cost",
+						"comparison": "lte",
+						"value": 6
+					}]
+				}, {
+					"player": "any",
+					"zones": ["character"],
+					"count": {
+						"amount": 1,
+						"upTo": true
+					},
+					"filters": [{
+						"filter": "cost",
+						"comparison": "lte",
+						"value": 5
+					}]
+				}]
+			}],
+			"optional": true
+		}],
+		"permanentEffects": [{
+			"conditions": [{
+				"condition": "donAttached",
+				"amount": 1
+			}],
+			"actions": [{
+				"action": "modifyPower",
+				"target": {
+					"player": "self",
+					"zones": ["character"],
+					"count": { "amount": 1 },
+					"self": true
+				},
+				"value": 1e3,
+				"duration": "permanent"
+			}]
+		}]
+	},
+	i18n: op18Mr4MissMerryChristmas051I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/op18-052-mr-5-miss-valentine.i18n.ts
+const op18Mr5MissValentine052I18n = { en: {
+	name: "Mr.5 & Miss.Valentine",
+	effect: "[DON!!×1] This Character gains +1000 power.\n[On Play] Play up to 1 Character card with a type including \"Baroque Works\" and a cost of 3 or less from your hand.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-052_QGVDwrD.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/op18-052-mr-5-miss-valentine.ts
+const op18Mr5MissValentine052 = {
+	id: "OP18-052",
+	canonicalId: "OP18-052",
+	slug: "mr-5-miss-valentine/op18-052",
+	name: "Mr.5 & Miss.Valentine",
+	printings: [{
+		id: "OP18-052",
+		artId: "OP18-052",
+		setCode: "OP18",
+		collectorNumber: "052",
+		rarity: "UC",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-052_QGVDwrD.jpg"
+	}],
+	cardType: "character",
+	color: ["blue"],
+	rarity: "UC",
+	setId: "OP18",
+	cost: 5,
+	power: 4e3,
+	counter: 2e3,
+	traits: ["Baroque Works"],
+	attribute: ["strike", "special"],
+	effect: "[DON!! x1] This Character gains +1000 power.\n[On Play] Play up to 1 Character card with a type including \"Baroque Works\" and a cost of 3 or less from your hand.",
+	effects: {
+		"effects": [{
+			"trigger": "onPlay",
+			"actions": [{
+				"action": "play",
+				"source": {
+					"player": "self",
+					"zone": "hand"
+				},
+				"count": {
+					"amount": 1,
+					"upTo": true
+				},
+				"filters": [
+					{
+						"filter": "cardCategory",
+						"value": "character"
+					},
+					{
+						"filter": "trait",
+						"value": "Baroque Works",
+						"match": "includes"
+					},
+					{
+						"filter": "cost",
+						"comparison": "lte",
+						"value": 3
+					}
+				]
+			}]
+		}],
+		"permanentEffects": [{
+			"conditions": [{
+				"condition": "donAttached",
+				"amount": 1
+			}],
+			"actions": [{
+				"action": "modifyPower",
+				"target": {
+					"player": "self",
+					"zones": ["character"],
+					"count": { "amount": 1 },
+					"self": true
+				},
+				"value": 1e3,
+				"duration": "permanent"
+			}]
+		}]
+	},
+	i18n: op18Mr5MissValentine052I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/op18-053-mr-7-miss-father-sday.i18n.ts
+const op18Mr7MissFatherSDay053I18n = { en: {
+	name: "Mr.7 & Miss.Father'sDay",
+	effect: "[DON!! x1] This Character gains +1000 power.\n[On Play] Look at 3 cards from the top of your deck, reorganize them in any order and place them at the top or bottom of your deck.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-053_XS3Jmh4.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/op18-053-mr-7-miss-father-sday.ts
+const op18Mr7MissFatherSDay053 = {
+	id: "OP18-053",
+	canonicalId: "OP18-053",
+	slug: "mr-7-miss-father-sday/op18-053",
+	name: "Mr.7 & Miss.Father'sDay",
+	printings: [{
+		id: "OP18-053",
+		artId: "OP18-053",
+		setCode: "OP18",
+		collectorNumber: "053",
+		rarity: "UC",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-053_XS3Jmh4.jpg"
+	}],
+	cardType: "character",
+	color: ["blue"],
+	rarity: "UC",
+	setId: "OP18",
+	cost: 2,
+	power: 3e3,
+	counter: 2e3,
+	traits: ["Baroque Works"],
+	attribute: "ranged",
+	effect: "[DON!! x1] This Character gains +1000 power.\n[On Play] Look at 3 cards from the top of your deck, reorganize them in any order and place them at the top or bottom of your deck.",
+	effects: {
+		"effects": [{
+			"trigger": "onPlay",
+			"actions": [{
+				"action": "rearrangeDeck",
+				"player": "self",
+				"count": 3,
+				"position": "topOrBottom"
+			}]
+		}],
+		"permanentEffects": [{
+			"conditions": [{
+				"condition": "donAttached",
+				"amount": 1
+			}],
+			"actions": [{
+				"action": "modifyPower",
+				"target": {
+					"player": "self",
+					"zones": ["character"],
+					"count": { "amount": 1 },
+					"self": true
+				},
+				"value": 1e3,
+				"duration": "permanent"
+			}]
+		}]
+	},
+	i18n: op18Mr7MissFatherSDay053I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/op18-054-mr-8-ms-monday.i18n.ts
+const op18Mr8MsMonday054I18n = { en: {
+	name: "Mr.8 & Ms. Monday",
+	effect: "[DON!! x1] This Character gains +1000 power.\n[Opponent's Turn] [Once Per Turn] If your Character with a type including \"Baroque Works\" would be removed from the field by your opponent's effect, you may trash 1 card from your hand instead.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-054_eznLTlj.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/op18-054-mr-8-ms-monday.ts
+const op18Mr8MsMonday054 = {
+	id: "OP18-054",
+	canonicalId: "OP18-054",
+	slug: "mr-8-ms-monday/op18-054",
+	name: "Mr.8 & Ms. Monday",
+	printings: [{
+		id: "OP18-054",
+		artId: "OP18-054",
+		setCode: "OP18",
+		collectorNumber: "054",
+		rarity: "UC",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-054_eznLTlj.jpg"
+	}],
+	cardType: "character",
+	color: ["blue"],
+	rarity: "UC",
+	setId: "OP18",
+	cost: 2,
+	power: 3e3,
+	counter: 2e3,
+	traits: ["Baroque Works"],
+	attribute: ["strike", "ranged"],
+	effect: "[DON!! x1] This Character gains +1000 power.\n[Opponent's Turn] [Once Per Turn] If your Character with a type including \"Baroque Works\" would be removed from the field by your opponent's effect, you may trash 1 card from your hand instead.",
+	effects: {
+		"permanentEffects": [{
+			"conditions": [{
+				"condition": "donAttached",
+				"amount": 1
+			}],
+			"actions": [{
+				"action": "modifyPower",
+				"target": {
+					"player": "self",
+					"zones": ["character"],
+					"count": { "amount": 1 },
+					"self": true
+				},
+				"value": 1e3,
+				"duration": "permanent"
+			}]
+		}],
+		"replacementEffects": [{
+			"replacedEvent": "removeFromField",
+			"target": {
+				"player": "self",
+				"zones": ["character"],
+				"count": { "amount": 1 },
+				"filters": [{
+					"filter": "trait",
+					"value": "Baroque Works",
+					"match": "includes"
+				}]
+			},
+			"source": "opponentEffect",
+			"conditions": [{
+				"condition": "turn",
+				"value": "opponent"
+			}],
+			"replacementAction": {
+				"action": "trashFromHand",
+				"player": "self",
+				"amount": 1
+			},
+			"oncePerTurn": true
+		}]
+	},
+	i18n: op18Mr8MsMonday054I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/op18-055-mr-9-ms-wednesday.i18n.ts
+const op18Mr9MsWednesday055I18n = { en: {
+	name: "Mr.9 & Ms.Wednesday",
+	effect: "[DON!!×1] This Character gains +1000 power.\n[On Play] Return up to 1 of your opponent's Characters with a cost of 2 or less to the owner's hand.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-055_bxkjqBk.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/op18-055-mr-9-ms-wednesday.ts
+const op18Mr9MsWednesday055 = {
+	id: "OP18-055",
+	canonicalId: "OP18-055",
+	slug: "mr-9-ms-wednesday/op18-055",
+	name: "Mr.9 & Ms. Wednesday",
+	printings: [{
+		id: "OP18-055",
+		artId: "OP18-055",
+		setCode: "OP18",
+		collectorNumber: "055",
+		rarity: "C",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-055_bxkjqBk.jpg"
+	}],
+	cardType: "character",
+	color: ["blue"],
+	rarity: "C",
+	setId: "OP18",
+	cost: 3,
+	power: 4e3,
+	counter: 1e3,
+	traits: ["Baroque Works"],
+	attribute: ["slash", "strike"],
+	effect: "[DON!! x1] This Character gains +1000 power.\n[On Play] Return up to 1 of your opponent's Characters with a cost of 2 or less to the owner's hand.",
+	effects: {
+		"effects": [{
+			"trigger": "onPlay",
+			"actions": [{
+				"action": "returnToHand",
+				"target": {
+					"player": "opponent",
+					"zones": ["character"],
+					"count": {
+						"amount": 1,
+						"upTo": true
+					},
+					"filters": [{
+						"filter": "cost",
+						"comparison": "lte",
+						"value": 2
+					}]
+				}
+			}]
+		}],
+		"permanentEffects": [{
+			"conditions": [{
+				"condition": "donAttached",
+				"amount": 1
+			}],
+			"actions": [{
+				"action": "modifyPower",
+				"target": {
+					"player": "self",
+					"zones": ["character"],
+					"count": { "amount": 1 },
+					"self": true
+				},
+				"value": 1e3,
+				"duration": "permanent"
+			}]
+		}]
+	},
+	i18n: op18Mr9MsWednesday055I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/op18-056-mr-13-ms-friday.i18n.ts
+const op18Mr13MsFriday056I18n = { en: {
+	name: "Mr.13 & Ms.Friday",
+	effect: "[DON!!x1] This Character gains +1000 power.\n[On Play] You may place 1 of your Characters with a type including \"Baroque Works\" other than this Character at the bottom of your deck: Your opponent trashes 1 card from their hand.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-056_1ksTJz4.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/op18-056-mr-13-ms-friday.ts
+const op18Mr13MsFriday056 = {
+	id: "OP18-056",
+	canonicalId: "OP18-056",
+	slug: "mr-13-ms-friday/op18-056",
+	name: "Mr.13 & Ms.Friday",
+	printings: [{
+		id: "OP18-056",
+		artId: "OP18-056",
+		setCode: "OP18",
+		collectorNumber: "056",
+		rarity: "C",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-056_1ksTJz4.jpg"
+	}],
+	cardType: "character",
+	color: ["blue"],
+	rarity: "C",
+	setId: "OP18",
+	cost: 2,
+	power: 3e3,
+	counter: 1e3,
+	traits: ["Animal", "Baroque Works"],
+	attribute: "wisdom",
+	effect: "[DON!! x1] This Character gains +1000 power.\n[On Play] You may place 1 of your Characters with a type including \"Baroque Works\" other than this Character at the bottom of your deck: Your opponent trashes 1 card from their hand.",
+	effects: {
+		"effects": [{
+			"trigger": "onPlay",
+			"costs": [{
+				"cost": "returnCharacterToDeck",
+				"amount": 1,
+				"position": "bottom",
+				"player": "self",
+				"filters": [{
+					"filter": "trait",
+					"value": "Baroque Works",
+					"match": "includes"
+				}, { "filter": "excludeSelf" }]
+			}],
+			"actions": [{
+				"action": "trashFromHand",
+				"player": "opponent",
+				"amount": 1
+			}],
+			"optional": true
+		}],
+		"permanentEffects": [{
+			"conditions": [{
+				"condition": "donAttached",
+				"amount": 1
+			}],
+			"actions": [{
+				"action": "modifyPower",
+				"target": {
+					"player": "self",
+					"zones": ["character"],
+					"count": { "amount": 1 },
+					"self": true
+				},
+				"value": 1e3,
+				"duration": "permanent"
+			}]
+		}]
+	},
+	i18n: op18Mr13MsFriday056I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/op18-061-iceburg.i18n.ts
+const op18Iceburg061I18n = { en: {
+	name: "Iceburg",
+	effect: "[On Play] Look at 5 cards from the top of your deck; reveal up to a total of 2 Stage cards or {Water Seven} type cards and add them to your hand. Then, place the rest at the bottom of your deck in any order.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-061_pjcKTl9.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/op18-061-iceburg.ts
+const op18Iceburg061 = {
+	id: "OP18-061",
+	canonicalId: "OP18-061",
+	slug: "iceburg/op18-061",
+	name: "Iceburg",
+	printings: [{
+		id: "OP18-061",
+		artId: "OP18-061",
+		setCode: "OP18",
+		collectorNumber: "061",
+		rarity: "SR",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-061_pjcKTl9.jpg"
+	}, {
+		id: "OP18-061_p1",
+		artId: "OP18-061_p1",
+		setCode: "OP18",
+		collectorNumber: "061",
+		rarity: "SR",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-061_p1_Lox2rJd.jpg",
+		label: "Iceburg (Alternate Art)"
+	}],
+	cardType: "character",
+	color: ["purple"],
+	rarity: "SR",
+	setId: "OP18",
+	counter: 1e3,
+	power: 0,
+	cost: 2,
+	traits: ["Water Seven", "Galley-La Company"],
+	attribute: "wisdom",
+	effect: "[On Play] Look at 5 cards from the top of your deck; reveal up to a total of 2 Stage cards or {Water Seven} type cards and add them to your hand. Then, place the rest at the bottom of your deck in any order.",
+	effects: { "effects": [{
+		"trigger": "onPlay",
+		"actions": [{
+			"action": "search",
+			"lookCount": 5,
+			"source": {
+				"player": "self",
+				"zone": "deck"
+			},
+			"revealCount": {
+				"amount": 2,
+				"upTo": true
+			},
+			"revealDestination": "hand",
+			"remainderPosition": "bottom",
+			"revealFilters": [{
+				"filter": "anyOf",
+				"filters": [{
+					"filter": "cardCategory",
+					"value": "stage"
+				}, {
+					"filter": "trait",
+					"value": "Water Seven",
+					"match": "exact"
+				}]
+			}]
+		}]
+	}] },
+	i18n: op18Iceburg061I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/op18-062-oimo-kashii.ts
+const op18OimoKashii062 = {
+	id: "OP18-062",
+	canonicalId: "OP18-062",
+	slug: "oimo-kashii/op18-062",
+	name: "Oimo & Kashii",
+	printings: [{
+		id: "OP18-062",
+		artId: "OP18-062",
+		setCode: "OP18",
+		collectorNumber: "062",
+		rarity: "C",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-062_7BQasF4.jpg"
+	}],
+	cardType: "character",
+	color: ["purple"],
+	rarity: "C",
+	setId: "OP18",
+	cost: 8,
+	power: 1e4,
+	counter: 1e3,
+	traits: ["Giant", "World Government"],
+	attribute: "strike",
+	effect: "",
+	i18n: { en: {
+		name: "Oimo & Kashii",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-062_7BQasF4.jpg"
+	} }
+};
+//#endregion
+//#region ../cards/src/cards/characters/op18-063-kiwi-mozu.i18n.ts
+const op18KiwiMozu063I18n = { en: {
+	name: "Kiwi & Mozu",
+	effect: "[On Play] You may K.O. 1 of your Stages with a cost of 5 or less: Add up to 1 DON!! card as rested from your DON!! deck.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-063_WTSUDE0.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/op18-063-kiwi-mozu.ts
+const op18KiwiMozu063 = {
+	id: "OP18-063",
+	canonicalId: "OP18-063",
+	slug: "kiwi-mozu/op18-063",
+	name: "Kiwi & Mozu",
+	printings: [{
+		id: "OP18-063",
+		artId: "OP18-063",
+		setCode: "OP18",
+		collectorNumber: "063",
+		rarity: "UC",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-063_WTSUDE0.jpg"
+	}],
+	cardType: "character",
+	color: ["purple"],
+	rarity: "UC",
+	setId: "OP18",
+	cost: 3,
+	power: 1e3,
+	counter: 2e3,
+	traits: ["Water Seven", "The Franky Family"],
+	attribute: "slash",
+	effect: "[On Play] You may K.O. 1 of your Stages with a cost of 5 or less: Add up to 1 DON!! card as rested from your DON!! deck.",
+	effects: { "effects": [{
+		"trigger": "onPlay",
+		"costs": [{
+			"cost": "koCharacter",
+			"amount": 1,
+			"filters": [{
+				"filter": "cardCategory",
+				"value": "stage"
+			}, {
+				"filter": "cost",
+				"comparison": "lte",
+				"value": 5
+			}]
+		}],
+		"actions": [{
+			"action": "addDon",
+			"count": {
+				"amount": 1,
+				"upTo": true
+			},
+			"state": "rested"
+		}],
+		"optional": true
+	}] },
+	i18n: op18KiwiMozu063I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/op18-064-saint-killingham.i18n.ts
+const op18SaintKillingham064I18n = { en: {
+	name: "Saint Killingham",
+	effect: "[Your Turn] [On Play] DON!! 1: Up to 1 of your opponent's Characters with 7000 base power or less and up to 1 of your opponent's Characters with 5000 base power or less cannot attack until the end of your opponent's next End Phase.\n[On K.O.] DON!! 1: Play this Character card from your trash.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-064_cgYnk10.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/op18-064-saint-killingham.ts
+const op18SaintKillingham064 = {
+	id: "OP18-064",
+	canonicalId: "OP18-064",
+	slug: "saint-killingham/op18-064",
+	name: "Saint Killingham",
+	printings: [{
+		id: "OP18-064",
+		artId: "OP18-064",
+		setCode: "OP18",
+		collectorNumber: "064",
+		rarity: "UC",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-064_cgYnk10.jpg",
+		label: "Saint Killingham (064)"
+	}],
+	cardType: "character",
+	color: ["purple"],
+	rarity: "UC",
+	setId: "OP18",
+	cost: 5,
+	power: 6e3,
+	counter: 1e3,
+	traits: ["Celestial Dragons", "Holy Knights of God"],
+	attribute: "special",
+	effect: "[Your Turn] [On Play] DON!! −1: Up to 1 of your opponent's Characters with 7000 base power or less and up to 1 of your opponent's Characters with 5000 base power or less cannot attack until the end of your opponent's next End Phase.\n[On K.O.] DON!! −1: Play this Character card from your trash.",
+	effects: { "effects": [{
+		"trigger": "onPlay",
+		"conditions": [{
+			"condition": "turn",
+			"value": "your"
+		}],
+		"costs": [{
+			"cost": "returnDon",
+			"amount": 1
+		}],
+		"actions": [{
+			"action": "cannotAttack",
+			"target": {
+				"player": "opponent",
+				"zones": ["character"],
+				"count": {
+					"amount": 1,
+					"upTo": true
+				},
+				"filters": [{
+					"filter": "basePower",
+					"comparison": "lte",
+					"value": 7e3
+				}]
+			},
+			"duration": "untilEndOfOpponentNextEndPhase"
+		}, {
+			"action": "cannotAttack",
+			"target": {
+				"player": "opponent",
+				"zones": ["character"],
+				"count": {
+					"amount": 1,
+					"upTo": true
+				},
+				"filters": [{
+					"filter": "basePower",
+					"comparison": "lte",
+					"value": 5e3
+				}]
+			},
+			"duration": "untilEndOfOpponentNextEndPhase"
+		}],
+		"optional": true
+	}, {
+		"trigger": "onKo",
+		"costs": [{
+			"cost": "returnDon",
+			"amount": 1
+		}],
+		"actions": [{
+			"action": "play",
+			"source": {
+				"player": "self",
+				"zone": "trash"
+			},
+			"count": { "amount": 1 },
+			"self": true
+		}],
+		"optional": true
+	}] },
+	i18n: op18SaintKillingham064I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/op18-065-saint-gunko.i18n.ts
+const op18SaintGunko065I18n = { en: {
+	name: "Saint Gunko",
+	effect: "[Blocker]\n[On Play] DON!! 1: Play up to 1 {Celestial Dragons} type Character card with 6000 power or less from your trash.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-065_Eg6rMPl.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/op18-065-saint-gunko.ts
+const op18SaintGunko065 = {
+	id: "OP18-065",
+	canonicalId: "OP18-065",
+	slug: "saint-gunko/op18-065",
+	name: "Saint Gunko",
+	printings: [
+		{
+			id: "OP18-065",
+			artId: "OP18-065",
+			setCode: "OP18",
+			collectorNumber: "065",
+			rarity: "SR",
+			imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-065_Eg6rMPl.jpg",
+			label: "Saint Gunko (065)"
+		},
+		{
+			id: "OP18-065_p1",
+			artId: "OP18-065",
+			setCode: "OP18",
+			collectorNumber: "065",
+			rarity: "SR",
+			imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-065_RdaA7Mq.jpg",
+			label: "Saint Gunko (065) (Holy Knights of God Super-Alt Art)"
+		},
+		{
+			id: "OP18-065_p2",
+			artId: "OP18-065_p1",
+			setCode: "OP18",
+			collectorNumber: "065",
+			rarity: "SR",
+			imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-065_p1_j45CKXw.jpg",
+			label: "Saint Gunko (065) (Alternate Art)"
+		}
+	],
+	cardType: "character",
+	color: ["purple"],
+	rarity: "SR",
+	setId: "OP18",
+	attribute: "?",
+	cost: 10,
+	power: 11e3,
+	traits: ["Celestial Dragons", "Holy Knights of God"],
+	effect: "[Blocker]\n[On Play] DON!! −1: Play up to 1 {Celestial Dragons} type Character card with 6000 power or less from your trash.",
+	effects: {
+		"keywords": ["blocker"],
+		"effects": [{
+			"trigger": "onPlay",
+			"costs": [{
+				"cost": "returnDon",
+				"amount": 1
+			}],
+			"actions": [{
+				"action": "play",
+				"source": {
+					"player": "self",
+					"zone": "trash"
+				},
+				"count": {
+					"amount": 1,
+					"upTo": true
+				},
+				"filters": [
+					{
+						"filter": "cardCategory",
+						"value": "character"
+					},
+					{
+						"filter": "trait",
+						"value": "Celestial Dragons",
+						"match": "exact"
+					},
+					{
+						"filter": "power",
+						"comparison": "lte",
+						"value": 6e3
+					}
+				]
+			}],
+			"optional": true
+		}]
+	},
+	i18n: op18SaintGunko065I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/op18-066-zambai.i18n.ts
+const op18Zambai066I18n = { en: {
+	name: "Zambai",
+	effect: "[Activate:Main] You may K.O. 1 of your Stages with a cost of 5 or less: This Character gains [Rush] during this turn.\n(This card can attack on the turn in which it is played.)",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-066_em0nfBf.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/op18-066-zambai.ts
+const op18Zambai066 = {
+	id: "OP18-066",
+	canonicalId: "OP18-066",
+	slug: "zambai/op18-066",
+	name: "Zambai",
+	printings: [{
+		id: "OP18-066",
+		artId: "OP18-066",
+		setCode: "OP18",
+		collectorNumber: "066",
+		rarity: "C",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-066_em0nfBf.jpg"
+	}],
+	cardType: "character",
+	color: ["purple"],
+	rarity: "C",
+	setId: "OP18",
+	cost: 5,
+	power: 6e3,
+	counter: 1e3,
+	traits: ["Water Seven", "The Franky Family"],
+	attribute: "slash",
+	effect: "[Activate: Main] You may K.O. 1 of your Stages with a cost of 5 or less: This Character gains [Rush] during this turn.\n(This card can attack on the turn in which it is played.)",
+	effects: { "effects": [{
+		"trigger": "activateMain",
+		"costs": [{
+			"cost": "koCharacter",
+			"amount": 1,
+			"filters": [{
+				"filter": "cardCategory",
+				"value": "stage"
+			}, {
+				"filter": "cost",
+				"comparison": "lte",
+				"value": 5
+			}]
+		}],
+		"actions": [{
+			"action": "grantKeyword",
+			"target": {
+				"player": "self",
+				"zones": ["character"],
+				"count": { "amount": 1 },
+				"self": true
+			},
+			"keyword": "rush",
+			"duration": "thisTurn"
+		}],
+		"optional": true
+	}] },
+	i18n: op18Zambai066I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/op18-067-charlotte-smoothie.i18n.ts
+const op18CharlotteSmoothie067I18n = { en: {
+	name: "Charlotte Smoothie",
+	effect: "[On Play] You may trash 1 {Big Mom Pirates} type card from your hand: Draw 2 cards.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-067_LW2oCXL.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/op18-067-charlotte-smoothie.ts
+const op18CharlotteSmoothie067 = {
+	id: "OP18-067",
+	canonicalId: "OP18-067",
+	slug: "charlotte-smoothie/op18-067",
+	name: "Charlotte Smoothie",
+	printings: [{
+		id: "OP18-067",
+		artId: "OP18-067",
+		setCode: "OP18",
+		collectorNumber: "067",
+		rarity: "C",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-067_LW2oCXL.jpg"
+	}],
+	cardType: "character",
+	color: ["purple"],
+	rarity: "C",
+	setId: "OP18",
+	cost: 1,
+	power: 2e3,
+	counter: 1e3,
+	traits: ["Big Mom Pirates"],
+	attribute: "slash",
+	effect: "[On Play] You may trash 1 {Big Mom Pirates} type card from your hand: Draw 2 cards.",
+	effects: { "effects": [{
+		"trigger": "onPlay",
+		"costs": [{
+			"cost": "trashFromHand",
+			"amount": 1,
+			"filters": [{
+				"filter": "trait",
+				"value": "Big Mom Pirates",
+				"match": "exact"
+			}]
+		}],
+		"actions": [{
+			"action": "draw",
+			"player": "self",
+			"amount": 2
+		}],
+		"optional": true
+	}] },
+	i18n: op18CharlotteSmoothie067I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/op18-068-senor-pink.i18n.ts
+const op18SenorPink068I18n = { en: {
+	name: "Senor Pink",
+	effect: "[Once Per Turn] If this Character would be K.O.'d, you may DON!! 1 instead.\n[On Play] DON!! 1: Up to 1 of your opponent's Characters with a cost of 7 or less cannot be rested until the end of your opponent's next End Phase.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-068_vdYPK9i.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/op18-068-senor-pink.ts
+const op18SenorPink068 = {
+	id: "OP18-068",
+	canonicalId: "OP18-068",
+	slug: "senor-pink/op18-068",
+	name: "Senor Pink",
+	printings: [{
+		id: "OP18-068",
+		artId: "OP18-068",
+		setCode: "OP18",
+		collectorNumber: "068",
+		rarity: "C",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-068_vdYPK9i.jpg"
+	}],
+	cardType: "character",
+	color: ["purple"],
+	rarity: "C",
+	setId: "OP18",
+	cost: 8,
+	power: 9e3,
+	traits: ["Donquixote Pirates"],
+	attribute: "special",
+	effect: "[Once Per Turn] If this Character would be K.O.'d, you may DON!! −1 instead.\n[On Play] DON!! −1: Up to 1 of your opponent's Characters with a cost of 7 or less cannot be rested until the end of your opponent's next End Phase.",
+	effects: {
+		"effects": [{
+			"trigger": "onPlay",
+			"costs": [{
+				"cost": "returnDon",
+				"amount": 1
+			}],
+			"actions": [{
+				"action": "cannotBeRested",
+				"target": {
+					"player": "opponent",
+					"zones": ["character"],
+					"count": {
+						"amount": 1,
+						"upTo": true
+					},
+					"filters": [{
+						"filter": "cost",
+						"comparison": "lte",
+						"value": 7
+					}]
+				},
+				"duration": "untilEndOfOpponentNextEndPhase"
+			}],
+			"optional": true
+		}],
+		"replacementEffects": [{
+			"replacedEvent": "ko",
+			"eventFilter": { "targetSelf": true },
+			"replacementAction": {
+				"action": "returnDon",
+				"player": "self",
+				"amount": 1
+			},
+			"oncePerTurn": true
+		}]
+	},
+	i18n: op18SenorPink068I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/op18-069-sodomu-gomora.i18n.ts
+const op18SodomuGomora069I18n = { en: {
+	name: "Sodomu & Gomora",
+	effect: "If your {The Franky Family} type Character would be K.O.'d, you may DON!! -1 and rest this Character instead.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-069_dFbP7YH.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/op18-069-sodomu-gomora.ts
+const op18SodomuGomora069 = {
+	id: "OP18-069",
+	canonicalId: "OP18-069",
+	slug: "sodomu-gomora/op18-069",
+	name: "Sodomu & Gomora",
+	printings: [{
+		id: "OP18-069",
+		artId: "OP18-069",
+		setCode: "OP18",
+		collectorNumber: "069",
+		rarity: "C",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-069_dFbP7YH.jpg"
+	}],
+	cardType: "character",
+	color: ["purple"],
+	rarity: "C",
+	setId: "OP18",
+	cost: 1,
+	power: 2e3,
+	counter: 2e3,
+	traits: [
+		"Animal",
+		"Water Seven",
+		"The Franky Family"
+	],
+	attribute: "strike",
+	effect: "If your {The Franky Family} type Character would be K.O.'d, you may DON!! −1 and rest this Character instead.",
+	effects: { "replacementEffects": [{
+		"replacedEvent": "ko",
+		"target": {
+			"player": "self",
+			"zones": ["character"],
+			"count": { "amount": 1 },
+			"filters": [{
+				"filter": "trait",
+				"value": "The Franky Family",
+				"match": "exact"
+			}]
+		},
+		"replacementAction": {
+			"action": "sequence",
+			"actions": [{
+				"action": "returnDon",
+				"player": "self",
+				"amount": 1
+			}, {
+				"action": "rest",
+				"target": {
+					"player": "self",
+					"zones": ["character"],
+					"count": { "amount": 1 },
+					"self": true
+				}
+			}]
+		}
+	}] },
+	i18n: op18SodomuGomora069I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/op18-070-tom.i18n.ts
+const op18Tom070I18n = { en: {
+	name: "Tom",
+	effect: "[On Play] DON!! -1, you may trash 1 card from your hand: Add up to 2 Stage cards from your trash to your hand.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-070_UWR0PPm.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/op18-070-tom.ts
+const op18Tom070 = {
+	id: "OP18-070",
+	canonicalId: "OP18-070",
+	slug: "tom/op18-070",
+	name: "Tom",
+	printings: [{
+		id: "OP18-070",
+		artId: "OP18-070",
+		setCode: "OP18",
+		collectorNumber: "070",
+		rarity: "R",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-070_UWR0PPm.jpg"
+	}],
+	cardType: "character",
+	color: ["purple"],
+	rarity: "R",
+	setId: "OP18",
+	cost: 1,
+	power: 2e3,
+	counter: 2e3,
+	traits: ["Fish-Man", "Water Seven"],
+	attribute: "wisdom",
+	effect: "[On Play] DON!! −1, you may trash 1 card from your hand: Add up to 2 Stage cards from your trash to your hand.",
+	effects: { "effects": [{
+		"trigger": "onPlay",
+		"costs": [{
+			"cost": "returnDon",
+			"amount": 1
+		}, {
+			"cost": "trashFromHand",
+			"amount": 1
+		}],
+		"actions": [{
+			"action": "returnToHand",
+			"target": {
+				"player": "self",
+				"zones": ["trash"],
+				"count": {
+					"amount": 2,
+					"upTo": true
+				},
+				"filters": [{
+					"filter": "cardCategory",
+					"value": "stage"
+				}]
+			}
+		}],
+		"optional": true
+	}] },
+	i18n: op18Tom070I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/op18-071-trebol.i18n.ts
+const op18Trebol071I18n = { en: {
+	name: "Trebol",
+	effect: "[Once Per Turn] If your {Donquixote Pirates} type Character would be removed from the field by your opponent's effect, you may DON!! 1 instead.\n[Opponent's Turn] If your Leader is {Sugar}, this Characters gains [Blocker] and +2000 power.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-071_QlRNloU.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/op18-071-trebol.ts
+const op18Trebol071 = {
+	id: "OP18-071",
+	canonicalId: "OP18-071",
+	slug: "trebol/op18-071",
+	name: "Trebol",
+	printings: [{
+		id: "OP18-071",
+		artId: "OP18-071",
+		setCode: "OP18",
+		collectorNumber: "071",
+		rarity: "C",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-071_QlRNloU.jpg"
+	}],
+	cardType: "character",
+	color: ["purple"],
+	rarity: "C",
+	setId: "OP18",
+	cost: 5,
+	power: 6e3,
+	counter: 1e3,
+	traits: ["Donquixote Pirates"],
+	attribute: "special",
+	effect: "[Once Per Turn] If your {Donquixote Pirates} type Character would be removed from the field by your opponent's effect, you may DON!! −1 instead.\n[Opponent's Turn] If your Leader is {Sugar}, this Characters gains [Blocker] and +2000 power.",
+	effects: {
+		"permanentEffects": [{
+			"conditions": [{
+				"condition": "turn",
+				"value": "opponent"
+			}, {
+				"condition": "leaderName",
+				"name": "Sugar"
+			}],
+			"actions": [{
+				"action": "grantKeyword",
+				"target": {
+					"player": "self",
+					"zones": ["character"],
+					"count": { "amount": 1 },
+					"self": true
+				},
+				"keyword": "blocker",
+				"duration": "permanent"
+			}, {
+				"action": "modifyPower",
+				"target": {
+					"player": "self",
+					"zones": ["character"],
+					"count": { "amount": 1 },
+					"self": true
+				},
+				"value": 2e3,
+				"duration": "permanent"
+			}]
+		}],
+		"replacementEffects": [{
+			"replacedEvent": "removeFromField",
+			"target": {
+				"player": "self",
+				"zones": ["character"],
+				"count": { "amount": 1 },
+				"filters": [{
+					"filter": "trait",
+					"value": "Donquixote Pirates",
+					"match": "exact"
+				}]
+			},
+			"source": "opponentEffect",
+			"replacementAction": {
+				"action": "returnDon",
+				"player": "self",
+				"amount": 1
+			},
+			"oncePerTurn": true
+		}]
+	},
+	i18n: op18Trebol071I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/op18-072-the-franky-family.i18n.ts
+const op18TheFrankyFamily072I18n = { en: {
+	name: "The Franky Family",
+	effect: "[Blocker]\n[Activate: Main] [Once Per Turn] You may K.O. 1 of your Stages with a cost of 5 or less: If this Character was played on this turn, give up to 1 of your opponent's Characters 3000 power during this turn.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-072_XRyzZDv.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/op18-072-the-franky-family.ts
+const op18TheFrankyFamily072 = {
+	id: "OP18-072",
+	canonicalId: "OP18-072",
+	slug: "the-franky-family/op18-072",
+	name: "The Franky Family",
+	printings: [{
+		id: "OP18-072",
+		artId: "OP18-072",
+		setCode: "OP18",
+		collectorNumber: "072",
+		rarity: "R",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-072_XRyzZDv.jpg"
+	}],
+	cardType: "character",
+	color: ["purple"],
+	rarity: "R",
+	setId: "OP18",
+	cost: 5,
+	power: 6e3,
+	counter: 1e3,
+	traits: ["Water Seven", "The Franky Family"],
+	attribute: "slash",
+	effect: "[Blocker]\n[Activate: Main] [Once Per Turn] You may K.O. 1 of your Stages with a cost of 5 or less: If this Character was played on this turn, give up to 1 of your opponent's Characters −3000 power during this turn.",
+	effects: {
+		"keywords": ["blocker"],
+		"effects": [{
+			"trigger": "activateMain",
+			"costs": [{
+				"cost": "koCharacter",
+				"amount": 1,
+				"filters": [{
+					"filter": "cardCategory",
+					"value": "stage"
+				}, {
+					"filter": "cost",
+					"comparison": "lte",
+					"value": 5
+				}]
+			}],
+			"actions": [{
+				"action": "modifyPower",
+				"target": {
+					"player": "opponent",
+					"zones": ["character"],
+					"count": {
+						"amount": 1,
+						"upTo": true
+					}
+				},
+				"value": -3e3,
+				"duration": "thisTurn",
+				"condition": { "condition": "playedThisTurn" }
+			}],
+			"optional": true,
+			"oncePerTurn": true
+		}]
+	},
+	i18n: op18TheFrankyFamily072I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/op18-073-t-bone.ts
+const op18TBone073 = {
+	id: "OP18-073",
+	canonicalId: "OP18-073",
+	slug: "t-bone/op18-073",
+	name: "T-Bone",
+	printings: [{
+		id: "OP18-073",
+		artId: "OP18-073",
+		setCode: "OP18",
+		collectorNumber: "073",
+		rarity: "C",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-073_gm5N1sN.jpg"
+	}],
+	cardType: "character",
+	color: ["purple"],
+	rarity: "C",
+	setId: "OP18",
+	cost: 5,
+	power: 7e3,
+	counter: 1e3,
+	traits: ["Water Seven", "Navy"],
+	attribute: "slash",
+	effect: "",
+	i18n: { en: {
+		name: "T-Bone",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-073_gm5N1sN.jpg"
+	} }
+};
+//#endregion
+//#region ../cards/src/cards/characters/op18-080-van-augur.i18n.ts
+const op18VanAugur080I18n = { en: {
+	name: "Van Augur",
+	effect: "[Your Turn] [Once Per Turn] When a card is trashed from your hand by your [Marshall.D.Teach] Leader's effect, if you have no other [Van Augur], draw 1 card.\n[On K.O.] Draw 1 Card.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-080_wWhJ4Yv.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/op18-080-van-augur.ts
+const op18VanAugur080 = {
+	id: "OP18-080",
+	canonicalId: "OP18-080",
+	slug: "van-augur/op18-080",
+	name: "Van Augur",
+	printings: [{
+		id: "OP18-080",
+		artId: "OP18-080",
+		setCode: "OP18",
+		collectorNumber: "080",
+		rarity: "UC",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-080_wWhJ4Yv.jpg"
+	}],
+	cardType: "character",
+	color: ["black"],
+	rarity: "UC",
+	setId: "OP18",
+	cost: 4,
+	power: 5e3,
+	counter: 1e3,
+	traits: ["Egghead", "Blackbeard Pirates"],
+	attribute: "ranged",
+	effect: "[Your Turn] [Once Per Turn] When a card is trashed from your hand by your [Marshall.D.Teach] Leader's effect, if you have no other [Van Augur], draw 1 card.\n[On K.O.] Draw 1 Card.",
+	effects: { "effects": [{
+		"trigger": "whenCardsTrashedFromHandByEffect",
+		"conditions": [{
+			"condition": "turn",
+			"value": "your"
+		}, {
+			"condition": "zoneCount",
+			"player": "self",
+			"zone": "character",
+			"comparison": "lte",
+			"value": 1,
+			"filters": [{
+				"filter": "name",
+				"value": "Van Augur"
+			}]
+		}],
+		"actions": [{
+			"action": "draw",
+			"player": "self",
+			"amount": 1
+		}],
+		"oncePerTurn": true,
+		"eventFilter": {
+			"player": "self",
+			"causedBy": "self",
+			"sourceFilters": [{
+				"filter": "cardCategory",
+				"value": "leader"
+			}, {
+				"filter": "name",
+				"value": "Marshall.D.Teach"
+			}],
+			"minimumAmount": 1
+		}
+	}, {
+		"trigger": "onKo",
+		"actions": [{
+			"action": "draw",
+			"player": "self",
+			"amount": 1
+		}]
+	}] },
+	i18n: op18VanAugur080I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/op18-081-oars.i18n.ts
+const op18Oars081I18n = { en: {
+	name: "Oars",
+	effect: "If you have a [Gecko Moria] Character, this Character gains [Double Attack] and [Blocker].",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-081_4LqKMkr.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/op18-081-oars.ts
+const op18Oars081 = {
+	id: "OP18-081",
+	canonicalId: "OP18-081",
+	slug: "oars/op18-081",
+	name: "Oars",
+	printings: [{
+		id: "OP18-081",
+		artId: "OP18-081",
+		setCode: "OP18",
+		collectorNumber: "081",
+		rarity: "C",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-081_4LqKMkr.jpg"
+	}],
+	cardType: "character",
+	color: ["black"],
+	rarity: "C",
+	setId: "OP18",
+	cost: 10,
+	power: 11e3,
+	traits: ["Giant", "Thriller Bark Pirates"],
+	attribute: "strike",
+	effect: "If you have a [Gecko Moria] Character, this Character gains [Double Attack] and [Blocker].",
+	trigger: "Play up to 1 {Thriller Bark Pirates} type Character card with a cost of 4 or less from your trash rested.",
+	effects: {
+		"effects": [{
+			"trigger": "trigger",
+			"actions": [{
+				"action": "play",
+				"source": {
+					"player": "self",
+					"zone": "trash"
+				},
+				"count": {
+					"amount": 1,
+					"upTo": true
+				},
+				"filters": [
+					{
+						"filter": "cardCategory",
+						"value": "character"
+					},
+					{
+						"filter": "trait",
+						"value": "Thriller Bark Pirates",
+						"match": "exact"
+					},
+					{
+						"filter": "cost",
+						"comparison": "lte",
+						"value": 4
+					}
+				],
+				"playState": "rested"
+			}]
+		}],
+		"permanentEffects": [{
+			"conditions": [{
+				"condition": "hasCard",
+				"player": "self",
+				"zone": "character",
+				"filters": [{
+					"filter": "name",
+					"value": "Gecko Moria"
+				}]
+			}],
+			"actions": [{
+				"action": "grantKeyword",
+				"target": {
+					"player": "self",
+					"zones": ["character"],
+					"count": { "amount": 1 },
+					"self": true
+				},
+				"keyword": "doubleAttack",
+				"duration": "permanent"
+			}, {
+				"action": "grantKeyword",
+				"target": {
+					"player": "self",
+					"zones": ["character"],
+					"count": { "amount": 1 },
+					"self": true
+				},
+				"keyword": "blocker",
+				"duration": "permanent"
+			}]
+		}]
+	},
+	i18n: op18Oars081I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/op18-082-catarina-devon.i18n.ts
+const op18CatarinaDevon082I18n = { en: {
+	name: "Catarina Devon",
+	effect: "[When Attacking] This Character's base power becomes the same as your opponent's Leader's power during this turn.\n[On K.O.] You may trash 1 card from your hand: If your Leader has the {Blackbeard Pirates} type, play this Character card from your trash rested.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-082_2snxot4.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/op18-082-catarina-devon.ts
+const op18CatarinaDevon082 = {
+	id: "OP18-082",
+	canonicalId: "OP18-082",
+	slug: "catarina-devon/op18-082",
+	name: "Catarina Devon",
+	printings: [{
+		id: "OP18-082",
+		artId: "OP18-082",
+		setCode: "OP18",
+		collectorNumber: "082",
+		rarity: "C",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-082_2snxot4.jpg"
+	}],
+	cardType: "character",
+	color: ["black"],
+	rarity: "C",
+	setId: "OP18",
+	cost: 5,
+	power: 3e3,
+	counter: 2e3,
+	traits: ["Egghead", "Blackbeard Pirates"],
+	attribute: "special",
+	effect: "[When Attacking] This Character's base power becomes the same as your opponent's Leader's power during this turn.\n[On K.O.] You may trash 1 card from your hand: If your Leader has the {Blackbeard Pirates} type, play this Character card from your trash rested.",
+	effects: { "effects": [{
+		"trigger": "whenAttacking",
+		"actions": [{
+			"action": "setBasePowerFrom",
+			"target": {
+				"player": "self",
+				"zones": ["character"],
+				"count": { "amount": 1 },
+				"self": true
+			},
+			"source": {
+				"player": "opponent",
+				"zones": ["leader"],
+				"count": { "amount": 1 }
+			},
+			"duration": "thisTurn"
+		}]
+	}, {
+		"trigger": "onKo",
+		"costs": [{
+			"cost": "trashFromHand",
+			"amount": 1
+		}],
+		"actions": [{
+			"action": "play",
+			"source": {
+				"player": "self",
+				"zone": "trash"
+			},
+			"count": { "amount": 1 },
+			"self": true,
+			"playState": "rested",
+			"condition": {
+				"condition": "leaderTrait",
+				"trait": "Blackbeard Pirates",
+				"match": "exact"
+			}
+		}],
+		"optional": true
+	}] },
+	i18n: op18CatarinaDevon082I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/op18-083-saint-killingham.i18n.ts
+const op18SaintKillingham083I18n = { en: {
+	name: "Saint Killingham",
+	effect: "[Your Turn] [On Play] Play up to 1 [Sleeptids] from your rom your trash.\n[On K.O.] You may trash 2 cards from your hand: Play this Character card from your trash.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-083_9TWXBY6.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/op18-083-saint-killingham.ts
+const op18SaintKillingham083 = {
+	id: "OP18-083",
+	canonicalId: "OP18-083",
+	slug: "saint-killingham/op18-083",
+	name: "Saint Killingham",
+	printings: [{
+		id: "OP18-083",
+		artId: "OP18-083",
+		setCode: "OP18",
+		collectorNumber: "083",
+		rarity: "R",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-083_9TWXBY6.jpg",
+		label: "Saint Killingham (083)"
+	}, {
+		id: "OP18-083_p1",
+		artId: "OP18-083_p1",
+		setCode: "OP18",
+		collectorNumber: "083",
+		rarity: "R",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-083_p1_K35dDV6.jpg",
+		label: "Saint Killingham (083) (Alternate Art)"
+	}],
+	cardType: "character",
+	color: ["black"],
+	rarity: "R",
+	setId: "OP18",
+	cost: 5,
+	power: 6e3,
+	counter: 1e3,
+	traits: ["Celestial Dragons", "Holy Knights of God"],
+	attribute: "special",
+	effect: "[Your Turn] [On Play] Play up to 1 [Sleeptids] from your trash.\n[On K.O.] You may trash 2 cards from your hand: Play this Character card from your trash.",
+	effects: { "effects": [{
+		"trigger": "onPlay",
+		"conditions": [{
+			"condition": "turn",
+			"value": "your"
+		}],
+		"actions": [{
+			"action": "play",
+			"source": {
+				"player": "self",
+				"zone": "trash"
+			},
+			"count": {
+				"amount": 1,
+				"upTo": true
+			},
+			"filters": [{
+				"filter": "name",
+				"value": "Sleeptids"
+			}, {
+				"filter": "cardCategory",
+				"value": "character"
+			}]
+		}]
+	}, {
+		"trigger": "onKo",
+		"costs": [{
+			"cost": "trashFromHand",
+			"amount": 2
+		}],
+		"actions": [{
+			"action": "play",
+			"source": {
+				"player": "self",
+				"zone": "trash"
+			},
+			"count": { "amount": 1 },
+			"self": true
+		}],
+		"optional": true
+	}] },
+	i18n: op18SaintKillingham083I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/op18-084-saint-gunko.i18n.ts
+const op18SaintGunko084I18n = { en: {
+	name: "Saint Gunko",
+	effect: "[On Play] Look at 4 cards from the top of your deck; reveal up to 1 {Holy Knights of God} type card and add it to your hand. Then, trash the rest.\n[Activate: Main] You may rest 4 of your DON!! cards: Play up to 1 {Holy Knights of God} type Character card with a cost of 6 or less from your trash.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-084_TalsUMc.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/op18-084-saint-gunko.ts
+const op18SaintGunko084 = {
+	id: "OP18-084",
+	canonicalId: "OP18-084",
+	slug: "saint-gunko/op18-084",
+	name: "Saint Gunko",
+	printings: [
+		{
+			id: "OP18-084",
+			artId: "OP18-084",
+			setCode: "OP18",
+			collectorNumber: "084",
+			rarity: "SR",
+			imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-084_TalsUMc.jpg",
+			label: "Saint Gunko (084)"
+		},
+		{
+			id: "OP18-084_p1",
+			artId: "OP18-084",
+			setCode: "OP18",
+			collectorNumber: "084",
+			rarity: "SR",
+			imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-084_z8MndM9.jpg",
+			label: "Saint Gunko (084) (SP)"
+		},
+		{
+			id: "OP18-084_p2",
+			artId: "OP18-084_p1",
+			setCode: "OP18",
+			collectorNumber: "084",
+			rarity: "SR",
+			imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-084_p1_GDwdt9G.jpg",
+			label: "Saint Gunko (084) (Alternate Art)"
+		}
+	],
+	cardType: "character",
+	color: ["black"],
+	rarity: "SR",
+	setId: "OP18",
+	cost: 1,
+	power: 2e3,
+	traits: ["Celestial Dragons", "Holy Knights of God"],
+	attribute: "special",
+	effect: "[On Play] Look at 4 cards from the top of your deck; reveal up to 1 {Holy Knights of God} type card and add it to your hand. Then, trash the rest.\n[Activate: Main] You may rest 4 of your DON!! cards: Play up to 1 {Holy Knights of God} type Character card with a cost of 6 or less from your trash.",
+	effects: { "effects": [{
+		"trigger": "onPlay",
+		"actions": [{
+			"action": "search",
+			"lookCount": 4,
+			"source": {
+				"player": "self",
+				"zone": "deck"
+			},
+			"revealCount": {
+				"amount": 1,
+				"upTo": true
+			},
+			"revealDestination": "hand",
+			"remainderPosition": "trash",
+			"revealFilters": [{
+				"filter": "trait",
+				"value": "Holy Knights of God",
+				"match": "exact"
+			}]
+		}]
+	}, {
+		"trigger": "activateMain",
+		"costs": [{
+			"cost": "restDon",
+			"amount": 4
+		}],
+		"actions": [{
+			"action": "play",
+			"source": {
+				"player": "self",
+				"zone": "trash"
+			},
+			"count": {
+				"amount": 1,
+				"upTo": true
+			},
+			"filters": [
+				{
+					"filter": "cardCategory",
+					"value": "character"
+				},
+				{
+					"filter": "trait",
+					"value": "Holy Knights of God",
+					"match": "exact"
+				},
+				{
+					"filter": "cost",
+					"comparison": "lte",
+					"value": 6
+				}
+			]
+		}],
+		"optional": true
+	}] },
+	i18n: op18SaintGunko084I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/op18-085-cerberus.i18n.ts
+const op18Cerberus085I18n = { en: {
+	name: "Cerberus",
+	effect: "[Activate: Main] You may return this Character to the owner's hand: Up to 1 of your [Saint Shamrock] Characters gains [Rush], [Banish], or [Unblockable] during this turn.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-085_BsgMy1Q.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/op18-085-cerberus.ts
+const op18Cerberus085 = {
+	id: "OP18-085",
+	canonicalId: "OP18-085",
+	slug: "cerberus/op18-085",
+	name: "Cerberus",
+	printings: [{
+		id: "OP18-085",
+		artId: "OP18-085",
+		setCode: "OP18",
+		collectorNumber: "085",
+		rarity: "UC",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-085_BsgMy1Q.jpg"
+	}],
+	cardType: "character",
+	color: ["black"],
+	rarity: "UC",
+	setId: "OP18",
+	cost: 1,
+	power: 0,
+	counter: 2e3,
+	traits: ["Holy Knights of God"],
+	attribute: "slash",
+	effect: "[Activate: Main] You may return this Character to the owner's hand: Up to 1 of your [Saint Shamrock] Characters gains [Rush], [Banish] or [Unblockable] during this turn.",
+	effects: { "effects": [{
+		"trigger": "activateMain",
+		"costs": [{ "cost": "returnThisToHand" }],
+		"actions": [{
+			"action": "choice",
+			"options": [
+				[{
+					"action": "grantKeyword",
+					"target": {
+						"player": "self",
+						"zones": ["character"],
+						"count": {
+							"amount": 1,
+							"upTo": true
+						},
+						"filters": [{
+							"filter": "name",
+							"value": "Saint Shamrock"
+						}]
+					},
+					"keyword": "rush",
+					"duration": "thisTurn"
+				}],
+				[{
+					"action": "grantKeyword",
+					"target": {
+						"player": "self",
+						"zones": ["character"],
+						"count": {
+							"amount": 1,
+							"upTo": true
+						},
+						"filters": [{
+							"filter": "name",
+							"value": "Saint Shamrock"
+						}]
+					},
+					"keyword": "banish",
+					"duration": "thisTurn"
+				}],
+				[{
+					"action": "grantKeyword",
+					"target": {
+						"player": "self",
+						"zones": ["character"],
+						"count": {
+							"amount": 1,
+							"upTo": true
+						},
+						"filters": [{
+							"filter": "name",
+							"value": "Saint Shamrock"
+						}]
+					},
+					"keyword": "unblockable",
+					"duration": "thisTurn"
+				}]
+			]
+		}],
+		"optional": true
+	}] },
+	i18n: op18Cerberus085I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/op18-086-goldberg.i18n.ts
+const op18Goldberg086I18n = { en: {
+	name: "Goldberg",
+	effect: "This Character gains +12 cost.\n[On K.O.] K.O. up to 1 of your opponent's Characters with cost of 4 or less.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-086_QL98Qop.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/op18-086-goldberg.ts
+const op18Goldberg086 = {
+	id: "OP18-086",
+	canonicalId: "OP18-086",
+	slug: "goldberg/op18-086",
+	name: "Goldberg",
+	printings: [{
+		id: "OP18-086",
+		artId: "OP18-086",
+		setCode: "OP18",
+		collectorNumber: "086",
+		rarity: "C",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-086_QL98Qop.jpg"
+	}],
+	cardType: "character",
+	color: ["black"],
+	rarity: "C",
+	setId: "OP18",
+	cost: 3,
+	power: 4e3,
+	counter: 1e3,
+	traits: [
+		"Giant",
+		"Elbaph",
+		"New Giant Pirates"
+	],
+	attribute: "strike",
+	effect: "This Character gains +12 cost.\n[On K.O.] K.O. up to 1 of your opponent's Characters with a cost of 4 or less.",
+	effects: {
+		"effects": [{
+			"trigger": "onKo",
+			"actions": [{
+				"action": "ko",
+				"target": {
+					"player": "opponent",
+					"zones": ["character"],
+					"count": {
+						"amount": 1,
+						"upTo": true
+					},
+					"filters": [{
+						"filter": "cost",
+						"comparison": "lte",
+						"value": 4
+					}]
+				}
+			}]
+		}],
+		"permanentEffects": [{ "actions": [{
+			"action": "modifyCost",
+			"target": {
+				"player": "self",
+				"zones": ["character"],
+				"count": { "amount": 1 },
+				"self": true
+			},
+			"value": 12,
+			"duration": "permanent"
+		}] }]
+	},
+	i18n: op18Goldberg086I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/op18-087-stansen.i18n.ts
+const op18Stansen087I18n = { en: {
+	name: "Stansen",
+	effect: "This Character gains +12 cost.\nIf you only have Characters with a cost of 12 or more, this Character gains +2000 power.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-087_orMJ4Lv.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/op18-087-stansen.ts
+const op18Stansen087 = {
+	id: "OP18-087",
+	canonicalId: "OP18-087",
+	slug: "stansen/op18-087",
+	name: "Stansen",
+	printings: [{
+		id: "OP18-087",
+		artId: "OP18-087",
+		setCode: "OP18",
+		collectorNumber: "087",
+		rarity: "C",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-087_orMJ4Lv.jpg"
+	}],
+	cardType: "character",
+	color: ["black"],
+	rarity: "C",
+	setId: "OP18",
+	cost: 3,
+	power: 4e3,
+	counter: 1e3,
+	traits: [
+		"Giant",
+		"Elbaph",
+		"New Giant Pirates"
+	],
+	attribute: "strike",
+	effect: "This Character gains +12 cost.\nIf you only have Characters with a cost of 12 or more, this Character gains +2000 power.",
+	effects: { "permanentEffects": [{ "actions": [{
+		"action": "modifyCost",
+		"target": {
+			"player": "self",
+			"zones": ["character"],
+			"count": { "amount": 1 },
+			"self": true
+		},
+		"value": 12
+	}] }, {
+		"conditions": [{
+			"condition": "notHasCard",
+			"player": "self",
+			"zone": "character",
+			"filters": [{
+				"filter": "cost",
+				"comparison": "lt",
+				"value": 12
+			}]
+		}],
+		"actions": [{
+			"action": "modifyPower",
+			"target": {
+				"player": "self",
+				"zones": ["character"],
+				"count": { "amount": 1 },
+				"self": true
+			},
+			"value": 2e3,
+			"duration": "permanent"
+		}]
+	}] },
+	i18n: op18Stansen087I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/op18-088-saint-sommers.i18n.ts
+const op18SaintSommers088I18n = { en: {
+	name: "Saint Sommers",
+	effect: "[Your Turn] [On Play] If you have 6 or more DON!! cards on your field, K.O. up to 1 of your opponent's Characters with a base cost of 4 or less.\n[On K.O.] You may trash 2 cards from your hand: Play this Character card from your trash.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-088_WBSCdr5.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/op18-088-saint-sommers.ts
+const op18SaintSommers088 = {
+	id: "OP18-088",
+	canonicalId: "OP18-088",
+	slug: "saint-sommers/op18-088",
+	name: "Saint Sommers",
+	printings: [{
+		id: "OP18-088",
+		artId: "OP18-088",
+		setCode: "OP18",
+		collectorNumber: "088",
+		rarity: "R",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-088_WBSCdr5.jpg"
+	}, {
+		id: "OP18-088_p1",
+		artId: "OP18-088_p1",
+		setCode: "OP18",
+		collectorNumber: "088",
+		rarity: "R",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-088_p1_CxzRhYk.jpg",
+		label: "Saint Sommers (Alternate Art)"
+	}],
+	cardType: "character",
+	color: ["black"],
+	rarity: "R",
+	setId: "OP18",
+	cost: 6,
+	power: 6e3,
+	counter: 2e3,
+	traits: ["Celestial Dragons", "Holy Knights of God"],
+	attribute: "special",
+	effect: "[Your Turn] [On Play] If you have 6 or more DON!! cards on your field, K.O. up to 1 of your opponent's Characters with a base cost of 4 or less.\n[On K.O.] You may trash 2 cards from your hand: Play this Character card from your trash.",
+	effects: { "effects": [{
+		"trigger": "onPlay",
+		"conditions": [{
+			"condition": "turn",
+			"value": "your"
+		}, {
+			"condition": "donFieldCount",
+			"player": "self",
+			"comparison": "gte",
+			"value": 6
+		}],
+		"actions": [{
+			"action": "ko",
+			"target": {
+				"player": "opponent",
+				"zones": ["character"],
+				"count": {
+					"amount": 1,
+					"upTo": true
+				},
+				"filters": [{
+					"filter": "baseCost",
+					"comparison": "lte",
+					"value": 4
+				}]
+			}
+		}]
+	}, {
+		"trigger": "onKo",
+		"costs": [{
+			"cost": "trashFromHand",
+			"amount": 2
+		}],
+		"actions": [{
+			"action": "play",
+			"source": {
+				"player": "self",
+				"zone": "trash"
+			},
+			"count": { "amount": 1 },
+			"self": true
+		}],
+		"optional": true
+	}] },
+	i18n: op18SaintSommers088I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/op18-089-dorry.i18n.ts
+const op18Dorry089I18n = { en: {
+	name: "Dorry",
+	effect: "This Character gains +12 cost.\n[On Play] You may trash 1 card from your hand: Your opponent trashes 1 card from their hand.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-089_Oiq2uQG.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/op18-089-dorry.ts
+const op18Dorry089 = {
+	id: "OP18-089",
+	canonicalId: "OP18-089",
+	slug: "dorry/op18-089",
+	name: "Dorry",
+	printings: [{
+		id: "OP18-089",
+		artId: "OP18-089",
+		setCode: "OP18",
+		collectorNumber: "089",
+		rarity: "C",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-089_Oiq2uQG.jpg"
+	}],
+	cardType: "character",
+	color: ["black"],
+	rarity: "C",
+	setId: "OP18",
+	cost: 4,
+	power: 5e3,
+	counter: 2e3,
+	traits: [
+		"Giant",
+		"Elbaph",
+		"Giant Pirates"
+	],
+	attribute: "slash",
+	effect: "This Character gains +12 cost.\n[On Play] You may trash 1 card from your hand: Your opponent trashes 1 card from their hand.",
+	effects: {
+		"effects": [{
+			"trigger": "onPlay",
+			"costs": [{
+				"cost": "trashFromHand",
+				"amount": 1
+			}],
+			"actions": [{
+				"action": "trashFromHand",
+				"player": "opponent",
+				"amount": 1
+			}],
+			"optional": true
+		}],
+		"permanentEffects": [{ "actions": [{
+			"action": "modifyCost",
+			"target": {
+				"player": "self",
+				"zones": ["character"],
+				"count": { "amount": 1 },
+				"self": true
+			},
+			"value": 12,
+			"duration": "permanent"
+		}] }]
+	},
+	i18n: op18Dorry089I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/op18-090-brook.ts
+const op18Brook090 = {
+	id: "OP18-090",
+	canonicalId: "OP18-090",
+	slug: "brook/op18-090",
+	name: "Brook",
+	printings: [{
+		id: "OP18-090",
+		artId: "OP18-090",
+		setCode: "OP18",
+		collectorNumber: "090",
+		rarity: "C",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-090_sOs476u.jpg"
+	}],
+	cardType: "character",
+	color: ["black"],
+	rarity: "C",
+	setId: "OP18",
+	cost: 7,
+	power: 9e3,
+	counter: 1e3,
+	traits: ["Straw Hat Crew"],
+	attribute: "slash",
+	effect: "",
+	i18n: { en: {
+		name: "Brook",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-090_sOs476u.jpg"
+	} }
+};
+//#endregion
+//#region ../cards/src/cards/characters/op18-091-brogy.i18n.ts
+const op18Brogy091I18n = { en: {
+	name: "Brogy",
+	effect: "This Character gains +12 cost.\n[When Attacking] You may trash 1 card from your hand: Add up to 1 of your Character cards with a cost of 2 or less from your trash to your hand.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-091_jL4jqcM.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/op18-091-brogy.ts
+const op18Brogy091 = {
+	id: "OP18-091",
+	canonicalId: "OP18-091",
+	slug: "brogy/op18-091",
+	name: "Brogy",
+	printings: [{
+		id: "OP18-091",
+		artId: "OP18-091",
+		setCode: "OP18",
+		collectorNumber: "091",
+		rarity: "C",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-091_jL4jqcM.jpg"
+	}],
+	cardType: "character",
+	color: ["black"],
+	rarity: "C",
+	setId: "OP18",
+	cost: 4,
+	power: 5e3,
+	counter: 2e3,
+	traits: [
+		"Giant",
+		"Elbaph",
+		"Giant Pirates"
+	],
+	attribute: "slash",
+	effect: "This Character gains +12 cost.\n[When Attacking] You may trash 1 card from your hand: Add up to 1 of your Character cards with a cost of 2 or less from your trash to your hand.",
+	effects: {
+		"effects": [{
+			"trigger": "whenAttacking",
+			"costs": [{
+				"cost": "trashFromHand",
+				"amount": 1
+			}],
+			"actions": [{
+				"action": "returnToHand",
+				"target": {
+					"player": "self",
+					"zones": ["trash"],
+					"count": {
+						"amount": 1,
+						"upTo": true
+					},
+					"filters": [{
+						"filter": "cardCategory",
+						"value": "character"
+					}, {
+						"filter": "cost",
+						"comparison": "lte",
+						"value": 2
+					}]
+				}
+			}],
+			"optional": true
+		}],
+		"permanentEffects": [{ "actions": [{
+			"action": "modifyCost",
+			"target": {
+				"player": "self",
+				"zones": ["character"],
+				"count": { "amount": 1 },
+				"self": true
+			},
+			"value": 12,
+			"duration": "permanent"
+		}] }]
+	},
+	i18n: op18Brogy091I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/op18-092-roronoa-zoro.i18n.ts
+const op18RoronoaZoro092I18n = { en: {
+	name: "Roronoa Zoro",
+	effect: "If there is a Character with a cost of 12 or more, this Character gains +3000 power.\nIf you have 10 or more cards in your trash, this Character gains [Rush].\n(This card can attack on the turn in which it is played.)",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-092_g3UDdcT.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/op18-092-roronoa-zoro.ts
+const op18RoronoaZoro092 = {
+	id: "OP18-092",
+	canonicalId: "OP18-092",
+	slug: "roronoa-zoro/op18-092",
+	name: "Roronoa Zoro",
+	printings: [{
+		id: "OP18-092",
+		artId: "OP18-092",
+		setCode: "OP18",
+		collectorNumber: "092",
+		rarity: "UC",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-092_g3UDdcT.jpg",
+		label: "Roronoa Zoro (092)"
+	}],
+	cardType: "character",
+	color: ["black"],
+	rarity: "UC",
+	setId: "OP18",
+	cost: 2,
+	power: 2e3,
+	counter: 1e3,
+	traits: ["Elbaph", "Straw Hat Crew"],
+	attribute: "slash",
+	effect: "If there is a Character with a cost of 12 or more, this Character gains +3000 power.\nIf you have 10 or more cards in your trash, this Character gains [Rush].\n(This card can attack on the turn in which it is played.)",
+	effects: { "permanentEffects": [{
+		"conditions": [{
+			"condition": "existsOnField",
+			"zone": "character",
+			"filters": [{
+				"filter": "cost",
+				"comparison": "gte",
+				"value": 12
+			}]
+		}],
+		"actions": [{
+			"action": "modifyPower",
+			"target": {
+				"player": "self",
+				"zones": ["character"],
+				"count": { "amount": 1 },
+				"self": true
+			},
+			"value": 3e3,
+			"duration": "permanent"
+		}]
+	}, {
+		"conditions": [{
+			"condition": "zoneCount",
+			"player": "self",
+			"zone": "trash",
+			"comparison": "gte",
+			"value": 10
+		}],
+		"actions": [{
+			"action": "grantKeyword",
+			"target": {
+				"player": "self",
+				"zones": ["character"],
+				"count": { "amount": 1 },
+				"self": true
+			},
+			"keyword": "rush",
+			"duration": "permanent"
+		}]
+	}] },
+	i18n: op18RoronoaZoro092I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/op18-093-sleeptids.i18n.ts
+const op18Sleeptids093I18n = { en: {
+	name: "Sleeptids",
+	effect: "Under the rules of this game, you may have any number of this card in your deck.\n[Blocker] (After your opponent declares an attack, you may rest this card to make it the new target of the attack.)",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-093_fEg3upA.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/op18-093-sleeptids.ts
+const op18Sleeptids093 = {
+	id: "OP18-093",
+	canonicalId: "OP18-093",
+	slug: "sleeptids/op18-093",
+	name: "Sleeptids",
+	printings: [
+		{
+			id: "OP18-093",
+			artId: "OP18-093",
+			setCode: "OP18",
+			collectorNumber: "093",
+			rarity: "R",
+			imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-093_fEg3upA.jpg"
+		},
+		{
+			id: "OP18-093_p1",
+			artId: "OP18-093",
+			setCode: "OP18",
+			collectorNumber: "093",
+			rarity: "R",
+			imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-093_6el5T4H.jpg",
+			label: "Sleeptids (...That Terrifies the Children Most!!!)"
+		},
+		{
+			id: "OP18-093_p2",
+			artId: "OP18-093",
+			setCode: "OP18",
+			collectorNumber: "093",
+			rarity: "R",
+			imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-093_0VZdojx.jpg",
+			label: "Sleeptids (These Things Are a Vision of the World...)"
+		}
+	],
+	cardType: "character",
+	color: ["black"],
+	rarity: "R",
+	setId: "OP18",
+	cost: 9,
+	power: 3e3,
+	counter: 2e3,
+	traits: ["Elbaph"],
+	attribute: "special",
+	effect: "Under the rules of this game, you may have any number of this card in your deck.\n[Blocker] (After your opponent declares an attack, you may rest this card to make it the new target of the attack.)",
+	effects: {
+		"keywords": ["blocker"],
+		"deckBuildingRules": [{ "rule": "unlimitedCopies" }]
+	},
+	i18n: op18Sleeptids093I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/op18-098-onigumo.i18n.ts
+const op18Onigumo098I18n = { en: {
+	name: "Onigumo",
+	effect: "[Unblockable] (This card cannot be blocked.)",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-098_ge5u9J4.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/op18-098-onigumo.ts
+const op18Onigumo098 = {
+	id: "OP18-098",
+	canonicalId: "OP18-098",
+	slug: "onigumo/op18-098",
+	name: "Onigumo",
+	printings: [{
+		id: "OP18-098",
+		artId: "OP18-098",
+		setCode: "OP18",
+		collectorNumber: "098",
+		rarity: "C",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-098_ge5u9J4.jpg"
+	}],
+	cardType: "character",
+	color: ["yellow"],
+	rarity: "C",
+	setId: "OP18",
+	cost: 7,
+	power: 7e3,
+	counter: 2e3,
+	traits: ["Vice Admiral", "Navy"],
+	attribute: "slash",
+	effect: "[Unblockable] (This card cannot be blocked.)",
+	effects: { "keywords": ["unblockable"] },
+	i18n: op18Onigumo098I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/op18-099-kaku.i18n.ts
+const op18Kaku099I18n = { en: {
+	name: "Kaku",
+	effect: "[On Play] Add up to 1 card with a type including \"CP\" from your hand to the top or bottom of your Life cards face-up.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-099_hEzZ3F0.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/op18-099-kaku.ts
+const op18Kaku099 = {
+	id: "OP18-099",
+	canonicalId: "OP18-099",
+	slug: "kaku/op18-099",
+	name: "Kaku",
+	printings: [{
+		id: "OP18-099",
+		artId: "OP18-099",
+		setCode: "OP18",
+		collectorNumber: "099",
+		rarity: "R",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-099_hEzZ3F0.jpg"
+	}, {
+		id: "OP18-099_p1",
+		artId: "OP18-099_p1",
+		setCode: "OP18",
+		collectorNumber: "099",
+		rarity: "R",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-099_p1_TkXmpin.jpg",
+		label: "Kaku (Alternate Art)"
+	}],
+	cardType: "character",
+	color: ["yellow"],
+	rarity: "R",
+	setId: "OP18",
+	cost: 7,
+	power: 9e3,
+	traits: ["CP9"],
+	attribute: "slash",
+	effect: "[On Play] Add up to 1 card with a type including \"CP\" from your hand to the top or bottom of your Life cards face-up.",
+	trigger: "If your Leader's type includes \"CP\", draw 1 card and place up to 1 Character with a cost of 8 or less at the bottom of the owner's deck.",
+	effects: { "effects": [{
+		"trigger": "onPlay",
+		"actions": [{
+			"action": "addToLife",
+			"target": {
+				"player": "self",
+				"zones": ["hand"],
+				"count": {
+					"amount": 1,
+					"upTo": true
+				},
+				"filters": [{
+					"filter": "trait",
+					"value": "CP",
+					"match": "includes"
+				}]
+			},
+			"position": "choice",
+			"faceUp": true
+		}]
+	}, {
+		"trigger": "trigger",
+		"conditions": [{
+			"condition": "leaderTrait",
+			"trait": "CP",
+			"match": "includes"
+		}],
+		"actions": [{
+			"action": "draw",
+			"player": "self",
+			"amount": 1
+		}, {
+			"action": "returnToDeck",
+			"target": {
+				"player": "any",
+				"zones": ["character"],
+				"count": {
+					"amount": 1,
+					"upTo": true
+				},
+				"filters": [{
+					"filter": "cost",
+					"comparison": "lte",
+					"value": 8
+				}]
+			},
+			"position": "bottom"
+		}]
+	}] },
+	i18n: op18Kaku099I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/op18-100-kalifa.i18n.ts
+const op18Kalifa100I18n = { en: {
+	name: "Kalifa",
+	effect: "[On Play] Draw 1 card, then add up to 1 card with a type including \"CP\" from your hand to the top or bottom of your Life cards face-up.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-100_oQ5Ubi4.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/op18-100-kalifa.ts
+const op18Kalifa100 = {
+	id: "OP18-100",
+	canonicalId: "OP18-100",
+	slug: "kalifa/op18-100",
+	name: "Kalifa",
+	printings: [{
+		id: "OP18-100",
+		artId: "OP18-100",
+		setCode: "OP18",
+		collectorNumber: "100",
+		rarity: "SR",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-100_oQ5Ubi4.jpg"
+	}, {
+		id: "OP18-100_p1",
+		artId: "OP18-100_p1",
+		setCode: "OP18",
+		collectorNumber: "100",
+		rarity: "SR",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-100_p1_JtG76s0.jpg",
+		label: "Kalifa (Alternate Art)"
+	}],
+	cardType: "character",
+	color: ["yellow"],
+	rarity: "SR",
+	setId: "OP18",
+	cost: 6,
+	power: 7e3,
+	counter: 1e3,
+	traits: ["CP9"],
+	attribute: "special",
+	effect: "[On Play] Draw 1 card, then add up to 1 card with a type including \"CP\" from your hand to the top or bottom of your Life cards face-up.",
+	trigger: "If your Leader's type includes \"CP\", draw 1 card and rest up to 1 of your opponent's Leader or Characters.",
+	effects: { "effects": [{
+		"trigger": "onPlay",
+		"actions": [{
+			"action": "draw",
+			"player": "self",
+			"amount": 1
+		}, {
+			"action": "addToLife",
+			"target": {
+				"player": "self",
+				"zones": ["hand"],
+				"count": {
+					"amount": 1,
+					"upTo": true
+				},
+				"filters": [{
+					"filter": "trait",
+					"value": "CP",
+					"match": "includes"
+				}]
+			},
+			"position": "choice",
+			"faceUp": true
+		}]
+	}, {
+		"trigger": "trigger",
+		"conditions": [{
+			"condition": "leaderTrait",
+			"trait": "CP",
+			"match": "includes"
+		}],
+		"actions": [{
+			"action": "draw",
+			"player": "self",
+			"amount": 1
+		}, {
+			"action": "rest",
+			"target": {
+				"player": "opponent",
+				"zones": ["leader", "character"],
+				"count": {
+					"amount": 1,
+					"upTo": true
+				}
+			}
+		}]
+	}] },
+	i18n: op18Kalifa100I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/op18-101-kumadori.i18n.ts
+const op18Kumadori101I18n = { en: {
+	name: "Kumadori",
+	effect: "[On K.O.] Add up to 1 card with a type including \"CP\" from your hand to the top or bottom of your Life cards face-up.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-101_iqDnoTQ.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/op18-101-kumadori.ts
+const op18Kumadori101 = {
+	id: "OP18-101",
+	canonicalId: "OP18-101",
+	slug: "kumadori/op18-101",
+	name: "Kumadori",
+	printings: [{
+		id: "OP18-101",
+		artId: "OP18-101",
+		setCode: "OP18",
+		collectorNumber: "101",
+		rarity: "UC",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-101_iqDnoTQ.jpg"
+	}],
+	cardType: "character",
+	color: ["yellow"],
+	rarity: "UC",
+	setId: "OP18",
+	cost: 4,
+	power: 6e3,
+	traits: ["CP9"],
+	attribute: "strike",
+	effect: "[On K.O.] Add up to 1 card with a type including \"CP\" from your hand to the top or bottom of your Life cards face-up.",
+	trigger: "If your Leader's type includes \"CP\", K.O. or rest up to 1 of your opponent's Characters with a cost of 6 or less.",
+	effects: { "effects": [{
+		"trigger": "onKo",
+		"actions": [{
+			"action": "addToLife",
+			"target": {
+				"player": "self",
+				"zones": ["hand"],
+				"count": {
+					"amount": 1,
+					"upTo": true
+				},
+				"filters": [{
+					"filter": "trait",
+					"value": "CP",
+					"match": "includes"
+				}]
+			},
+			"position": "choice",
+			"faceUp": true
+		}]
+	}, {
+		"trigger": "trigger",
+		"conditions": [{
+			"condition": "leaderTrait",
+			"trait": "CP",
+			"match": "includes"
+		}],
+		"actions": [{
+			"action": "choice",
+			"options": [[{
+				"action": "ko",
+				"target": {
+					"player": "opponent",
+					"zones": ["character"],
+					"count": {
+						"amount": 1,
+						"upTo": true
+					},
+					"filters": [{
+						"filter": "cost",
+						"comparison": "lte",
+						"value": 6
+					}]
+				}
+			}], [{
+				"action": "rest",
+				"target": {
+					"player": "opponent",
+					"zones": ["character"],
+					"count": {
+						"amount": 1,
+						"upTo": true
+					},
+					"filters": [{
+						"filter": "cost",
+						"comparison": "lte",
+						"value": 6
+					}]
+				}
+			}]]
+		}]
+	}] },
+	i18n: op18Kumadori101I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/op18-102-jerry.ts
+const op18Jerry102 = {
+	id: "OP18-102",
+	canonicalId: "OP18-102",
+	slug: "jerry/op18-102",
+	name: "Jerry",
+	printings: [{
+		id: "OP18-102",
+		artId: "OP18-102",
+		setCode: "OP18",
+		collectorNumber: "102",
+		rarity: "C",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-102_4qH8wuE.jpg"
+	}],
+	cardType: "character",
+	color: ["yellow"],
+	rarity: "C",
+	setId: "OP18",
+	cost: 4,
+	power: 6e3,
+	counter: 1e3,
+	traits: ["CP6"],
+	attribute: "strike",
+	effect: "",
+	i18n: { en: {
+		name: "Jerry",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-102_4qH8wuE.jpg"
+	} }
+};
+//#endregion
+//#region ../cards/src/cards/characters/op18-103-jabra.i18n.ts
+const op18Jabra103I18n = { en: {
+	name: "Jabra",
+	effect: "[On K.O.] Add up to 1 card from the top of your deck to the top of your Life cards. Then, trash up to 1 card from the top of your opponent's Life cards.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-103_mDRnyIo.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/op18-103-jabra.ts
+const op18Jabra103 = {
+	id: "OP18-103",
+	canonicalId: "OP18-103",
+	slug: "jabra/op18-103",
+	name: "Jabra",
+	printings: [{
+		id: "OP18-103",
+		artId: "OP18-103",
+		setCode: "OP18",
+		collectorNumber: "103",
+		rarity: "R",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-103_mDRnyIo.jpg"
+	}],
+	cardType: "character",
+	color: ["yellow"],
+	rarity: "R",
+	setId: "OP18",
+	cost: 6,
+	power: 8e3,
+	traits: ["CP9"],
+	attribute: "strike",
+	effect: "[On K.O.] Add up to 1 card from the top of your deck to the top of your Life cards. Then, trash up to 1 card from the top of your opponent's Life cards.",
+	trigger: "If your Leader's type includes \"CP\", draw 1 card and place up to 1 Character with a cost of 8 or less at the bottom of the owner's deck.",
+	effects: { "effects": [{
+		"trigger": "onKo",
+		"actions": [{
+			"action": "addToLife",
+			"target": {
+				"player": "self",
+				"zones": ["deck"],
+				"count": {
+					"amount": 1,
+					"upTo": true
+				}
+			},
+			"position": "top"
+		}, {
+			"action": "removeFromLife",
+			"player": "opponent",
+			"count": {
+				"amount": 1,
+				"upTo": true
+			},
+			"destination": "trash",
+			"position": "top"
+		}]
+	}, {
+		"trigger": "trigger",
+		"conditions": [{
+			"condition": "leaderTrait",
+			"trait": "CP",
+			"match": "includes"
+		}],
+		"actions": [{
+			"action": "draw",
+			"player": "self",
+			"amount": 1
+		}, {
+			"action": "returnToDeck",
+			"target": {
+				"player": "any",
+				"zones": ["character"],
+				"count": {
+					"amount": 1,
+					"upTo": true
+				},
+				"filters": [{
+					"filter": "cost",
+					"comparison": "lte",
+					"value": 8
+				}]
+			},
+			"position": "bottom"
+		}]
+	}] },
+	i18n: op18Jabra103I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/op18-104-strawberry.i18n.ts
+const op18Strawberry104I18n = { en: {
+	name: "Strawberry",
+	effect: "[Banish] (When this card deals damage, the target card is trashed without activating its Trigger.)",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-104_CY7eYgQ.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/op18-104-strawberry.ts
+const op18Strawberry104 = {
+	id: "OP18-104",
+	canonicalId: "OP18-104",
+	slug: "strawberry/op18-104",
+	name: "Strawberry",
+	printings: [{
+		id: "OP18-104",
+		artId: "OP18-104",
+		setCode: "OP18",
+		collectorNumber: "104",
+		rarity: "C",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-104_CY7eYgQ.jpg"
+	}],
+	cardType: "character",
+	color: ["yellow"],
+	rarity: "C",
+	setId: "OP18",
+	cost: 7,
+	power: 7e3,
+	counter: 2e3,
+	traits: ["Vice Admiral", "Navy"],
+	attribute: "slash",
+	effect: "[Banish] (When this card deals damage, the target card is trashed without activating its Trigger.)",
+	effects: { "keywords": ["banish"] },
+	i18n: op18Strawberry104I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/op18-105-spandam.i18n.ts
+const op18Spandam105I18n = { en: {
+	name: "Spandam",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-105_rQvS09h.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/op18-105-spandam.ts
+const op18Spandam105 = {
+	id: "OP18-105",
+	canonicalId: "OP18-105",
+	slug: "spandam/op18-105",
+	name: "Spandam",
+	printings: [{
+		id: "OP18-105",
+		artId: "OP18-105",
+		setCode: "OP18",
+		collectorNumber: "105",
+		rarity: "R",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-105_rQvS09h.jpg",
+		label: "Spandam (105)"
+	}],
+	cardType: "character",
+	color: ["yellow"],
+	rarity: "R",
+	setId: "OP18",
+	cost: 1,
+	power: 1e3,
+	counter: 2e3,
+	traits: ["CP9"],
+	attribute: "slash",
+	effect: "",
+	trigger: "If your Leader's type includes \"CP\", reveal up to 1 card with a type including \"CP\" other than [Spandam] from your hand. Activate the [Trigger] effect of the revealed card.",
+	effects: { "effects": [{
+		"trigger": "trigger",
+		"conditions": [{
+			"condition": "leaderTrait",
+			"trait": "CP",
+			"match": "includes"
+		}],
+		"actions": [{
+			"action": "revealFromHand",
+			"player": "self",
+			"amount": 1,
+			"upTo": true,
+			"filters": [{
+				"filter": "trait",
+				"value": "CP",
+				"match": "includes"
+			}, {
+				"filter": "excludeName",
+				"value": "Spandam"
+			}],
+			"thenActions": [{
+				"action": "activateEffect",
+				"effectTrigger": "trigger",
+				"previousActionTargets": true
+			}]
+		}]
+	}] },
+	i18n: op18Spandam105I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/op18-106-doberman.i18n.ts
+const op18Doberman106I18n = { en: {
+	name: "Doberman",
+	effect: "[Double Attack] (This card deals 2 damage.)",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-106_Mmkmzwe.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/op18-106-doberman.ts
+const op18Doberman106 = {
+	id: "OP18-106",
+	canonicalId: "OP18-106",
+	slug: "doberman/op18-106",
+	name: "Doberman",
+	printings: [{
+		id: "OP18-106",
+		artId: "OP18-106",
+		setCode: "OP18",
+		collectorNumber: "106",
+		rarity: "C",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-106_Mmkmzwe.jpg"
+	}],
+	cardType: "character",
+	color: ["yellow"],
+	rarity: "C",
+	setId: "OP18",
+	cost: 7,
+	power: 7e3,
+	counter: 2e3,
+	traits: ["Vice Admiral", "Navy"],
+	attribute: "slash",
+	effect: "[Double Attack] (This card deals 2 damage.)",
+	effects: { "keywords": ["doubleAttack"] },
+	i18n: op18Doberman106I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/op18-107-nero.i18n.ts
+const op18Nero107I18n = { en: {
+	name: "Nero",
+	effect: "[Blocker]",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-107_tFv2z0I.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/op18-107-nero.ts
+const op18Nero107 = {
+	id: "OP18-107",
+	canonicalId: "OP18-107",
+	slug: "nero/op18-107",
+	name: "Nero",
+	printings: [{
+		id: "OP18-107",
+		artId: "OP18-107",
+		setCode: "OP18",
+		collectorNumber: "107",
+		rarity: "UC",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-107_tFv2z0I.jpg"
+	}],
+	cardType: "character",
+	color: ["yellow"],
+	rarity: "UC",
+	setId: "OP18",
+	cost: 4,
+	power: 4e3,
+	counter: 1e3,
+	traits: ["CP9"],
+	attribute: "ranged",
+	effect: "[Blocker]",
+	trigger: "If your Leader's type includes \"CP\", place up to 1 Character with a cost of 5 or less at the bottom of the owner's deck.",
+	effects: {
+		"keywords": ["blocker"],
+		"effects": [{
+			"trigger": "trigger",
+			"conditions": [{
+				"condition": "leaderTrait",
+				"trait": "CP",
+				"match": "includes"
+			}],
+			"actions": [{
+				"action": "returnToDeck",
+				"target": {
+					"player": "any",
+					"zones": ["character"],
+					"count": {
+						"amount": 1,
+						"upTo": true
+					},
+					"filters": [{
+						"filter": "cost",
+						"comparison": "lte",
+						"value": 5
+					}]
+				},
+				"position": "bottom"
+			}]
+		}]
+	},
+	i18n: op18Nero107I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/op18-108-funkfreed.i18n.ts
+const op18Funkfreed108I18n = { en: {
+	name: "Funkfreed",
+	effect: "[On Play] You may trash 1 card with a type including \"CP\" from your hand: Draw 2 cards.\n[Activate: Main] You may rest this Character: Up to 1 of your [Spandam] gains +1000 power during this turn.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-108_vGC3bSL.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/op18-108-funkfreed.ts
+const op18Funkfreed108 = {
+	id: "OP18-108",
+	canonicalId: "OP18-108",
+	slug: "funkfreed/op18-108",
+	name: "Funkfreed",
+	printings: [{
+		id: "OP18-108",
+		artId: "OP18-108",
+		setCode: "OP18",
+		collectorNumber: "108",
+		rarity: "UC",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-108_vGC3bSL.jpg"
+	}],
+	cardType: "character",
+	color: ["yellow"],
+	rarity: "UC",
+	setId: "OP18",
+	cost: 1,
+	power: 0,
+	counter: 1e3,
+	traits: ["CP9"],
+	attribute: "slash",
+	effect: "[On Play] You may trash 1 card with a type including \"CP\" from your hand: Draw 2 cards.\n[Activate: Main] You may rest this Character: Up to 1 of your [Spandam] gains +1000 power during this turn.",
+	effects: { "effects": [{
+		"trigger": "onPlay",
+		"costs": [{
+			"cost": "trashFromHand",
+			"amount": 1,
+			"filters": [{
+				"filter": "trait",
+				"value": "CP",
+				"match": "includes"
+			}]
+		}],
+		"actions": [{
+			"action": "draw",
+			"player": "self",
+			"amount": 2
+		}],
+		"optional": true
+	}, {
+		"trigger": "activateMain",
+		"costs": [{ "cost": "restThisCard" }],
+		"actions": [{
+			"action": "modifyPower",
+			"target": {
+				"player": "self",
+				"zones": ["leader", "character"],
+				"count": {
+					"amount": 1,
+					"upTo": true
+				},
+				"filters": [{
+					"filter": "name",
+					"value": "Spandam"
+				}]
+			},
+			"value": 1e3,
+			"duration": "thisTurn"
+		}],
+		"optional": true
+	}] },
+	i18n: op18Funkfreed108I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/op18-109-fukurou.i18n.ts
+const op18Fukurou109I18n = { en: {
+	name: "Fukurou",
+	effect: "[Blocker]",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-109_XFcLm8S.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/op18-109-fukurou.ts
+const op18Fukurou109 = {
+	id: "OP18-109",
+	canonicalId: "OP18-109",
+	slug: "fukurou/op18-109",
+	name: "Fukurou",
+	printings: [{
+		id: "OP18-109",
+		artId: "OP18-109",
+		setCode: "OP18",
+		collectorNumber: "109",
+		rarity: "UC",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-109_XFcLm8S.jpg"
+	}],
+	cardType: "character",
+	color: ["yellow"],
+	rarity: "UC",
+	setId: "OP18",
+	cost: 5,
+	power: 4e3,
+	counter: 2e3,
+	traits: ["CP9"],
+	attribute: "strike",
+	effect: "[Blocker]",
+	trigger: "If your Leader's type includes \"CP\", K.O. or rest up to 1 of your opponent's Characters with a cost of 6 or less.",
+	effects: {
+		"keywords": ["blocker"],
+		"effects": [{
+			"trigger": "trigger",
+			"conditions": [{
+				"condition": "leaderTrait",
+				"trait": "CP",
+				"match": "includes"
+			}],
+			"actions": [{
+				"action": "choice",
+				"options": [[{
+					"action": "ko",
+					"target": {
+						"player": "opponent",
+						"zones": ["character"],
+						"count": {
+							"amount": 1,
+							"upTo": true
+						},
+						"filters": [{
+							"filter": "cost",
+							"comparison": "lte",
+							"value": 6
+						}]
+					}
+				}], [{
+					"action": "rest",
+					"target": {
+						"player": "opponent",
+						"zones": ["character"],
+						"count": {
+							"amount": 1,
+							"upTo": true
+						},
+						"filters": [{
+							"filter": "cost",
+							"comparison": "lte",
+							"value": 6
+						}]
+					}
+				}]]
+			}]
+		}]
+	},
+	i18n: op18Fukurou109I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/op18-110-blueno.i18n.ts
+const op18Blueno110I18n = { en: {
+	name: "Blueno",
+	effect: "[On Play] Look at 4 cards from the top of your deck; reveal up to 1 card with a type including \"CP\" other than [Blueno] and add it to your hand. Then, place the rest at the bottom of your deck in any order.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-110_clPM8Pj.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/op18-110-blueno.ts
+const op18Blueno110 = {
+	id: "OP18-110",
+	canonicalId: "OP18-110",
+	slug: "blueno/op18-110",
+	name: "Blueno",
+	printings: [{
+		id: "OP18-110",
+		artId: "OP18-110",
+		setCode: "OP18",
+		collectorNumber: "110",
+		rarity: "R",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-110_clPM8Pj.jpg"
+	}],
+	cardType: "character",
+	color: ["yellow"],
+	rarity: "R",
+	setId: "OP18",
+	cost: 1,
+	power: 2e3,
+	counter: 1e3,
+	traits: ["CP9"],
+	attribute: "strike",
+	effect: "[On Play] Look at 4 cards from the top of your deck; reveal up to 1 card with a type including \"CP\" other than [Blueno] and add it to your hand. Then, place the rest at the bottom of your deck in any order.",
+	trigger: "Draw 1 card and K.O. up to 1 of your opponent's Characters with a cost of 2 or less.",
+	effects: { "effects": [{
+		"trigger": "onPlay",
+		"actions": [{
+			"action": "search",
+			"lookCount": 4,
+			"source": {
+				"player": "self",
+				"zone": "deck"
+			},
+			"revealCount": {
+				"amount": 1,
+				"upTo": true
+			},
+			"revealDestination": "hand",
+			"remainderPosition": "bottom",
+			"revealFilters": [{
+				"filter": "trait",
+				"value": "CP",
+				"match": "includes"
+			}, {
+				"filter": "excludeName",
+				"value": "Blueno"
+			}]
+		}]
+	}, {
+		"trigger": "trigger",
+		"actions": [{
+			"action": "draw",
+			"player": "self",
+			"amount": 1
+		}, {
+			"action": "ko",
+			"target": {
+				"player": "opponent",
+				"zones": ["character"],
+				"count": {
+					"amount": 1,
+					"upTo": true
+				},
+				"filters": [{
+					"filter": "cost",
+					"comparison": "lte",
+					"value": 2
+				}]
+			}
+		}]
+	}] },
+	i18n: op18Blueno110I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/op18-111-momonga.i18n.ts
+const op18Momonga111I18n = { en: {
+	name: "Momonga",
+	effect: "[Rush] (This card can attack on the turn in which it is played.)",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-111_m5DGggF.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/op18-111-momonga.ts
+const op18Momonga111 = {
+	id: "OP18-111",
+	canonicalId: "OP18-111",
+	slug: "momonga/op18-111",
+	name: "Momonga",
+	printings: [{
+		id: "OP18-111",
+		artId: "OP18-111",
+		setCode: "OP18",
+		collectorNumber: "111",
+		rarity: "C",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-111_m5DGggF.jpg"
+	}],
+	cardType: "character",
+	color: ["yellow"],
+	rarity: "C",
+	setId: "OP18",
+	cost: 7,
+	power: 7e3,
+	counter: 2e3,
+	traits: ["Vice Admiral", "Navy"],
+	attribute: "slash",
+	effect: "[Rush] (This card can attack on the turn in which it is played.)",
+	effects: { "keywords": ["rush"] },
+	i18n: op18Momonga111I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/op18-112-yamakaji.i18n.ts
+const op18Yamakaji112I18n = { en: {
+	name: "Yamakaji",
+	effect: "[Blocker] (After your opponent declares an attack, you may rest this card to make it the new target of the attack.)",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-112_CmfA3gT.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/op18-112-yamakaji.ts
+const op18Yamakaji112 = {
+	id: "OP18-112",
+	canonicalId: "OP18-112",
+	slug: "yamakaji/op18-112",
+	name: "Yamakaji",
+	printings: [{
+		id: "OP18-112",
+		artId: "OP18-112",
+		setCode: "OP18",
+		collectorNumber: "112",
+		rarity: "C",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-112_CmfA3gT.jpg"
+	}],
+	cardType: "character",
+	color: ["yellow"],
+	rarity: "C",
+	setId: "OP18",
+	cost: 7,
+	power: 7e3,
+	counter: 2e3,
+	traits: ["Vice Admiral", "Navy"],
+	attribute: "slash",
+	effect: "[Blocker] (After your opponent declares an attack, you may rest this card to make it the new target of the attack.)",
+	effects: { "keywords": ["blocker"] },
+	i18n: op18Yamakaji112I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/op18-113-rob-lucci.i18n.ts
+const op18RobLucci113I18n = { en: {
+	name: "Rob Lucci",
+	effect: "[On Play]/[On K.O.] Trash up to 1 card from the top of your opponent's Life cards.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-113_HQYBjbm.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/op18-113-rob-lucci.ts
+const op18RobLucci113 = {
+	id: "OP18-113",
+	canonicalId: "OP18-113",
+	slug: "rob-lucci/op18-113",
+	name: "Rob Lucci",
+	printings: [{
+		id: "OP18-113",
+		artId: "OP18-113",
+		setCode: "OP18",
+		collectorNumber: "113",
+		rarity: "SR",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-113_HQYBjbm.jpg"
+	}, {
+		id: "OP18-113_p1",
+		artId: "OP18-113_p1",
+		setCode: "OP18",
+		collectorNumber: "113",
+		rarity: "SR",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-113_p1_8xN3Oy2.jpg",
+		label: "Rob Lucci (Alternate Art)"
+	}],
+	cardType: "character",
+	color: ["yellow"],
+	rarity: "SR",
+	setId: "OP18",
+	cost: 8,
+	power: 1e4,
+	traits: ["CP9"],
+	attribute: "strike",
+	effect: "[On Play]/[On K.O.] Trash up to 1 card from the top of your opponent's Life cards.",
+	trigger: "If your Leader's type includes \"CP\", draw 1 card and place up to 1 Character with a cost of 8 or less at the bottom of the owner's deck.",
+	effects: { "effects": [
+		{
+			"trigger": "onPlay",
+			"actions": [{
+				"action": "removeFromLife",
+				"player": "opponent",
+				"count": {
+					"amount": 1,
+					"upTo": true
+				},
+				"destination": "trash",
+				"position": "top"
+			}]
+		},
+		{
+			"trigger": "onKo",
+			"actions": [{
+				"action": "removeFromLife",
+				"player": "opponent",
+				"count": {
+					"amount": 1,
+					"upTo": true
+				},
+				"destination": "trash",
+				"position": "top"
+			}]
+		},
+		{
+			"trigger": "trigger",
+			"conditions": [{
+				"condition": "leaderTrait",
+				"trait": "CP",
+				"match": "includes"
+			}],
+			"actions": [{
+				"action": "draw",
+				"player": "self",
+				"amount": 1
+			}, {
+				"action": "returnToDeck",
+				"target": {
+					"player": "any",
+					"zones": ["character"],
+					"count": {
+						"amount": 1,
+						"upTo": true
+					},
+					"filters": [{
+						"filter": "cost",
+						"comparison": "lte",
+						"value": 8
+					}]
+				},
+				"position": "bottom"
+			}]
+		}
+	] },
+	i18n: op18RobLucci113I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/op18-114-wanze.i18n.ts
+const op18Wanze114I18n = { en: {
+	name: "Wanze",
+	effect: "[On Play] Look at all of your Life cards and place them back in your Life area in any order.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-114_2cJIdfU.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/op18-114-wanze.ts
+const op18Wanze114 = {
+	id: "OP18-114",
+	canonicalId: "OP18-114",
+	slug: "wanze/op18-114",
+	name: "Wanze",
+	printings: [{
+		id: "OP18-114",
+		artId: "OP18-114",
+		setCode: "OP18",
+		collectorNumber: "114",
+		rarity: "C",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-114_2cJIdfU.jpg"
+	}],
+	cardType: "character",
+	color: ["yellow"],
+	rarity: "C",
+	setId: "OP18",
+	cost: 3,
+	power: 4e3,
+	traits: ["CP7"],
+	attribute: "slash",
+	effect: "[On Play] Look at all of your Life cards and place them back in your Life area in any order.",
+	trigger: "If your Leader's type includes \"CP\", place up to 1 Character with a cost of 5 or less at the bottom of the owner's deck.",
+	effects: { "effects": [{
+		"trigger": "onPlay",
+		"actions": [{
+			"action": "rearrangeLife",
+			"player": "self"
+		}]
+	}, {
+		"trigger": "trigger",
+		"conditions": [{
+			"condition": "leaderTrait",
+			"trait": "CP",
+			"match": "includes"
+		}],
+		"actions": [{
+			"action": "returnToDeck",
+			"target": {
+				"player": "any",
+				"zones": ["character"],
+				"count": {
+					"amount": 1,
+					"upTo": true
+				},
+				"filters": [{
+					"filter": "cost",
+					"comparison": "lte",
+					"value": 5
+				}]
+			},
+			"position": "bottom"
+		}]
+	}] },
+	i18n: op18Wanze114I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/op18-118-monkey-d-luffy.i18n.ts
+const op18MonkeyDLuffy118I18n = { en: {
+	name: "Monkey.D.Luffy",
+	effect: "[On Play] Set up to 3 of your DON!! cards as active. Then, up to 1 of your opponent's Characters cannot be rested until the end of your opponent's next End Phase.\n[End of Your Turn] Set up to 1 of your {Water Seven} type cards as active.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-118_irlgDCC.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/op18-118-monkey-d-luffy.ts
+const op18MonkeyDLuffy118 = {
+	id: "OP18-118",
+	canonicalId: "OP18-118",
+	slug: "monkey-d-luffy/op18-118",
+	name: "Monkey.D.Luffy",
+	printings: [{
+		id: "OP18-118",
+		artId: "OP18-118",
+		setCode: "OP18",
+		collectorNumber: "118",
+		rarity: "SEC",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-118_irlgDCC.jpg",
+		label: "Monkey.D.Luffy (118)"
+	}, {
+		id: "OP18-118_p1",
+		artId: "OP18-118_p1",
+		setCode: "OP18",
+		collectorNumber: "118",
+		rarity: "SEC",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-118_p1_Gnkyr8n.jpg",
+		label: "Monkey.D.Luffy (118) (Alternate Art)"
+	}],
+	cardType: "character",
+	color: ["green"],
+	rarity: "SEC",
+	setId: "OP18",
+	cost: 9,
+	power: 1e4,
+	traits: ["Water Seven", "Straw Hat Crew"],
+	attribute: "strike",
+	effect: "[On Play] Set up to 3 of your DON!! cards as active. Then, up to 1 of your opponent's Characters cannot be rested until the end of your opponent's next End Phase.\n[End of Your Turn] Set up to 1 of your {Water Seven} type cards as active.",
+	effects: { "effects": [{
+		"trigger": "onPlay",
+		"actions": [{
+			"action": "setActive",
+			"target": {
+				"player": "self",
+				"zones": ["costArea"],
+				"count": {
+					"amount": 3,
+					"upTo": true
+				}
+			}
+		}, {
+			"action": "cannotBeRested",
+			"target": {
+				"player": "opponent",
+				"zones": ["character"],
+				"count": {
+					"amount": 1,
+					"upTo": true
+				}
+			},
+			"duration": "untilEndOfOpponentNextEndPhase"
+		}]
+	}, {
+		"trigger": "endOfYourTurn",
+		"actions": [{
+			"action": "setActive",
+			"target": {
+				"player": "self",
+				"zones": [
+					"leader",
+					"character",
+					"stage"
+				],
+				"count": {
+					"amount": 1,
+					"upTo": true
+				},
+				"filters": [{
+					"filter": "trait",
+					"value": "Water Seven",
+					"match": "exact"
+				}]
+			}
+		}]
+	}] },
+	i18n: op18MonkeyDLuffy118I18n
+};
+//#endregion
+//#region ../cards/src/cards/characters/op18-119-saint-shamrock.i18n.ts
+const op18SaintShamrock119I18n = { en: {
+	name: "Saint Shamrock",
+	effect: "[On K.O.] You may trash 1 card from your hand: Play this Character card from your trash.\n[Activate: Main] [Once Per Turn] If this Character was played on this turn, play up to 1 {Holy Knights of God} type Character card with a cost of 6 or less from your trash.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-119_lJ4ddyV.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/characters/op18-119-saint-shamrock.ts
+const op18SaintShamrock119 = {
+	id: "OP18-119",
+	canonicalId: "OP18-119",
+	slug: "saint-shamrock/op18-119",
+	name: "Saint Shamrock",
+	printings: [
+		{
+			id: "OP18-119",
+			artId: "OP18-119",
+			setCode: "OP18",
+			collectorNumber: "119",
+			rarity: "SEC",
+			imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-119_lJ4ddyV.jpg"
+		},
+		{
+			id: "OP18-119_p1",
+			artId: "OP18-119_p1",
+			setCode: "OP18",
+			collectorNumber: "119",
+			rarity: "SEC",
+			imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-119_p1_C4cxibg.jpg",
+			label: "Saint Shamrock (Alternate Art)"
+		},
+		{
+			id: "OP18-119_p2",
+			artId: "OP18-119_p1",
+			setCode: "OP18",
+			collectorNumber: "119",
+			rarity: "SEC",
+			imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-119_p1_CvdPTZ4.jpg",
+			label: "Saint Shamrock (Alternate Art) (Gold)"
+		}
+	],
+	cardType: "character",
+	color: ["black"],
+	rarity: "SEC",
+	setId: "OP18",
+	cost: 8,
+	power: 9e3,
+	traits: ["Celestial Dragons", "Holy Knights of God"],
+	attribute: "slash",
+	effect: "[On K.O.] You may trash 1 card from your hand: Play this Character card from your trash.\n[Activate: Main] [Once Per Turn] If this Character was played on this turn, play up to 1 {Holy Knights of God} type Character card with a cost of 6 or less from your trash.",
+	effects: { "effects": [{
+		"trigger": "onKo",
+		"costs": [{
+			"cost": "trashFromHand",
+			"amount": 1
+		}],
+		"actions": [{
+			"action": "play",
+			"source": {
+				"player": "self",
+				"zone": "trash"
+			},
+			"count": { "amount": 1 },
+			"self": true
+		}],
+		"optional": true
+	}, {
+		"trigger": "activateMain",
+		"conditions": [{ "condition": "playedThisTurn" }],
+		"actions": [{
+			"action": "play",
+			"source": {
+				"player": "self",
+				"zone": "trash"
+			},
+			"count": {
+				"amount": 1,
+				"upTo": true
+			},
+			"filters": [
+				{
+					"filter": "cardCategory",
+					"value": "character"
+				},
+				{
+					"filter": "trait",
+					"value": "Holy Knights of God",
+					"match": "exact"
+				},
+				{
+					"filter": "cost",
+					"comparison": "lte",
+					"value": 6
+				}
+			]
+		}],
+		"oncePerTurn": true
+	}] },
+	i18n: op18SaintShamrock119I18n
+};
+//#endregion
 //#region ../cards/src/cards/don/don-001-don.ts
 const don001 = {
 	id: "DON-001",
@@ -162419,6 +172007,2071 @@ const pTheWorldSContinuation059 = {
 	} }
 };
 //#endregion
+//#region ../cards/src/cards/events/eb05-008-luffy-now-s-your-chance.i18n.ts
+const eb05LuffyNowSYourChance008I18n = { en: {
+	name: "Luffy, Now's Your Chance",
+	effect: "[Main] You may give 1 active DON!! card to 1 of your Leader and reveal 2 red Event cards from your hand: Give up to 1 of your opponent's rested Characters -7000 power during this turn.[Counter] If you have no Characters with a cost of 5 or more, up to 1 of your Leader or up to 1 of your Characters gains +4000 power during this battle.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-008_5pTS2vy.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/events/eb05-008-luffy-now-s-your-chance.ts
+const eb05LuffyNowSYourChance008 = {
+	id: "EB05-008",
+	canonicalId: "EB05-008",
+	slug: "luffy-now-s-your-chance/eb05-008",
+	name: "Luffy, Now's Your Chance",
+	printings: [{
+		id: "EB05-008",
+		artId: "EB05-008",
+		setCode: "EB05",
+		collectorNumber: "008",
+		rarity: "C",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-008_5pTS2vy.jpg"
+	}],
+	cardType: "event",
+	color: ["red"],
+	rarity: "C",
+	setId: "EB05",
+	cost: 1,
+	traits: ["The Seven Warlords of the Sea", "Kuja Pirates"],
+	effect: "[Main] You may give 1 active DON!! card to 1 of your Leader and reveal 2 red Event cards from your hand: Give up to 1 of your opponent's rested Characters −7000 power during this turn.\n[Counter] If you have no Characters with a cost of 5 or more, up to 1 of your Leader or up to 1 of your Characters gains +4000 power during this battle.",
+	effects: { "effects": [{
+		"trigger": "main",
+		"costs": [{
+			"cost": "giveDon",
+			"amount": 1,
+			"recipientZones": ["leader"]
+		}, {
+			"cost": "revealFromHand",
+			"amount": 2,
+			"filters": [{
+				"filter": "cardCategory",
+				"value": "event"
+			}, {
+				"filter": "color",
+				"value": "red"
+			}]
+		}],
+		"actions": [{
+			"action": "modifyPower",
+			"target": {
+				"player": "opponent",
+				"zones": ["character"],
+				"count": {
+					"amount": 1,
+					"upTo": true
+				},
+				"filters": [{
+					"filter": "state",
+					"value": "rested"
+				}]
+			},
+			"value": -7e3,
+			"duration": "thisTurn"
+		}],
+		"optional": true
+	}, {
+		"trigger": "counter",
+		"conditions": [{
+			"condition": "notHasCard",
+			"player": "self",
+			"zone": "character",
+			"filters": [{
+				"filter": "cost",
+				"comparison": "gte",
+				"value": 5
+			}]
+		}],
+		"actions": [{
+			"action": "modifyPower",
+			"target": {
+				"player": "self",
+				"zones": ["leader", "character"],
+				"count": {
+					"amount": 1,
+					"upTo": true
+				}
+			},
+			"value": 4e3,
+			"duration": "thisBattle"
+		}]
+	}] },
+	i18n: eb05LuffyNowSYourChance008I18n
+};
+//#endregion
+//#region ../cards/src/cards/events/eb05-009-fight-and-die-with-me.i18n.ts
+const eb05FightAndDieWithMe009I18n = { en: {
+	name: "Fight and Die with Me!!!",
+	effect: "[Main] All of your Characters with 4000 base power or less gain +1000 power until the end of your opponent's next End Phase.[Counter] Your Leader gains +3000 power during this battle.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-009_QgB6Gom.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/events/eb05-009-fight-and-die-with-me.ts
+const eb05FightAndDieWithMe009 = {
+	id: "EB05-009",
+	canonicalId: "EB05-009",
+	slug: "fight-and-die-with-me/eb05-009",
+	name: "Fight and Die with Me!!!",
+	printings: [{
+		id: "EB05-009",
+		artId: "EB05-009",
+		setCode: "EB05",
+		collectorNumber: "009",
+		rarity: "R",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-009_QgB6Gom.jpg"
+	}],
+	cardType: "event",
+	color: ["red"],
+	rarity: "R",
+	setId: "EB05",
+	cost: 1,
+	traits: ["East Blue", "Straw Hat Crew"],
+	effect: "[Main] All of your Characters with 4000 base power or less gain +1000 power until the end of your opponent's next End Phase.\n[Counter] Your Leader gains +3000 power during this battle.",
+	effects: { "effects": [{
+		"trigger": "main",
+		"actions": [{
+			"action": "modifyPower",
+			"target": {
+				"player": "self",
+				"zones": ["character"],
+				"count": { "amount": "all" },
+				"filters": [{
+					"filter": "basePower",
+					"comparison": "lte",
+					"value": 4e3
+				}]
+			},
+			"value": 1e3,
+			"duration": "untilEndOfOpponentNextEndPhase"
+		}]
+	}, {
+		"trigger": "counter",
+		"actions": [{
+			"action": "modifyPower",
+			"target": {
+				"player": "self",
+				"zones": ["leader"],
+				"count": { "amount": 1 }
+			},
+			"value": 3e3,
+			"duration": "thisBattle"
+		}]
+	}] },
+	i18n: eb05FightAndDieWithMe009I18n
+};
+//#endregion
+//#region ../cards/src/cards/events/eb05-019-i-choose-to-open-this-country-to-the-world-i-want-to-fight-on-your-side.i18n.ts
+const eb05IChooseToOpenThisCountryToTheWorldIWantToFightOnYourSide019I18n = { en: {
+	name: "I Choose to Open This Country to the World!! I Want to Fight on Your Side!!!",
+	effect: "[Counter] You may rest 1 of your cards: Up to 1 of your {Land of Wano} type Leader or Characters gains +4000 power during this battle.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-019_SMyPF0A.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/events/eb05-019-i-choose-to-open-this-country-to-the-world-i-want-to-fight-on-your-side.ts
+const eb05IChooseToOpenThisCountryToTheWorldIWantToFightOnYourSide019 = {
+	id: "EB05-019",
+	canonicalId: "EB05-019",
+	slug: "i-choose-to-open-this-country-to-the-world-i-want-to-fight-on-your-side/eb05-019",
+	name: "I Choose to Open This Country to the World!! I Want to Fight on Your Side!!!",
+	printings: [{
+		id: "EB05-019",
+		artId: "EB05-019",
+		setCode: "EB05",
+		collectorNumber: "019",
+		rarity: "C",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-019_SMyPF0A.jpg"
+	}],
+	cardType: "event",
+	color: ["green"],
+	rarity: "C",
+	setId: "EB05",
+	cost: 1,
+	traits: ["Land of Wano"],
+	effect: "[Counter] You may rest 1 of your cards: Up to 1 of your {Land of Wano} type Leader or Characters gains +4000 power during this battle.",
+	trigger: "If your opponent has 3 or less Life cards, play up to 1 {Land of Wano} type Character card with 6000 power or less from your hand.",
+	effects: { "effects": [{
+		"trigger": "counter",
+		"costs": [{
+			"cost": "restCards",
+			"amount": 1
+		}],
+		"actions": [{
+			"action": "modifyPower",
+			"target": {
+				"player": "self",
+				"zones": ["leader", "character"],
+				"count": {
+					"amount": 1,
+					"upTo": true
+				},
+				"filters": [{
+					"filter": "trait",
+					"value": "Land of Wano",
+					"match": "exact"
+				}]
+			},
+			"value": 4e3,
+			"duration": "thisBattle"
+		}],
+		"optional": true
+	}, {
+		"trigger": "trigger",
+		"conditions": [{
+			"condition": "lifeCount",
+			"player": "opponent",
+			"comparison": "lte",
+			"value": 3
+		}],
+		"actions": [{
+			"action": "play",
+			"source": {
+				"player": "self",
+				"zone": "hand"
+			},
+			"count": {
+				"amount": 1,
+				"upTo": true
+			},
+			"filters": [
+				{
+					"filter": "cardCategory",
+					"value": "character"
+				},
+				{
+					"filter": "trait",
+					"value": "Land of Wano",
+					"match": "exact"
+				},
+				{
+					"filter": "power",
+					"comparison": "lte",
+					"value": 6e3
+				}
+			]
+		}]
+	}] },
+	i18n: eb05IChooseToOpenThisCountryToTheWorldIWantToFightOnYourSide019I18n
+};
+//#endregion
+//#region ../cards/src/cards/events/eb05-020-my-name-is-shirahoshi.i18n.ts
+const eb05MyNameIsShirahoshi020I18n = { en: {
+	name: "My name is Shirahoshi!!",
+	effect: "[Main] You may rest your Leader [Shirahoshi]: Draw 2 cards.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-020_cc70RKW.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/events/eb05-020-my-name-is-shirahoshi.ts
+const eb05MyNameIsShirahoshi020 = {
+	id: "EB05-020",
+	canonicalId: "EB05-020",
+	slug: "my-name-is-shirahoshi/eb05-020",
+	name: "My name is Shirahoshi!!",
+	printings: [{
+		id: "EB05-020",
+		artId: "EB05-020",
+		setCode: "EB05",
+		collectorNumber: "020",
+		rarity: "R",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-020_cc70RKW.jpg"
+	}],
+	cardType: "event",
+	color: ["green"],
+	rarity: "R",
+	setId: "EB05",
+	cost: 1,
+	traits: ["Merfolk", "Fish-Man Island"],
+	effect: "[Main] You may rest your Leader [Shirahoshi]: Draw 2 cards.",
+	effects: { "effects": [{
+		"trigger": "main",
+		"costs": [{
+			"cost": "restCards",
+			"amount": 1,
+			"filters": [{
+				"filter": "cardCategory",
+				"value": "leader"
+			}, {
+				"filter": "name",
+				"value": "Shirahoshi"
+			}]
+		}],
+		"actions": [{
+			"action": "draw",
+			"player": "self",
+			"amount": 2
+		}],
+		"optional": true
+	}] },
+	i18n: eb05MyNameIsShirahoshi020I18n
+};
+//#endregion
+//#region ../cards/src/cards/events/eb05-029-kimono-sleeve-cage.i18n.ts
+const eb05KimonoSleeveCage029I18n = { en: {
+	name: "Kimono Sleeve Cage",
+	effect: "[Main] You may trash 1 card from your hand: Negate the effect of up to 1 of your opponent's Characters with a cost of 6 or less during this turn, and return it to the owner's hand.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-029_Yv6QQzx.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/events/eb05-029-kimono-sleeve-cage.ts
+const eb05KimonoSleeveCage029 = {
+	id: "EB05-029",
+	canonicalId: "EB05-029",
+	slug: "kimono-sleeve-cage/eb05-029",
+	name: "Kimono Sleeve Cage",
+	printings: [{
+		id: "EB05-029",
+		artId: "EB05-029",
+		setCode: "EB05",
+		collectorNumber: "029",
+		rarity: "C",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-029_Yv6QQzx.jpg"
+	}],
+	cardType: "event",
+	color: ["blue"],
+	rarity: "C",
+	setId: "EB05",
+	cost: 5,
+	traits: ["Navy"],
+	effect: "[Main] You may trash 1 card from your hand: Negate the effect of up to 1 of your opponent's Characters with a cost of 6 or less during this turn, and return it to the owner's hand.",
+	trigger: "Draw 2 cards and trash 1 card from your hand.",
+	effects: { "effects": [{
+		"trigger": "main",
+		"costs": [{
+			"cost": "trashFromHand",
+			"amount": 1
+		}],
+		"actions": [{
+			"action": "returnToHand",
+			"target": {
+				"player": "opponent",
+				"zones": ["character"],
+				"count": {
+					"amount": 1,
+					"upTo": true
+				},
+				"filters": [{
+					"filter": "cost",
+					"comparison": "lte",
+					"value": 6
+				}]
+			}
+		}],
+		"optional": true
+	}, {
+		"trigger": "trigger",
+		"actions": [{
+			"action": "draw",
+			"player": "self",
+			"amount": 2
+		}, {
+			"action": "trashFromHand",
+			"player": "self",
+			"amount": 1
+		}]
+	}] },
+	i18n: eb05KimonoSleeveCage029I18n
+};
+//#endregion
+//#region ../cards/src/cards/events/eb05-030-take-care-everybody.i18n.ts
+const eb05TakeCareEverybody030I18n = { en: {
+	name: "Take Care, Everybody.",
+	effect: "[Main] If your Leader is [Nami], return up to 1 Character with a cost of 5 or less to the owner's hand. [Counter] Draw 1 card, and up to 1 of your Leader or Characters gains +1000 power during this turn.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-030_eHH3q4o.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/events/eb05-030-take-care-everybody.ts
+const eb05TakeCareEverybody030 = {
+	id: "EB05-030",
+	canonicalId: "EB05-030",
+	slug: "take-care-everybody/eb05-030",
+	name: "Take Care, Everybody. ♡",
+	printings: [{
+		id: "EB05-030",
+		artId: "EB05-030",
+		setCode: "EB05",
+		collectorNumber: "030",
+		rarity: "R",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-030_eHH3q4o.jpg"
+	}],
+	cardType: "event",
+	color: ["blue"],
+	rarity: "R",
+	setId: "EB05",
+	cost: 2,
+	traits: ["East Blue", "Straw Hat Crew"],
+	effect: "[Main] If your Leader is [Nami], return up to 1 Character with a cost of 5 or less to the owner's hand.\n[Counter] Draw 1 card, and up to 1 of your Leader or Characters gains +1000 power during this turn.",
+	effects: { "effects": [{
+		"trigger": "main",
+		"conditions": [{
+			"condition": "leaderName",
+			"name": "Nami"
+		}],
+		"actions": [{
+			"action": "returnToHand",
+			"target": {
+				"player": "any",
+				"zones": ["character"],
+				"count": {
+					"amount": 1,
+					"upTo": true
+				},
+				"filters": [{
+					"filter": "cost",
+					"comparison": "lte",
+					"value": 5
+				}]
+			}
+		}]
+	}, {
+		"trigger": "counter",
+		"actions": [{
+			"action": "draw",
+			"player": "self",
+			"amount": 1
+		}, {
+			"action": "modifyPower",
+			"target": {
+				"player": "self",
+				"zones": ["leader", "character"],
+				"count": {
+					"amount": 1,
+					"upTo": true
+				}
+			},
+			"value": 1e3,
+			"duration": "thisTurn"
+		}]
+	}] },
+	i18n: eb05TakeCareEverybody030I18n
+};
+//#endregion
+//#region ../cards/src/cards/events/eb05-039-pink-hornet.i18n.ts
+const eb05PinkHornet039I18n = { en: {
+	name: "Pink Hornet",
+	effect: "[Main] DON!! 1: If your Leader has the {The Vinsmoke Family} type, give up to 1 of your opponent's Characters 4000 power during this turn.[Counter] DON!! 1: Your Leader gains +4000 power during this battle.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-039_03FihP5.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/events/eb05-039-pink-hornet.ts
+const eb05PinkHornet039 = {
+	id: "EB05-039",
+	canonicalId: "EB05-039",
+	slug: "pink-hornet/eb05-039",
+	name: "Pink Hornet",
+	printings: [{
+		id: "EB05-039",
+		artId: "EB05-039",
+		setCode: "EB05",
+		collectorNumber: "039",
+		rarity: "C",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-039_03FihP5.jpg"
+	}],
+	cardType: "event",
+	color: ["purple"],
+	rarity: "C",
+	setId: "EB05",
+	cost: 1,
+	traits: ["The Vinsmoke Family", "GERMA 66"],
+	effect: "[Main] DON!! −1: If your Leader has the {The Vinsmoke Family} type, give up to 1 of your opponent's Characters −4000 power during this turn.\n[Counter] DON!! −1: Your Leader gains +4000 power during this battle.",
+	effects: { "effects": [{
+		"trigger": "main",
+		"costs": [{
+			"cost": "returnDon",
+			"amount": 1
+		}],
+		"actions": [{
+			"action": "modifyPower",
+			"target": {
+				"player": "opponent",
+				"zones": ["character"],
+				"count": {
+					"amount": 1,
+					"upTo": true
+				}
+			},
+			"value": -4e3,
+			"duration": "thisTurn",
+			"condition": {
+				"condition": "leaderTrait",
+				"trait": "The Vinsmoke Family",
+				"match": "exact"
+			}
+		}],
+		"optional": true
+	}, {
+		"trigger": "counter",
+		"costs": [{
+			"cost": "returnDon",
+			"amount": 1
+		}],
+		"actions": [{
+			"action": "modifyPower",
+			"target": {
+				"player": "self",
+				"zones": ["leader"],
+				"count": { "amount": 1 }
+			},
+			"value": 4e3,
+			"duration": "thisBattle"
+		}],
+		"optional": true
+	}] },
+	i18n: eb05PinkHornet039I18n
+};
+//#endregion
+//#region ../cards/src/cards/events/eb05-040-you-need-me-don-t-you.i18n.ts
+const eb05YouNeedMeDonTYou040I18n = { en: {
+	name: "You Need Me, Don't You?!!",
+	effect: "[Main] You may return 1 of your active DON!! cards to your DON!! deck: If your Leader has the {Donquixote Pirates} type, draw 3 cards and trash 1 card from your hand.\n[Counter] Your Leader gains +2000 power during this battle.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-040_Uov0W2a.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/events/eb05-040-you-need-me-don-t-you.ts
+const eb05YouNeedMeDonTYou040 = {
+	id: "EB05-040",
+	canonicalId: "EB05-040",
+	slug: "you-need-me-don-t-you/eb05-040",
+	name: "You Need Me, Don't You?!!♡",
+	printings: [{
+		id: "EB05-040",
+		artId: "EB05-040",
+		setCode: "EB05",
+		collectorNumber: "040",
+		rarity: "R",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-040_Uov0W2a.jpg"
+	}],
+	cardType: "event",
+	color: ["purple"],
+	rarity: "R",
+	setId: "EB05",
+	cost: 0,
+	traits: ["Donquixote Pirates"],
+	effect: "[Main] You may return 1 of your active DON!! cards to your DON!! deck: If your Leader has the {Donquixote Pirates} type, draw 3 cards and trash 1 card from your hand.\n[Counter] Your Leader gains +2000 power during this battle.",
+	effects: { "effects": [{
+		"trigger": "main",
+		"costs": [{
+			"cost": "returnDon",
+			"amount": 1,
+			"donState": "active"
+		}],
+		"actions": [{
+			"action": "draw",
+			"player": "self",
+			"amount": 3,
+			"condition": {
+				"condition": "leaderTrait",
+				"trait": "Donquixote Pirates",
+				"match": "exact"
+			}
+		}, {
+			"action": "trashFromHand",
+			"player": "self",
+			"amount": 1,
+			"condition": {
+				"condition": "leaderTrait",
+				"trait": "Donquixote Pirates",
+				"match": "exact"
+			}
+		}],
+		"optional": true
+	}, {
+		"trigger": "counter",
+		"actions": [{
+			"action": "modifyPower",
+			"target": {
+				"player": "self",
+				"zones": ["leader"],
+				"count": { "amount": 1 }
+			},
+			"value": 2e3,
+			"duration": "thisBattle"
+		}]
+	}] },
+	i18n: eb05YouNeedMeDonTYou040I18n
+};
+//#endregion
+//#region ../cards/src/cards/events/eb05-048-hedgehog-stinger.i18n.ts
+const eb05HedgehogStinger048I18n = { en: {
+	name: "Hedgehog Stinger",
+	effect: "[Main] You may rest 1 of your DON!! cards and K.O. 1 of your Characters with a type including \"Baroque Works\": All of your opponent's Characters with a cost of 0 cannot activate [Blocker] during this turn.\n[Counter] Your Leader gains +3000 power during this battle.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-048_Xzs4LAB.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/events/eb05-048-hedgehog-stinger.ts
+const eb05HedgehogStinger048 = {
+	id: "EB05-048",
+	canonicalId: "EB05-048",
+	slug: "hedgehog-stinger/eb05-048",
+	name: "Hedgehog Stinger",
+	printings: [{
+		id: "EB05-048",
+		artId: "EB05-048",
+		setCode: "EB05",
+		collectorNumber: "048",
+		rarity: "R",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-048_Xzs4LAB.jpg"
+	}],
+	cardType: "event",
+	color: ["black"],
+	rarity: "R",
+	setId: "EB05",
+	cost: 1,
+	traits: ["Baroque Works"],
+	effect: "[Main] You may rest 1 of your DON!! cards and K.O. 1 of your Characters with a type including \"Baroque Works\": All of your opponent's Characters with a cost of 0 cannot activate [Blocker] during this turn.\n[Counter] Your Leader gains +3000 power during this battle.",
+	effects: { "effects": [{
+		"trigger": "main",
+		"costs": [{
+			"cost": "restDon",
+			"amount": 1
+		}, {
+			"cost": "koCharacter",
+			"amount": 1,
+			"filters": [{
+				"filter": "trait",
+				"value": "Baroque Works",
+				"match": "includes"
+			}]
+		}],
+		"actions": [{
+			"action": "cannotActivate",
+			"target": {
+				"player": "opponent",
+				"zones": ["character"],
+				"count": { "amount": "all" },
+				"filters": [{
+					"filter": "cost",
+					"comparison": "eq",
+					"value": 0
+				}]
+			},
+			"keyword": "blocker",
+			"duration": "thisTurn"
+		}],
+		"optional": true
+	}, {
+		"trigger": "counter",
+		"actions": [{
+			"action": "modifyPower",
+			"target": {
+				"player": "self",
+				"zones": ["leader"],
+				"count": { "amount": 1 }
+			},
+			"value": 3e3,
+			"duration": "thisBattle"
+		}]
+	}] },
+	i18n: eb05HedgehogStinger048I18n
+};
+//#endregion
+//#region ../cards/src/cards/events/eb05-049-special-hollow.i18n.ts
+const eb05SpecialHollow049I18n = { en: {
+	name: "Special Hollow",
+	effect: "[Main] You may K.O. 1 of your {Thriller Bark Pirates} type Characters: Give up to 1 of your opponent's Characters -3 cost during this turn.\n[Counter] You may K.O. 1 of your {Thriller Bark Pirates} type Characters: Up to 1 of your Leader or Characters gains +4000 power during this battle.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-049_MDkQqmE.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/events/eb05-049-special-hollow.ts
+const eb05SpecialHollow049 = {
+	id: "EB05-049",
+	canonicalId: "EB05-049",
+	slug: "special-hollow/eb05-049",
+	name: "Special Hollow",
+	printings: [{
+		id: "EB05-049",
+		artId: "EB05-049",
+		setCode: "EB05",
+		collectorNumber: "049",
+		rarity: "C",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-049_MDkQqmE.jpg"
+	}],
+	cardType: "event",
+	color: ["black"],
+	rarity: "C",
+	setId: "EB05",
+	cost: 1,
+	traits: ["Thriller Bark Pirates"],
+	effect: "[Main] You may K.O. 1 of your {Thriller Bark Pirates} type Characters: Give up to 1 of your opponent's Characters −3 cost during this turn.\n[Counter] You may K.O. 1 of your {Thriller Bark Pirates} type Characters: Up to 1 of your Leader or Characters gains +4000 power during this battle.",
+	effects: { "effects": [{
+		"trigger": "main",
+		"costs": [{
+			"cost": "koCharacter",
+			"amount": 1,
+			"filters": [{
+				"filter": "trait",
+				"value": "Thriller Bark Pirates",
+				"match": "exact"
+			}]
+		}],
+		"actions": [{
+			"action": "modifyCost",
+			"target": {
+				"player": "opponent",
+				"zones": ["character"],
+				"count": {
+					"amount": 1,
+					"upTo": true
+				}
+			},
+			"value": -3,
+			"duration": "thisTurn"
+		}],
+		"optional": true
+	}, {
+		"trigger": "counter",
+		"costs": [{
+			"cost": "koCharacter",
+			"amount": 1,
+			"filters": [{
+				"filter": "trait",
+				"value": "Thriller Bark Pirates",
+				"match": "exact"
+			}]
+		}],
+		"actions": [{
+			"action": "modifyPower",
+			"target": {
+				"player": "self",
+				"zones": ["leader", "character"],
+				"count": {
+					"amount": 1,
+					"upTo": true
+				}
+			},
+			"value": 4e3,
+			"duration": "thisBattle"
+		}],
+		"optional": true
+	}] },
+	i18n: eb05SpecialHollow049I18n
+};
+//#endregion
+//#region ../cards/src/cards/events/eb05-059-charlotte-pudding.i18n.ts
+const eb05CharlottePudding059I18n = { en: {
+	name: "Charlotte Pudding!!",
+	effect: "[Main] Draw 1 card, and all of your Characters with 4000 base power and the {Big Mom Pirates} type cannot be K.O.'d in battle until the end of your opponent's next End Phase.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-059_9uXFNQC.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/events/eb05-059-charlotte-pudding.ts
+const eb05CharlottePudding059 = {
+	id: "EB05-059",
+	canonicalId: "EB05-059",
+	slug: "charlotte-pudding/eb05-059",
+	name: "Charlotte Pudding!!",
+	printings: [{
+		id: "EB05-059",
+		artId: "EB05-059",
+		setCode: "EB05",
+		collectorNumber: "059",
+		rarity: "R",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-059_9uXFNQC.jpg"
+	}],
+	cardType: "event",
+	color: ["yellow"],
+	rarity: "R",
+	setId: "EB05",
+	cost: 1,
+	traits: ["Big Mom Pirates"],
+	effect: "[Main] Draw 1 card, and all of your Characters with 4000 base power and the {Big Mom Pirates} type cannot be K.O.'d in battle until the end of your opponent's next End Phase.",
+	trigger: "Draw 1 card, and play up to 1 Character card with 4000 power and a [Trigger] from your hand.",
+	effects: { "effects": [{
+		"trigger": "main",
+		"actions": [{
+			"action": "draw",
+			"player": "self",
+			"amount": 1
+		}, {
+			"action": "cannotBeKod",
+			"target": {
+				"player": "self",
+				"zones": ["character"],
+				"count": { "amount": "all" },
+				"filters": [{
+					"filter": "basePower",
+					"comparison": "eq",
+					"value": 4e3
+				}, {
+					"filter": "trait",
+					"value": "Big Mom Pirates",
+					"match": "exact"
+				}]
+			},
+			"duration": "untilEndOfOpponentNextEndPhase",
+			"restriction": "inBattle"
+		}]
+	}, {
+		"trigger": "trigger",
+		"actions": [{
+			"action": "draw",
+			"player": "self",
+			"amount": 1
+		}, {
+			"action": "play",
+			"source": {
+				"player": "self",
+				"zone": "hand"
+			},
+			"count": {
+				"amount": 1,
+				"upTo": true
+			},
+			"filters": [
+				{
+					"filter": "cardCategory",
+					"value": "character"
+				},
+				{
+					"filter": "power",
+					"comparison": "eq",
+					"value": 4e3
+				},
+				{
+					"filter": "hasTrigger",
+					"value": true
+				}
+			]
+		}]
+	}] },
+	i18n: eb05CharlottePudding059I18n
+};
+//#endregion
+//#region ../cards/src/cards/events/eb05-060-take-care-of-lilith.i18n.ts
+const eb05TakeCareOfLilith060I18n = { en: {
+	name: "Take Care of Lilith!!!",
+	effect: "[Main] You may trash 1 of your {Egghead} type Characters with a cost of 5 or more: Add up to 1 card from the top of your deck to the top of your Life cards.[Counter] You may turn 1 card from the top of your Life cards face-up: Up to 1 of your Leader or Characters gains +4000 power during this battle.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-060_u6Abo1K.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/events/eb05-060-take-care-of-lilith.ts
+const eb05TakeCareOfLilith060 = {
+	id: "EB05-060",
+	canonicalId: "EB05-060",
+	slug: "take-care-of-lilith/eb05-060",
+	name: "Take Care of Lilith!!!",
+	printings: [{
+		id: "EB05-060",
+		artId: "EB05-060",
+		setCode: "EB05",
+		collectorNumber: "060",
+		rarity: "C",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-060_u6Abo1K.jpg"
+	}],
+	cardType: "event",
+	color: ["yellow"],
+	rarity: "C",
+	setId: "EB05",
+	cost: 1,
+	traits: ["Egghead", "Scientist"],
+	effect: "[Main] You may trash 1 of your {Egghead} type Characters with a cost of 5 or more: Add up to 1 card from the top of your deck to the top of your Life cards.\n[Counter] You may turn 1 card from the top of your Life cards face-up: Up to 1 of your Leader or Characters gains +4000 power during this battle.",
+	effects: { "effects": [{
+		"trigger": "main",
+		"costs": [{
+			"cost": "trashCharacter",
+			"amount": 1,
+			"filters": [{
+				"filter": "trait",
+				"value": "Egghead",
+				"match": "exact"
+			}, {
+				"filter": "cost",
+				"comparison": "gte",
+				"value": 5
+			}]
+		}],
+		"actions": [{
+			"action": "addToLife",
+			"target": {
+				"player": "self",
+				"zones": ["deck"],
+				"count": {
+					"amount": 1,
+					"upTo": true
+				}
+			},
+			"position": "top"
+		}],
+		"optional": true
+	}, {
+		"trigger": "counter",
+		"costs": [{
+			"cost": "turnLifeFaceUp",
+			"count": 1
+		}],
+		"actions": [{
+			"action": "modifyPower",
+			"target": {
+				"player": "self",
+				"zones": ["leader", "character"],
+				"count": {
+					"amount": 1,
+					"upTo": true
+				}
+			},
+			"value": 4e3,
+			"duration": "thisBattle"
+		}],
+		"optional": true
+	}] },
+	i18n: eb05TakeCareOfLilith060I18n
+};
+//#endregion
+//#region ../cards/src/cards/events/op18-018-let-s-go-karoo.i18n.ts
+const op18LetSGoKaroo018I18n = { en: {
+	name: "Let's Go, Karoo!!",
+	effect: "[Main] All of your {Alabasta} type Characters gain +1000 power during this turn.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-018_xncSR3z.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/events/op18-018-let-s-go-karoo.ts
+const op18LetSGoKaroo018 = {
+	id: "OP18-018",
+	canonicalId: "OP18-018",
+	slug: "let-s-go-karoo/op18-018",
+	name: "Let's Go, Karoo!!",
+	printings: [{
+		id: "OP18-018",
+		artId: "OP18-018",
+		setCode: "OP18",
+		collectorNumber: "018",
+		rarity: "C",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-018_xncSR3z.jpg"
+	}],
+	cardType: "event",
+	color: ["red"],
+	rarity: "C",
+	setId: "OP18",
+	cost: 1,
+	traits: ["Alabasta"],
+	effect: "[Main] All of your {Alabasta} type Characters gain +1000 power during this turn.",
+	trigger: "Up to 1 of your Leader or Characters gains +2000 power during this turn.",
+	effects: { "effects": [{
+		"trigger": "main",
+		"actions": [{
+			"action": "modifyPower",
+			"target": {
+				"player": "self",
+				"zones": ["character"],
+				"count": { "amount": "all" },
+				"filters": [{
+					"filter": "trait",
+					"value": "Alabasta",
+					"match": "exact"
+				}]
+			},
+			"value": 1e3,
+			"duration": "thisTurn"
+		}]
+	}, {
+		"trigger": "trigger",
+		"actions": [{
+			"action": "modifyPower",
+			"target": {
+				"player": "self",
+				"zones": ["leader", "character"],
+				"count": {
+					"amount": 1,
+					"upTo": true
+				}
+			},
+			"value": 2e3,
+			"duration": "thisTurn"
+		}]
+	}] },
+	i18n: op18LetSGoKaroo018I18n
+};
+//#endregion
+//#region ../cards/src/cards/events/op18-019-quack.i18n.ts
+const op18Quack019I18n = { en: {
+	name: "Quack!!!",
+	effect: "[Main] If you have no Characters with 7000 base power or more, give up to 1 of your opponent's Characters 3000 power during this turn.\n[Counter] Your Leader gains +3000 power during this battle.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-019_ky5zgHc.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/events/op18-019-quack.ts
+const op18Quack019 = {
+	id: "OP18-019",
+	canonicalId: "OP18-019",
+	slug: "quack/op18-019",
+	name: "Quack!!!",
+	printings: [{
+		id: "OP18-019",
+		artId: "OP18-019",
+		setCode: "OP18",
+		collectorNumber: "019",
+		rarity: "R",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-019_ky5zgHc.jpg"
+	}],
+	cardType: "event",
+	color: ["red"],
+	rarity: "R",
+	setId: "OP18",
+	cost: 1,
+	traits: ["Animal", "Alabasta"],
+	effect: "[Main] If you have no Characters with 7000 base power or more, give up to 1 of your opponent's Characters −3000 power during this turn.\n[Counter] Your Leader gains +3000 power during this battle.",
+	effects: { "effects": [{
+		"trigger": "main",
+		"actions": [{
+			"action": "modifyPower",
+			"target": {
+				"player": "opponent",
+				"zones": ["character"],
+				"count": {
+					"amount": 1,
+					"upTo": true
+				}
+			},
+			"value": -3e3,
+			"duration": "thisTurn",
+			"condition": {
+				"condition": "notHasCard",
+				"player": "self",
+				"zone": "character",
+				"filters": [{
+					"filter": "basePower",
+					"comparison": "gte",
+					"value": 7e3
+				}]
+			}
+		}]
+	}, {
+		"trigger": "counter",
+		"actions": [{
+			"action": "modifyPower",
+			"target": {
+				"player": "self",
+				"zones": ["leader"],
+				"count": { "amount": 1 }
+			},
+			"value": 3e3,
+			"duration": "thisBattle"
+		}]
+	}] },
+	i18n: op18Quack019I18n
+};
+//#endregion
+//#region ../cards/src/cards/events/op18-020-stop-fighting.i18n.ts
+const op18StopFighting020I18n = { en: {
+	name: "Stop Fighting!!!",
+	effect: "[Counter] You may add all of your Life cards to your hand: If your Leader is [Nefeltari Vivi], give your opponent's Leader and all of their Characters -5000 power during this turn.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-020_rvTJrA7.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/events/op18-020-stop-fighting.ts
+const op18StopFighting020 = {
+	id: "OP18-020",
+	canonicalId: "OP18-020",
+	slug: "stop-fighting/op18-020",
+	name: "Stop Fighting!!!",
+	printings: [{
+		id: "OP18-020",
+		artId: "OP18-020",
+		setCode: "OP18",
+		collectorNumber: "020",
+		rarity: "UC",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-020_rvTJrA7.jpg"
+	}],
+	cardType: "event",
+	color: ["red"],
+	rarity: "UC",
+	setId: "OP18",
+	cost: 1,
+	traits: ["Alabasta"],
+	effect: "[Counter] You may add all of your Life cards to your hand: If your Leader is [Nefeltari Vivi], give your opponent's Leader and all of their Characters −5000 power during this turn.",
+	effects: { "effects": [{
+		"trigger": "counter",
+		"actions": [{
+			"action": "optional",
+			"actions": [
+				{
+					"action": "removeFromLife",
+					"player": "self",
+					"count": { "amount": "all" },
+					"destination": "hand"
+				},
+				{
+					"action": "modifyPower",
+					"target": {
+						"player": "opponent",
+						"zones": ["leader"],
+						"count": { "amount": 1 }
+					},
+					"value": -5e3,
+					"duration": "thisTurn",
+					"condition": {
+						"condition": "leaderName",
+						"name": "Nefeltari Vivi"
+					}
+				},
+				{
+					"action": "modifyPower",
+					"target": {
+						"player": "opponent",
+						"zones": ["character"],
+						"count": { "amount": "all" }
+					},
+					"value": -5e3,
+					"duration": "thisTurn",
+					"condition": {
+						"condition": "leaderName",
+						"name": "Nefeltari Vivi"
+					}
+				}
+			]
+		}]
+	}] },
+	i18n: op18StopFighting020I18n
+};
+//#endregion
+//#region ../cards/src/cards/events/op18-038-shoot-down-that-flag.i18n.ts
+const op18ShootDownThatFlag038I18n = { en: {
+	name: "Shoot Down That Flag.",
+	effect: "[Main] Look at 5 cards from the top of your deck; reveal up to 1 [Sogeking] or {Straw Hat Crew} type card and add it to your hand. Then, place the rest at the bottom of your deck in any order.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-038_8Y8PF1m.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/events/op18-038-shoot-down-that-flag.ts
+const op18ShootDownThatFlag038 = {
+	id: "OP18-038",
+	canonicalId: "OP18-038",
+	slug: "shoot-down-that-flag/op18-038",
+	name: "Shoot Down That Flag.",
+	printings: [{
+		id: "OP18-038",
+		artId: "OP18-038",
+		setCode: "OP18",
+		collectorNumber: "038",
+		rarity: "UC",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-038_8Y8PF1m.jpg"
+	}],
+	cardType: "event",
+	color: ["green"],
+	rarity: "UC",
+	setId: "OP18",
+	cost: 1,
+	traits: ["Water Seven", "Straw Hat Crew"],
+	effect: "[Main] Look at 5 cards from the top of your deck; reveal up to 1 [Sogeking] or {Straw Hat Crew} type card and add it to your hand. Then, place the rest at the bottom of your deck in any order.",
+	trigger: "Draw 1 card.",
+	effects: { "effects": [{
+		"trigger": "main",
+		"actions": [{
+			"action": "search",
+			"lookCount": 5,
+			"source": {
+				"player": "self",
+				"zone": "deck"
+			},
+			"revealCount": {
+				"amount": 1,
+				"upTo": true
+			},
+			"revealDestination": "hand",
+			"remainderPosition": "bottom",
+			"revealFilters": [{
+				"filter": "anyOf",
+				"filters": [{
+					"filter": "name",
+					"value": "Sogeking"
+				}, {
+					"filter": "trait",
+					"value": "Straw Hat Crew",
+					"match": "exact"
+				}]
+			}]
+		}]
+	}, {
+		"trigger": "trigger",
+		"actions": [{
+			"action": "draw",
+			"player": "self",
+			"amount": 1
+		}]
+	}] },
+	i18n: op18ShootDownThatFlag038I18n
+};
+//#endregion
+//#region ../cards/src/cards/events/op18-039-gum-gum-giant-axe.i18n.ts
+const op18GumGumGiantAxe039I18n = { en: {
+	name: "Gum-Gum Giant Axe",
+	effect: "[Counter] Up to 1 of your [Monkey.D.Luffy] gains +2000 power during this battle. Then, if your Leader is active, draw 1 card.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-039_oBfvjcR.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/events/op18-039-gum-gum-giant-axe.ts
+const op18GumGumGiantAxe039 = {
+	id: "OP18-039",
+	canonicalId: "OP18-039",
+	slug: "gum-gum-giant-axe/op18-039",
+	name: "Gum-Gum Giant Axe",
+	printings: [{
+		id: "OP18-039",
+		artId: "OP18-039",
+		setCode: "OP18",
+		collectorNumber: "039",
+		rarity: "R",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-039_oBfvjcR.jpg"
+	}],
+	cardType: "event",
+	color: ["green"],
+	rarity: "R",
+	setId: "OP18",
+	cost: 1,
+	traits: ["Water Seven", "Straw Hat Crew"],
+	effect: "[Counter] Up to 1 of your [Monkey.D.Luffy] gains +2000 power during this battle. Then, if your Leader is active, draw 1 card.",
+	effects: { "effects": [{
+		"trigger": "counter",
+		"actions": [{
+			"action": "modifyPower",
+			"target": {
+				"player": "self",
+				"zones": ["leader", "character"],
+				"count": {
+					"amount": 1,
+					"upTo": true
+				},
+				"filters": [{
+					"filter": "name",
+					"value": "Monkey.D.Luffy"
+				}]
+			},
+			"value": 2e3,
+			"duration": "thisBattle"
+		}, {
+			"action": "draw",
+			"player": "self",
+			"amount": 1,
+			"condition": {
+				"condition": "hasCard",
+				"player": "self",
+				"zone": "leader",
+				"filters": [{
+					"filter": "state",
+					"value": "active"
+				}]
+			}
+		}]
+	}] },
+	i18n: op18GumGumGiantAxe039I18n
+};
+//#endregion
+//#region ../cards/src/cards/events/op18-040-diable-jambe-flambe-shot.i18n.ts
+const op18DiableJambeFlambeShot040I18n = { en: {
+	name: "Diable Jambe Flambe Shot",
+	effect: "[Main] K.O. up to 1 of your opponent's rested Characters with a cost of 7 or less.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-040_Xro6q26.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/events/op18-040-diable-jambe-flambe-shot.ts
+const op18DiableJambeFlambeShot040 = {
+	id: "OP18-040",
+	canonicalId: "OP18-040",
+	slug: "diable-jambe-flambe-shot/op18-040",
+	name: "Diable Jambe Flambé Shot",
+	printings: [{
+		id: "OP18-040",
+		artId: "OP18-040",
+		setCode: "OP18",
+		collectorNumber: "040",
+		rarity: "C",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-040_Xro6q26.jpg"
+	}],
+	cardType: "event",
+	color: ["green"],
+	rarity: "C",
+	setId: "OP18",
+	cost: 4,
+	traits: ["Water Seven", "Straw Hat Crew"],
+	effect: "[Main] K.O. up to 1 of your opponent's rested Characters with a cost of 7 or less.",
+	trigger: "Rest up to 1 of your opponent's Characters with a cost of 7 or less.",
+	effects: { "effects": [{
+		"trigger": "main",
+		"actions": [{
+			"action": "ko",
+			"target": {
+				"player": "opponent",
+				"zones": ["character"],
+				"count": {
+					"amount": 1,
+					"upTo": true
+				},
+				"filters": [{
+					"filter": "state",
+					"value": "rested"
+				}, {
+					"filter": "cost",
+					"comparison": "lte",
+					"value": 7
+				}]
+			}
+		}]
+	}, {
+		"trigger": "trigger",
+		"actions": [{
+			"action": "rest",
+			"target": {
+				"player": "opponent",
+				"zones": ["character"],
+				"count": {
+					"amount": 1,
+					"upTo": true
+				},
+				"filters": [{
+					"filter": "cost",
+					"comparison": "lte",
+					"value": 7
+				}]
+			}
+		}]
+	}] },
+	i18n: op18DiableJambeFlambeShot040I18n
+};
+//#endregion
+//#region ../cards/src/cards/events/op18-057-atomic-dicer.i18n.ts
+const op18AtomicDicer057I18n = { en: {
+	name: "Atomic Dicer",
+	effect: "[Main] You may rest 3 of your DON!! cards: Return up to 1 Character with a cost of 5 or less to the owner's hand.\n[Counter] Your Leader gains +3000 power during this battle.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-057_hx9wU6B.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/events/op18-057-atomic-dicer.ts
+const op18AtomicDicer057 = {
+	id: "OP18-057",
+	canonicalId: "OP18-057",
+	slug: "atomic-dicer/op18-057",
+	name: "Atomic Dicer",
+	printings: [{
+		id: "OP18-057",
+		artId: "OP18-057",
+		setCode: "OP18",
+		collectorNumber: "057",
+		rarity: "UC",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-057_hx9wU6B.jpg"
+	}],
+	cardType: "event",
+	color: ["blue"],
+	rarity: "UC",
+	setId: "OP18",
+	cost: 1,
+	traits: ["Baroque Works"],
+	effect: "[Main] You may rest 3 of your DON!! cards: Return up to 1 Character with a cost of 5 or less to the owner's hand.\n[Counter] Your Leader gains +3000 power during this battle.",
+	effects: { "effects": [{
+		"trigger": "main",
+		"costs": [{
+			"cost": "restDon",
+			"amount": 3
+		}],
+		"actions": [{
+			"action": "returnToHand",
+			"target": {
+				"player": "any",
+				"zones": ["character"],
+				"count": {
+					"amount": 1,
+					"upTo": true
+				},
+				"filters": [{
+					"filter": "cost",
+					"comparison": "lte",
+					"value": 5
+				}]
+			}
+		}],
+		"optional": true
+	}, {
+		"trigger": "counter",
+		"actions": [{
+			"action": "modifyPower",
+			"target": {
+				"player": "self",
+				"zones": ["leader"],
+				"count": { "amount": 1 }
+			},
+			"value": 3e3,
+			"duration": "thisBattle"
+		}]
+	}] },
+	i18n: op18AtomicDicer057I18n
+};
+//#endregion
+//#region ../cards/src/cards/events/op18-058-this-kingdom-is-doomed-you-can-t-save-it.i18n.ts
+const op18ThisKingdomIsDoomedYouCanTSaveIt058I18n = { en: {
+	name: "This Kingdom is Doomed. You Can't Save It!",
+	effect: "[Main] You may return 1 of your Characters to the owner's hand: Place up to 1 Character with a cost of 4 or less at the bottom of the owner's deck.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-058_RSOCisX.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/events/op18-058-this-kingdom-is-doomed-you-can-t-save-it.ts
+const op18ThisKingdomIsDoomedYouCanTSaveIt058 = {
+	id: "OP18-058",
+	canonicalId: "OP18-058",
+	slug: "this-kingdom-is-doomed-you-can-t-save-it/op18-058",
+	name: "This Kingdom is Doomed. You Can't Save It!",
+	printings: [{
+		id: "OP18-058",
+		artId: "OP18-058",
+		setCode: "OP18",
+		collectorNumber: "058",
+		rarity: "C",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-058_RSOCisX.jpg"
+	}],
+	cardType: "event",
+	color: ["blue"],
+	rarity: "C",
+	setId: "OP18",
+	cost: 3,
+	traits: ["The Seven Warlords of the Sea", "Baroque Works"],
+	effect: "[Main] You may return 1 of your Characters to the owner's hand: Place up to 1 Character with a cost of 4 or less at the bottom of the owner's deck.",
+	trigger: "Activate this card's [Main] effect.",
+	effects: { "effects": [{
+		"trigger": "main",
+		"costs": [{
+			"cost": "returnCharacter",
+			"amount": 1
+		}],
+		"actions": [{
+			"action": "returnToDeck",
+			"target": {
+				"player": "any",
+				"zones": ["character"],
+				"count": {
+					"amount": 1,
+					"upTo": true
+				},
+				"filters": [{
+					"filter": "cost",
+					"comparison": "lte",
+					"value": 4
+				}]
+			},
+			"position": "bottom"
+		}],
+		"optional": true
+	}, {
+		"trigger": "trigger",
+		"actions": [{
+			"action": "activateEffect",
+			"effectTrigger": "main"
+		}]
+	}] },
+	i18n: op18ThisKingdomIsDoomedYouCanTSaveIt058I18n
+};
+//#endregion
+//#region ../cards/src/cards/events/op18-059-i-pray-for-your-success.i18n.ts
+const op18IPrayForYourSuccess059I18n = { en: {
+	name: "I Pray For Your Success.",
+	effect: "[Main] You may rest 1 of your DON!! cards and trash 1 card with a type including \"Baroque Works\" from your hand: Draw 2 cards.\n[Counter] You may trash 1 card from your hand: Up to 1 of your Leader or Characters gains +3000 power during this battle.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-059_zw0FqzY.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/events/op18-059-i-pray-for-your-success.ts
+const op18IPrayForYourSuccess059 = {
+	id: "OP18-059",
+	canonicalId: "OP18-059",
+	slug: "i-pray-for-your-success/op18-059",
+	name: "I Pray For Your Success.",
+	printings: [{
+		id: "OP18-059",
+		artId: "OP18-059",
+		setCode: "OP18",
+		collectorNumber: "059",
+		rarity: "R",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-059_zw0FqzY.jpg"
+	}],
+	cardType: "event",
+	color: ["blue"],
+	rarity: "R",
+	setId: "OP18",
+	cost: 0,
+	traits: ["The Seven Warlords of the Sea", "Baroque Works"],
+	effect: "[Main] You may rest 1 of your DON!! cards and trash 1 card with a type including \"Baroque Works\" from your hand: Draw 2 cards.\n[Counter] You may trash 1 card from your hand: Up to 1 of your Leader or Characters gains +3000 power during this battle.",
+	effects: { "effects": [{
+		"trigger": "main",
+		"costs": [{
+			"cost": "restDon",
+			"amount": 1
+		}, {
+			"cost": "trashFromHand",
+			"amount": 1,
+			"filters": [{
+				"filter": "trait",
+				"value": "Baroque Works",
+				"match": "includes"
+			}]
+		}],
+		"actions": [{
+			"action": "draw",
+			"player": "self",
+			"amount": 2
+		}],
+		"optional": true
+	}, {
+		"trigger": "counter",
+		"costs": [{
+			"cost": "trashFromHand",
+			"amount": 1
+		}],
+		"actions": [{
+			"action": "modifyPower",
+			"target": {
+				"player": "self",
+				"zones": ["leader", "character"],
+				"count": {
+					"amount": 1,
+					"upTo": true
+				}
+			},
+			"value": 3e3,
+			"duration": "thisBattle"
+		}],
+		"optional": true
+	}] },
+	i18n: op18IPrayForYourSuccess059I18n
+};
+//#endregion
+//#region ../cards/src/cards/events/op18-074-can-you-please-sail-on-the-ship-i-made.i18n.ts
+const op18CanYouPleaseSailOnTheShipIMade074I18n = { en: {
+	name: "Can You Please Sail on the Ship I Made?!",
+	effect: "[Counter] If you have a Stage with a cost of 5 or more, up to 1 of your Leader or Characters gains +4000 power during this battle.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-074_u1LSya3.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/events/op18-074-can-you-please-sail-on-the-ship-i-made.ts
+const op18CanYouPleaseSailOnTheShipIMade074 = {
+	id: "OP18-074",
+	canonicalId: "OP18-074",
+	slug: "can-you-please-sail-on-the-ship-i-made/op18-074",
+	name: "Can You Please Sail on the Ship I Made?!",
+	printings: [{
+		id: "OP18-074",
+		artId: "OP18-074",
+		setCode: "OP18",
+		collectorNumber: "074",
+		rarity: "R",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-074_u1LSya3.jpg"
+	}],
+	cardType: "event",
+	color: ["purple"],
+	rarity: "R",
+	setId: "OP18",
+	cost: 1,
+	traits: ["Water Seven", "The Franky Family"],
+	effect: "[Counter] If you have a Stage with a cost of 5 or more, up to 1 of your Leader or Characters gains +4000 power during this battle.",
+	trigger: "DON!! −1: Add up to 2 Stage cards from your trash to your hand.",
+	effects: { "effects": [{
+		"trigger": "counter",
+		"actions": [{
+			"action": "modifyPower",
+			"target": {
+				"player": "self",
+				"zones": ["leader", "character"],
+				"count": {
+					"amount": 1,
+					"upTo": true
+				}
+			},
+			"value": 4e3,
+			"duration": "thisBattle",
+			"condition": {
+				"condition": "hasCard",
+				"player": "self",
+				"zone": "stage",
+				"filters": [{
+					"filter": "cost",
+					"comparison": "gte",
+					"value": 5
+				}]
+			}
+		}]
+	}, {
+		"trigger": "trigger",
+		"costs": [{
+			"cost": "returnDon",
+			"amount": 1
+		}],
+		"actions": [{
+			"action": "returnToHand",
+			"target": {
+				"player": "self",
+				"zones": ["trash"],
+				"count": {
+					"amount": 2,
+					"upTo": true
+				},
+				"filters": [{
+					"filter": "cardCategory",
+					"value": "stage"
+				}]
+			}
+		}],
+		"optional": true
+	}] },
+	i18n: op18CanYouPleaseSailOnTheShipIMade074I18n
+};
+//#endregion
+//#region ../cards/src/cards/events/op18-094-hee-hee-hee-i-smell-adventure.i18n.ts
+const op18HeeHeeHeeISmellAdventure094I18n = { en: {
+	name: "Hee Hee Hee!! I Smell Adventure!!",
+	effect: "[Main] Look at 5 cards from the top of your deck; reveal up to 1 {Elbaph} type card and add it to your hand. Then, place the rest at the bottom of your deck in any order.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-094_2YoaLS4.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/events/op18-094-hee-hee-hee-i-smell-adventure.ts
+const op18HeeHeeHeeISmellAdventure094 = {
+	id: "OP18-094",
+	canonicalId: "OP18-094",
+	slug: "hee-hee-hee-i-smell-adventure/op18-094",
+	name: "Hee Hee Hee!! I Smell Adventure!!",
+	printings: [{
+		id: "OP18-094",
+		artId: "OP18-094",
+		setCode: "OP18",
+		collectorNumber: "094",
+		rarity: "C",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-094_2YoaLS4.jpg"
+	}],
+	cardType: "event",
+	color: ["black"],
+	rarity: "C",
+	setId: "OP18",
+	cost: 1,
+	traits: [
+		"Elbaph",
+		"The Four Emperors",
+		"Straw Hat Crew"
+	],
+	effect: "[Main] Look at 5 cards from the top of your deck; reveal up to 1 {Elbaph} type card and add it to your hand. Then, place the rest at the bottom of your deck in any order.",
+	trigger: "Draw 1 card.",
+	effects: { "effects": [{
+		"trigger": "main",
+		"actions": [{
+			"action": "search",
+			"lookCount": 5,
+			"source": {
+				"player": "self",
+				"zone": "deck"
+			},
+			"revealCount": {
+				"amount": 1,
+				"upTo": true
+			},
+			"revealDestination": "hand",
+			"remainderPosition": "bottom",
+			"revealFilters": [{
+				"filter": "trait",
+				"value": "Elbaph",
+				"match": "exact"
+			}]
+		}]
+	}, {
+		"trigger": "trigger",
+		"actions": [{
+			"action": "draw",
+			"player": "self",
+			"amount": 1
+		}]
+	}] },
+	i18n: op18HeeHeeHeeISmellAdventure094I18n
+};
+//#endregion
+//#region ../cards/src/cards/events/op18-095-i-m-late-i-m-very-late.i18n.ts
+const op18IMLateIMVeryLate095I18n = { en: {
+	name: "I'm Late, I'm Very Late!!",
+	effect: "[Main] If your Leader has the {Celestial Dragons} type, look at 5 cards from the top of your deck; reveal up to 1 [Sleeptids] or {Holy Knights of God} type card and add it to your hand. Then, place the rest at the bottom of your deck in any order.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-095_Ng8rpwq.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/events/op18-095-i-m-late-i-m-very-late.ts
+const op18IMLateIMVeryLate095 = {
+	id: "OP18-095",
+	canonicalId: "OP18-095",
+	slug: "i-m-late-i-m-very-late/op18-095",
+	name: "I'm Late, I'm Very Late!!",
+	printings: [{
+		id: "OP18-095",
+		artId: "OP18-095",
+		setCode: "OP18",
+		collectorNumber: "095",
+		rarity: "UC",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-095_Ng8rpwq.jpg"
+	}],
+	cardType: "event",
+	color: ["black"],
+	rarity: "UC",
+	setId: "OP18",
+	cost: 1,
+	traits: ["Celestial Dragons", "Holy Knights of God"],
+	effect: "[Main] If your Leader has the {Celestial Dragons} type, look at 5 cards from the top of your deck; reveal up to 1 [Sleeptids] or {Holy Knights of God} type card and add it to your hand. Then, place the rest at the bottom of your deck in any order.",
+	trigger: "Activate this card's [Main] effect.",
+	effects: { "effects": [{
+		"trigger": "main",
+		"conditions": [{
+			"condition": "leaderTrait",
+			"trait": "Celestial Dragons",
+			"match": "exact"
+		}],
+		"actions": [{
+			"action": "search",
+			"lookCount": 5,
+			"source": {
+				"player": "self",
+				"zone": "deck"
+			},
+			"revealCount": {
+				"amount": 1,
+				"upTo": true
+			},
+			"revealDestination": "hand",
+			"remainderPosition": "bottom",
+			"revealFilters": [{
+				"filter": "anyOf",
+				"filters": [{
+					"filter": "name",
+					"value": "Sleeptids"
+				}, {
+					"filter": "trait",
+					"value": "Holy Knights of God",
+					"match": "exact"
+				}]
+			}]
+		}]
+	}, {
+		"trigger": "trigger",
+		"actions": [{
+			"action": "activateEffect",
+			"effectTrigger": "main"
+		}]
+	}] },
+	i18n: op18IMLateIMVeryLate095I18n
+};
+//#endregion
+//#region ../cards/src/cards/events/op18-096-i-ll-make-the-call.i18n.ts
+const op18ILlMakeTheCall096I18n = { en: {
+	name: "I'll Make the Call",
+	effect: "[Main] You may rest 3 of your DON!! cards: Play up to 1 {Holy Knights of God} type Character card with a cost of 6 or less from your trash.\n[Counter] If you have 10 or more cards in your trash, up to 1 of your Leader or Characters gains +4000 power during this battle.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-096_dVr9Cxo.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/events/op18-096-i-ll-make-the-call.ts
+const op18ILlMakeTheCall096 = {
+	id: "OP18-096",
+	canonicalId: "OP18-096",
+	slug: "i-ll-make-the-call/op18-096",
+	name: "I'll Make the Call",
+	printings: [{
+		id: "OP18-096",
+		artId: "OP18-096",
+		setCode: "OP18",
+		collectorNumber: "096",
+		rarity: "R",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-096_dVr9Cxo.jpg"
+	}, {
+		id: "OP18-096_p1",
+		artId: "OP18-096_p1",
+		setCode: "OP18",
+		collectorNumber: "096",
+		rarity: "R",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-096_p1_UgMvIxo.jpg",
+		label: "I'll Make the Call (Alternate Art)"
+	}],
+	cardType: "event",
+	color: ["black"],
+	rarity: "R",
+	setId: "OP18",
+	cost: 1,
+	traits: ["Celestial Dragons", "Holy Knights of God"],
+	effect: "[Main] You may rest 3 of your DON!! cards: Play up to 1 {Holy Knights of God} type Character card with a cost of 6 or less from your trash.\n[Counter] If you have 10 or more cards in your trash, up to 1 of your Leader or Characters gains +4000 power during this battle.",
+	effects: { "effects": [{
+		"trigger": "main",
+		"costs": [{
+			"cost": "restDon",
+			"amount": 3
+		}],
+		"actions": [{
+			"action": "play",
+			"source": {
+				"player": "self",
+				"zone": "trash"
+			},
+			"count": {
+				"amount": 1,
+				"upTo": true
+			},
+			"filters": [
+				{
+					"filter": "cardCategory",
+					"value": "character"
+				},
+				{
+					"filter": "trait",
+					"value": "Holy Knights of God",
+					"match": "exact"
+				},
+				{
+					"filter": "cost",
+					"comparison": "lte",
+					"value": 6
+				}
+			]
+		}],
+		"optional": true
+	}, {
+		"trigger": "counter",
+		"conditions": [{
+			"condition": "zoneCount",
+			"player": "self",
+			"zone": "trash",
+			"comparison": "gte",
+			"value": 10
+		}],
+		"actions": [{
+			"action": "modifyPower",
+			"target": {
+				"player": "self",
+				"zones": ["leader", "character"],
+				"count": {
+					"amount": 1,
+					"upTo": true
+				}
+			},
+			"value": 4e3,
+			"duration": "thisBattle"
+		}]
+	}] },
+	i18n: op18ILlMakeTheCall096I18n
+};
+//#endregion
+//#region ../cards/src/cards/events/op18-115-ten-finger-pistol.i18n.ts
+const op18TenFingerPistol115I18n = { en: {
+	name: "Ten Finger Pistol",
+	effect: "[Main] K.O. up to 1 of your opponent's Characters with a cost of 5 or less.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-115_1SFwKGa.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/events/op18-115-ten-finger-pistol.ts
+const op18TenFingerPistol115 = {
+	id: "OP18-115",
+	canonicalId: "OP18-115",
+	slug: "ten-finger-pistol/op18-115",
+	name: "Ten Finger Pistol",
+	printings: [{
+		id: "OP18-115",
+		artId: "OP18-115",
+		setCode: "OP18",
+		collectorNumber: "115",
+		rarity: "UC",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-115_1SFwKGa.jpg"
+	}],
+	cardType: "event",
+	color: ["yellow"],
+	rarity: "UC",
+	setId: "OP18",
+	cost: 4,
+	traits: ["CP9"],
+	effect: "[Main] K.O. up to 1 of your opponent's Characters with a cost of 5 or less.",
+	trigger: "If your Leader's type includes \"CP\", draw 1 card and place up to 1 Character with a cost of 7 or less at the bottom of the owner's deck.",
+	effects: { "effects": [{
+		"trigger": "main",
+		"actions": [{
+			"action": "ko",
+			"target": {
+				"player": "opponent",
+				"zones": ["character"],
+				"count": {
+					"amount": 1,
+					"upTo": true
+				},
+				"filters": [{
+					"filter": "cost",
+					"comparison": "lte",
+					"value": 5
+				}]
+			}
+		}]
+	}, {
+		"trigger": "trigger",
+		"conditions": [{
+			"condition": "leaderTrait",
+			"trait": "CP",
+			"match": "includes"
+		}],
+		"actions": [{
+			"action": "draw",
+			"player": "self",
+			"amount": 1
+		}, {
+			"action": "returnToDeck",
+			"target": {
+				"player": "any",
+				"zones": ["character"],
+				"count": {
+					"amount": 1,
+					"upTo": true
+				},
+				"filters": [{
+					"filter": "cost",
+					"comparison": "lte",
+					"value": 7
+				}]
+			},
+			"position": "bottom"
+		}]
+	}] },
+	i18n: op18TenFingerPistol115I18n
+};
+//#endregion
+//#region ../cards/src/cards/events/op18-116-iron-body-empty-tree.i18n.ts
+const op18IronBodyEmptyTree116I18n = { en: {
+	name: "Iron Body Empty Tree",
+	effect: "[Counter] You may trash 1 card from your hand: Up to 1 of your Leader or Characters gains +3000 power during this battle.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-116_CqSNWyN.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/events/op18-116-iron-body-empty-tree.ts
+const op18IronBodyEmptyTree116 = {
+	id: "OP18-116",
+	canonicalId: "OP18-116",
+	slug: "iron-body-empty-tree/op18-116",
+	name: "Iron Body Empty Tree",
+	printings: [{
+		id: "OP18-116",
+		artId: "OP18-116",
+		setCode: "OP18",
+		collectorNumber: "116",
+		rarity: "C",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-116_CqSNWyN.jpg"
+	}],
+	cardType: "event",
+	color: ["yellow"],
+	rarity: "C",
+	setId: "OP18",
+	cost: 0,
+	traits: ["CP9"],
+	effect: "[Counter] You may trash 1 card from your hand: Up to 1 of your Leader or Characters gains +3000 power during this battle.",
+	trigger: "If your Leader's type includes \"CP\", rest up to 1 of your opponent's Characters.",
+	effects: { "effects": [{
+		"trigger": "counter",
+		"costs": [{
+			"cost": "trashFromHand",
+			"amount": 1
+		}],
+		"actions": [{
+			"action": "modifyPower",
+			"target": {
+				"player": "self",
+				"zones": ["leader", "character"],
+				"count": {
+					"amount": 1,
+					"upTo": true
+				}
+			},
+			"value": 3e3,
+			"duration": "thisBattle"
+		}],
+		"optional": true
+	}, {
+		"trigger": "trigger",
+		"conditions": [{
+			"condition": "leaderTrait",
+			"trait": "CP",
+			"match": "includes"
+		}],
+		"actions": [{
+			"action": "rest",
+			"target": {
+				"player": "opponent",
+				"zones": ["character"],
+				"count": {
+					"amount": 1,
+					"upTo": true
+				}
+			}
+		}]
+	}] },
+	i18n: op18IronBodyEmptyTree116I18n
+};
+//#endregion
+//#region ../cards/src/cards/events/op18-117-buster-call.i18n.ts
+const op18BusterCall117I18n = { en: {
+	name: "Buster Call",
+	effect: "[Main] You may trash all of your Life cards: If your Leader is [Spandam], trash all Characters and play up to a total of 5 {Vice Admiral} type Character cards with different card names from your deck or trash. Then, shuffle your deck.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-117_6TdLSgx.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/events/op18-117-buster-call.ts
+const op18BusterCall117 = {
+	id: "OP18-117",
+	canonicalId: "OP18-117",
+	slug: "buster-call/op18-117",
+	name: "Buster Call",
+	printings: [{
+		id: "OP18-117",
+		artId: "OP18-117",
+		setCode: "OP18",
+		collectorNumber: "117",
+		rarity: "R",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-117_6TdLSgx.jpg"
+	}],
+	cardType: "event",
+	color: ["yellow"],
+	rarity: "R",
+	setId: "OP18",
+	cost: 10,
+	traits: ["Navy", "CP9"],
+	effect: "[Main] You may trash all of your Life cards: If your Leader is [Spandam], trash all Characters and play up to a total of 5 {Vice Admiral} type Character cards with different card names from your deck or trash. Then, shuffle your deck.",
+	effects: { "effects": [{
+		"trigger": "main",
+		"actions": [{
+			"action": "optional",
+			"actions": [{
+				"action": "removeFromLife",
+				"player": "self",
+				"count": { "amount": "all" },
+				"destination": "trash"
+			}, {
+				"action": "sequence",
+				"condition": {
+					"condition": "leaderName",
+					"name": "Spandam"
+				},
+				"actions": [
+					{
+						"action": "trashFromField",
+						"target": {
+							"player": "both",
+							"zones": ["character"],
+							"count": { "amount": "all" }
+						}
+					},
+					{
+						"action": "play",
+						"source": {
+							"player": "self",
+							"zone": ["deck", "trash"]
+						},
+						"count": {
+							"amount": 5,
+							"upTo": true
+						},
+						"filters": [{
+							"filter": "cardCategory",
+							"value": "character"
+						}, {
+							"filter": "trait",
+							"value": "Vice Admiral",
+							"match": "exact"
+						}],
+						"differentNames": true
+					},
+					{
+						"action": "shuffleDeck",
+						"player": "self"
+					}
+				]
+			}]
+		}]
+	}] },
+	i18n: op18BusterCall117I18n
+};
+//#endregion
 //#region ../cards/src/cards/leaders/eb01-021-hannyabal.ts
 const eb01Hannyabal021 = {
 	id: "EB01-021",
@@ -172987,6 +184640,747 @@ const eventLeaderMonkeyDLuffy = {
 	} }
 };
 //#endregion
+//#region ../cards/src/cards/leaders/eb05-010-nico-robin.i18n.ts
+const eb05NicoRobin010I18n = { en: {
+	name: "Nico Robin",
+	effect: "[Once Per Turn] When one of your Characters with the \"Wisdom\" attribute and without [Blocker] is K.O.'d, add up to 1 card from the top of your deck to the top of your Life cards. [Activate: Main] [Once Per Turn] Set up to 1 of your Characters with the \"Wisdom\" attribute and 6000 power or less as active.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-010.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/leaders/eb05-010-nico-robin.ts
+const eb05NicoRobin010 = {
+	id: "EB05-010",
+	canonicalId: "EB05-010",
+	slug: "nico-robin/eb05-010",
+	name: "Nico Robin",
+	printings: [
+		{
+			id: "EB05-010",
+			artId: "EB05-010",
+			setCode: "EB05",
+			collectorNumber: "010",
+			rarity: "L",
+			imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-010.jpg",
+			label: "Nico Robin (010)"
+		},
+		{
+			id: "EB05-010_p1",
+			artId: "EB05-010_p1",
+			setCode: "EB05",
+			collectorNumber: "010",
+			rarity: "L",
+			imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-010_p1.jpg",
+			label: "Nico Robin (010) (Heroine Leader)"
+		},
+		{
+			id: "EB05-010_p2",
+			artId: "EB05-010_p2",
+			setCode: "EB05",
+			collectorNumber: "010",
+			rarity: "L",
+			imageUrl: "https://optcgapi.com/media/static/Card_Images/EB05-010_p2.jpg",
+			label: "Nico Robin (010) (Super Leader Alternate Art)"
+		}
+	],
+	cardType: "leader",
+	color: ["green", "yellow"],
+	rarity: "L",
+	setId: "EB05",
+	power: 5e3,
+	life: 4,
+	traits: ["Straw Hat Crew"],
+	attribute: "wisdom",
+	effect: "[Once Per Turn] When one of your Characters with the <Wisdom> attribute and without [Blocker] is K.O.'d, add up to 1 card from the top of your deck to the top of your Life cards.\n[Activate: Main] [Once Per Turn] Set up to 1 of your Characters with the <Wisdom> attribute and 6000 power or less as active.",
+	effects: { "effects": [{
+		"trigger": "whenCharacterKod",
+		"actions": [{
+			"action": "addToLife",
+			"target": {
+				"player": "self",
+				"zones": ["deck"],
+				"count": {
+					"amount": 1,
+					"upTo": true
+				}
+			},
+			"position": "top"
+		}],
+		"oncePerTurn": true,
+		"eventFilter": {
+			"player": "self",
+			"filters": [{
+				"filter": "attribute",
+				"value": "wisdom"
+			}, {
+				"filter": "hasKeyword",
+				"value": "blocker",
+				"negate": true
+			}]
+		}
+	}, {
+		"trigger": "activateMain",
+		"actions": [{
+			"action": "setActive",
+			"target": {
+				"player": "self",
+				"zones": ["character"],
+				"count": {
+					"amount": 1,
+					"upTo": true
+				},
+				"filters": [{
+					"filter": "attribute",
+					"value": "wisdom"
+				}, {
+					"filter": "power",
+					"comparison": "lte",
+					"value": 6e3
+				}]
+			}
+		}],
+		"oncePerTurn": true
+	}] },
+	i18n: eb05NicoRobin010I18n
+};
+//#endregion
+//#region ../cards/src/cards/leaders/op18-001-karoo.i18n.ts
+const op18Karoo001I18n = { en: {
+	name: "Karoo",
+	effect: "All of your Characters with both the {Animal} and {Alabasta} types gain [Rush] and +1000 power.\n[Once Per Turn] When your {Alabasta} type Character is K.O.'d, draw 1 card.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-001_taPDnHb.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/leaders/op18-001-karoo.ts
+const op18Karoo001 = {
+	id: "OP18-001",
+	canonicalId: "OP18-001",
+	slug: "karoo/op18-001",
+	name: "Karoo",
+	printings: [{
+		id: "OP18-001",
+		artId: "OP18-001",
+		setCode: "OP18",
+		collectorNumber: "001",
+		rarity: "L",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-001_taPDnHb.jpg",
+		label: "Karoo (001)"
+	}, {
+		id: "OP18-001_p1",
+		artId: "OP18-001_p1",
+		setCode: "OP18",
+		collectorNumber: "001",
+		rarity: "L",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-001_p1_xJCTz1R.jpg",
+		label: "Karoo (001) (Alternate Art)"
+	}],
+	cardType: "leader",
+	color: ["red", "blue"],
+	rarity: "L",
+	setId: "OP18",
+	power: 5e3,
+	life: 4,
+	traits: ["Animal", "Alabasta"],
+	attribute: "strike",
+	effect: "All of your Characters with both the {Animal} and {Alabasta} types gain [Rush] and +1000 power.\n[Once Per Turn] When your {Alabasta} type Character is K.O.'d, draw 1 card.",
+	effects: {
+		"effects": [{
+			"trigger": "whenCharacterKod",
+			"actions": [{
+				"action": "draw",
+				"player": "self",
+				"amount": 1
+			}],
+			"oncePerTurn": true,
+			"eventFilter": {
+				"player": "self",
+				"filters": [{
+					"filter": "trait",
+					"value": "Alabasta",
+					"match": "exact"
+				}]
+			}
+		}],
+		"permanentEffects": [{ "actions": [{
+			"action": "grantKeyword",
+			"target": {
+				"player": "self",
+				"zones": ["character"],
+				"count": { "amount": "all" },
+				"filters": [{
+					"filter": "trait",
+					"value": "Animal",
+					"match": "exact"
+				}, {
+					"filter": "trait",
+					"value": "Alabasta",
+					"match": "exact"
+				}]
+			},
+			"keyword": "rush",
+			"duration": "permanent"
+		}, {
+			"action": "modifyPower",
+			"target": {
+				"player": "self",
+				"zones": ["character"],
+				"count": { "amount": "all" },
+				"filters": [{
+					"filter": "trait",
+					"value": "Animal",
+					"match": "exact"
+				}, {
+					"filter": "trait",
+					"value": "Alabasta",
+					"match": "exact"
+				}]
+			},
+			"value": 1e3,
+			"duration": "permanent"
+		}] }]
+	},
+	i18n: op18Karoo001I18n
+};
+//#endregion
+//#region ../cards/src/cards/leaders/op18-021-franky.i18n.ts
+const op18Franky021I18n = { en: {
+	name: "Franky",
+	effect: "All Stage cards in your hand have a +3000 Counter. [Activate:Main] [Once Per Turn] DON!! -1: Play up to 1 Stage card with a cost of 5 or less from your hand.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-021.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/leaders/op18-021-franky.ts
+const op18Franky021 = {
+	id: "OP18-021",
+	canonicalId: "OP18-021",
+	slug: "franky/op18-021",
+	name: "Franky",
+	printings: [{
+		id: "OP18-021",
+		artId: "OP18-021",
+		setCode: "OP18",
+		collectorNumber: "021",
+		rarity: "L",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-021.jpg"
+	}, {
+		id: "OP18-021_p1",
+		artId: "OP18-021_p1",
+		setCode: "OP18",
+		collectorNumber: "021",
+		rarity: "L",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-021_p1.jpg",
+		label: "Franky (Alternate Art)"
+	}],
+	cardType: "leader",
+	color: ["green", "purple"],
+	rarity: "L",
+	setId: "OP18",
+	power: 5e3,
+	life: 4,
+	traits: [
+		"Water Seven",
+		"The Franky Family",
+		"Straw Hat Crew"
+	],
+	attribute: "strike",
+	effect: "All Stage cards in your hand have a +3000 Counter.\n[Activate: Main] [Once Per Turn] DON!! −1: Play up to 1 Stage card with a cost of 5 or less from your hand.",
+	effects: {
+		"effects": [{
+			"trigger": "activateMain",
+			"costs": [{
+				"cost": "returnDon",
+				"amount": 1
+			}],
+			"actions": [{
+				"action": "play",
+				"source": {
+					"player": "self",
+					"zone": "hand"
+				},
+				"count": {
+					"amount": 1,
+					"upTo": true
+				},
+				"filters": [{
+					"filter": "cardCategory",
+					"value": "stage"
+				}, {
+					"filter": "cost",
+					"comparison": "lte",
+					"value": 5
+				}]
+			}],
+			"optional": true,
+			"oncePerTurn": true
+		}],
+		"permanentEffects": [{ "actions": [{
+			"action": "modifyCounter",
+			"target": {
+				"player": "self",
+				"zones": ["hand"],
+				"count": { "amount": "all" },
+				"filters": [{
+					"filter": "cardCategory",
+					"value": "stage"
+				}]
+			},
+			"value": 3e3
+		}] }]
+	},
+	i18n: op18Franky021I18n
+};
+//#endregion
+//#region ../cards/src/cards/leaders/op18-022-monkey-d-luffy.i18n.ts
+const op18MonkeyDLuffy022I18n = { en: {
+	name: "Monkey.D.Luffy",
+	effect: "[DON!!×3] [When Attacking] [Once Per Turn] You may set this Leader as active. If you do, this Leader will not become active in your next Refresh Phase.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-022_Xlfdzo3.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/leaders/op18-022-monkey-d-luffy.ts
+const op18MonkeyDLuffy022 = {
+	id: "OP18-022",
+	canonicalId: "OP18-022",
+	slug: "monkey-d-luffy/op18-022",
+	name: "Monkey.D.Luffy",
+	printings: [{
+		id: "OP18-022",
+		artId: "OP18-022",
+		setCode: "OP18",
+		collectorNumber: "022",
+		rarity: "L",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-022_Xlfdzo3.jpg",
+		label: "Monkey.D.Luffy (022)"
+	}, {
+		id: "OP18-022_p1",
+		artId: "OP18-022_p1",
+		setCode: "OP18",
+		collectorNumber: "022",
+		rarity: "L",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-022_p1_aJL5Uzl.jpg",
+		label: "Monkey.D.Luffy (022) (Alternate Art)"
+	}],
+	cardType: "leader",
+	color: ["green"],
+	rarity: "L",
+	setId: "OP18",
+	power: 5e3,
+	life: 5,
+	traits: ["Water Seven", "Straw Hat Crew"],
+	attribute: "strike",
+	effect: "[DON!! x3] [When Attacking] [Once Per Turn] You may set this Leader as active. If you do, this Leader will not become active in your next Refresh Phase.",
+	effects: { "effects": [{
+		"trigger": "whenAttacking",
+		"conditions": [{
+			"condition": "donAttached",
+			"amount": 3
+		}],
+		"actions": [{
+			"action": "optional",
+			"actions": [{
+				"action": "setActive",
+				"target": {
+					"player": "self",
+					"zones": ["leader"],
+					"count": { "amount": 1 },
+					"self": true
+				}
+			}, {
+				"action": "freeze",
+				"target": {
+					"player": "self",
+					"zones": ["leader"],
+					"count": { "amount": 1 },
+					"self": true
+				},
+				"refreshPlayer": "self"
+			}]
+		}],
+		"oncePerTurn": true
+	}] },
+	i18n: op18MonkeyDLuffy022I18n
+};
+//#endregion
+//#region ../cards/src/cards/leaders/op18-041-ms-all-sunday.i18n.ts
+const op18MsAllSunday041I18n = { en: {
+	name: "Ms. All Sunday",
+	effect: "When your Character with a type including \"Baroque Works\" and 3000 base power or more is K.O.'d, draw 1 card, and your opponent trashes 1 card from their hand.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-041_ONrzoDM.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/leaders/op18-041-ms-all-sunday.ts
+const op18MsAllSunday041 = {
+	id: "OP18-041",
+	canonicalId: "OP18-041",
+	slug: "ms-all-sunday/op18-041",
+	name: "Ms. All Sunday",
+	printings: [{
+		id: "OP18-041",
+		artId: "OP18-041",
+		setCode: "OP18",
+		collectorNumber: "041",
+		rarity: "L",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-041_ONrzoDM.jpg"
+	}, {
+		id: "OP18-041_p1",
+		artId: "OP18-041_p1",
+		setCode: "OP18",
+		collectorNumber: "041",
+		rarity: "L",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-041_p1_VGcStd9.jpg",
+		label: "Ms. All Sunday (Alternate Art)"
+	}],
+	cardType: "leader",
+	color: ["blue"],
+	rarity: "L",
+	setId: "OP18",
+	power: 5e3,
+	life: 5,
+	traits: ["Baroque Works"],
+	attribute: "wisdom",
+	effect: "When your Character with a type including \"Baroque Works\" and 3000 base power or more is K.O.'d, draw 1 card, and your opponent trashes 1 card from their hand.",
+	effects: { "effects": [{
+		"trigger": "whenCharacterKod",
+		"actions": [{
+			"action": "draw",
+			"player": "self",
+			"amount": 1
+		}, {
+			"action": "trashFromHand",
+			"player": "opponent",
+			"amount": 1
+		}],
+		"eventFilter": {
+			"player": "self",
+			"filters": [{
+				"filter": "trait",
+				"value": "Baroque Works",
+				"match": "includes"
+			}, {
+				"filter": "basePower",
+				"comparison": "gte",
+				"value": 3e3
+			}]
+		}
+	}] },
+	i18n: op18MsAllSunday041I18n
+};
+//#endregion
+//#region ../cards/src/cards/leaders/op18-060-saint-gunko.i18n.ts
+const op18SaintGunko060I18n = { en: {
+	name: "Saint Gunko",
+	effect: "[Once Per Turn] When a Character is played from your trash, draw 2 cards and trash 1 card from your hand. [Activate: Main] [Once Per Turn] You may trash 1 card from your hand: If you have a Character with 8000 base power or more, add up to 1 DON!! card as active from your DON!! deck.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-060.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/leaders/op18-060-saint-gunko.ts
+const op18SaintGunko060 = {
+	id: "OP18-060",
+	canonicalId: "OP18-060",
+	slug: "saint-gunko/op18-060",
+	name: "Saint Gunko",
+	printings: [
+		{
+			id: "OP18-060",
+			artId: "OP18-060",
+			setCode: "OP18",
+			collectorNumber: "060",
+			rarity: "L",
+			imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-060.jpg",
+			label: "Saint Gunko (060)"
+		},
+		{
+			id: "OP18-060_p1",
+			artId: "OP18-060_p2",
+			setCode: "OP18",
+			collectorNumber: "060",
+			rarity: "L",
+			imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-060_p2.jpg",
+			label: "Saint Gunko (060) (Super Leader Alternate Art)"
+		},
+		{
+			id: "OP18-060_p2",
+			artId: "OP18-060_p1",
+			setCode: "OP18",
+			collectorNumber: "060",
+			rarity: "L",
+			imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-060_p1.jpg",
+			label: "Saint Gunko (060) (Alternate Art)"
+		}
+	],
+	cardType: "leader",
+	color: ["purple", "black"],
+	rarity: "L",
+	setId: "OP18",
+	power: 5e3,
+	life: 4,
+	traits: ["Celestial Dragons", "Holy Knights of God"],
+	attribute: "special",
+	effect: "[Once Per Turn] When a Character is played from your trash, draw 2 cards and trash 1 card from your hand.\n[Activate: Main] [Once Per Turn] You may trash 1 card from your hand: If you have a Character with 8000 base power or more, add up to 1 DON!! card as active from your DON!! deck.",
+	effects: { "effects": [{
+		"trigger": "whenYouPlayCharacter",
+		"conditions": [{
+			"condition": "triggerEventFromZone",
+			"zone": "trash"
+		}],
+		"actions": [{
+			"action": "draw",
+			"player": "self",
+			"amount": 2
+		}, {
+			"action": "trashFromHand",
+			"player": "self",
+			"amount": 1
+		}],
+		"oncePerTurn": true
+	}, {
+		"trigger": "activateMain",
+		"costs": [{
+			"cost": "trashFromHand",
+			"amount": 1
+		}],
+		"actions": [{
+			"action": "addDon",
+			"count": {
+				"amount": 1,
+				"upTo": true
+			},
+			"state": "active",
+			"condition": {
+				"condition": "hasCard",
+				"player": "self",
+				"zone": "character",
+				"filters": [{
+					"filter": "basePower",
+					"comparison": "gte",
+					"value": 8e3
+				}]
+			}
+		}],
+		"optional": true,
+		"oncePerTurn": true
+	}] },
+	i18n: op18SaintGunko060I18n
+};
+//#endregion
+//#region ../cards/src/cards/leaders/op18-079-spandam.i18n.ts
+const op18Spandam079I18n = { en: {
+	name: "Spandam",
+	effect: "[Activate: Main] You may rest 2 of your DON!! cards and this Leader and trash 1 card with a type including \"CP\" from your hand: Add up to 1 card from the top of your deck to the top of your Life cards.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-079.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/leaders/op18-079-spandam.ts
+const op18Spandam079 = {
+	id: "OP18-079",
+	canonicalId: "OP18-079",
+	slug: "spandam/op18-079",
+	name: "Spandam",
+	printings: [{
+		id: "OP18-079",
+		artId: "OP18-079",
+		setCode: "OP18",
+		collectorNumber: "079",
+		rarity: "L",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-079.jpg",
+		label: "Spandam (079)"
+	}, {
+		id: "OP18-079_p1",
+		artId: "OP18-079_p1",
+		setCode: "OP18",
+		collectorNumber: "079",
+		rarity: "L",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-079_p1.jpg",
+		label: "Spandam (079) (Alternate Art)"
+	}],
+	cardType: "leader",
+	color: ["black", "yellow"],
+	rarity: "L",
+	setId: "OP18",
+	power: 5e3,
+	life: 4,
+	traits: ["CP9"],
+	attribute: "slash",
+	effect: "[Activate: Main] You may rest 2 of your DON!! cards and this Leader and trash 1 card with a type including \"CP\" from your hand: Add up to 1 card from the top of your deck to the top of your Life cards.",
+	effects: { "effects": [{
+		"trigger": "activateMain",
+		"costs": [
+			{
+				"cost": "restDon",
+				"amount": 2
+			},
+			{ "cost": "restThisCard" },
+			{
+				"cost": "trashFromHand",
+				"amount": 1,
+				"filters": [{
+					"filter": "trait",
+					"value": "CP",
+					"match": "includes"
+				}]
+			}
+		],
+		"actions": [{
+			"action": "addToLife",
+			"target": {
+				"player": "self",
+				"zones": ["deck"],
+				"count": {
+					"amount": 1,
+					"upTo": true
+				}
+			},
+			"position": "top"
+		}],
+		"optional": true
+	}] },
+	i18n: op18Spandam079I18n
+};
+//#endregion
+//#region ../cards/src/cards/leaders/p-700-monkey-d-luffy-release-event-leader.i18n.ts
+const pMonkeyDLuffyReleaseEventLeader700I18n = { en: {
+	name: "Monkey.D.Luffy (Release Event Leader)",
+	effect: "This Leader can only be used in designated events according to the rules.This Leader is treated as a card with all card names, types, and attributes according to the rules."
+} };
+//#endregion
+//#region ../cards/src/cards/leaders/p-700-monkey-d-luffy-release-event-leader.ts
+const pMonkeyDLuffyReleaseEventLeader700 = {
+	id: "P-700",
+	canonicalId: "P-700",
+	slug: "monkey-d-luffy-release-event-leader/p-700",
+	name: "Monkey.D.Luffy",
+	printings: [{
+		id: "P-700",
+		artId: "P-700",
+		setCode: "P",
+		collectorNumber: "700",
+		rarity: "P",
+		imageUrl: ""
+	}],
+	cardType: "leader",
+	color: [
+		"blue",
+		"green",
+		"purple",
+		"red",
+		"black",
+		"yellow"
+	],
+	rarity: "P",
+	setId: "P",
+	power: 5e3,
+	life: 5,
+	traits: ["Straw Hat Crew"],
+	attribute: "strike",
+	effect: "This Leader can only be used in designated events according to the rules.This Leader is treated as a card with all card names, types, and attributes according to the rules.",
+	designatedEventsOnly: true,
+	rulesIdentity: {
+		"allNames": true,
+		"allTraits": true,
+		"allAttributes": true
+	},
+	i18n: pMonkeyDLuffyReleaseEventLeader700I18n
+};
+//#endregion
+//#region ../cards/src/cards/leaders/p-800-monkey-d-luffy-leader-pack-sealed-battle-2023-vol-1.i18n.ts
+const pMonkeyDLuffyLeaderPackSealedBattle2023Vol1800I18n = { en: {
+	name: "Monkey.D.Luffy (Leader Pack) (Sealed Battle 2023 Vol. 1)",
+	effect: "This Leader can only be used in designated events according to the rules.This Leader is treated as a card with all card names, types, and attributes according to the rules.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/Monkey.D.Luffy_Leader_Pack_Sealed_Battle_2023_Vol._1_img.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/leaders/p-800-monkey-d-luffy-leader-pack-sealed-battle-2023-vol-1.ts
+const pMonkeyDLuffyLeaderPackSealedBattle2023Vol1800 = {
+	id: "P-800",
+	canonicalId: "P-800",
+	slug: "monkey-d-luffy-leader-pack-sealed-battle-2023-vol-1/p-800",
+	name: "Monkey.D.Luffy",
+	printings: [{
+		id: "P-800",
+		artId: "P-800",
+		setCode: "P",
+		collectorNumber: "800",
+		rarity: "L",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/Monkey.D.Luffy_Leader_Pack_Sealed_Battle_2023_Vol._1_img.jpg"
+	}, {
+		id: "P-800_p1",
+		artId: "P-800_pr1",
+		setCode: "P",
+		collectorNumber: "800",
+		rarity: "L",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/Monkey.D.Luffy_Leader_Pack_-_Live_Action_Sealed_Battle_2023_Vol._1_img.jpg",
+		label: "Monkey.D.Luffy (Leader Pack - Live Action) (Sealed Battle 2023 Vol. 1)"
+	}],
+	cardType: "leader",
+	color: [
+		"blue",
+		"green",
+		"purple",
+		"red",
+		"black",
+		"yellow"
+	],
+	rarity: "L",
+	setId: "P",
+	power: 5e3,
+	life: 4,
+	traits: ["Straw Hat Crew"],
+	attribute: "strike",
+	effect: "This Leader can only be used in designated events according to the rules.This Leader is treated as a card with all card names, types, and attributes according to the rules.",
+	designatedEventsOnly: true,
+	rulesIdentity: {
+		"allNames": true,
+		"allTraits": true,
+		"allAttributes": true
+	},
+	i18n: pMonkeyDLuffyLeaderPackSealedBattle2023Vol1800I18n
+};
+//#endregion
+//#region ../cards/src/cards/leaders/p-900-monkey-d-luffy-sealed-battle-2024-vol-2.i18n.ts
+const pMonkeyDLuffySealedBattle2024Vol2900I18n = { en: {
+	name: "Monkey.D.Luffy (Sealed Battle 2024 Vol. 2)",
+	effect: "This Leader can only be used in designated events according to the rules.This Leader is treated as a card with all card names, types, and attributes according to the rules.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/Monkey.D.Luffy_Sealed_Battle_2024_Vol._2_img.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/leaders/p-900-monkey-d-luffy-sealed-battle-2024-vol-2.ts
+const pMonkeyDLuffySealedBattle2024Vol2900 = {
+	id: "P-900",
+	canonicalId: "P-900",
+	slug: "monkey-d-luffy-sealed-battle-2024-vol-2/p-900",
+	name: "Monkey.D.Luffy",
+	printings: [{
+		id: "P-900",
+		artId: "P-900",
+		setCode: "P",
+		collectorNumber: "900",
+		rarity: "L",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/Monkey.D.Luffy_Sealed_Battle_2024_Vol._2_img.jpg"
+	}],
+	cardType: "leader",
+	color: [
+		"blue",
+		"green",
+		"purple",
+		"red",
+		"black",
+		"yellow"
+	],
+	rarity: "L",
+	setId: "P",
+	power: 5e3,
+	life: 5,
+	traits: ["Straw Hat Crew"],
+	attribute: "strike",
+	effect: "This Leader can only be used in designated events according to the rules.This Leader is treated as a card with all card names, types, and attributes according to the rules.",
+	designatedEventsOnly: true,
+	rulesIdentity: {
+		"allNames": true,
+		"allTraits": true,
+		"allAttributes": true
+	},
+	i18n: pMonkeyDLuffySealedBattle2024Vol2900I18n
+};
+//#endregion
 //#region ../cards/src/cards/stages/eb01-030-loguetown.ts
 const eb01Loguetown030 = {
 	id: "EB01-030",
@@ -175987,6 +188381,380 @@ const pMerryGo142 = {
 	} }
 };
 //#endregion
+//#region ../cards/src/cards/stages/op18-075-thousand-sunny.i18n.ts
+const op18ThousandSunny075I18n = { en: {
+	name: "Thousand Sunny",
+	effect: "[On Play] Draw 1 card, then add up to 1 DON!! card as rested from your DON!! deck.\n[Activate: Main] DON!! -2, you may rest this Stage: Set up to 1 of your {Straw Hat Crew} type Characters with 7000 power or less as active.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-075_jiwcEY3.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/stages/op18-075-thousand-sunny.ts
+const op18ThousandSunny075 = {
+	id: "OP18-075",
+	canonicalId: "OP18-075",
+	slug: "thousand-sunny/op18-075",
+	name: "Thousand Sunny",
+	printings: [{
+		id: "OP18-075",
+		artId: "OP18-075",
+		setCode: "OP18",
+		collectorNumber: "075",
+		rarity: "R",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-075_jiwcEY3.jpg"
+	}],
+	cardType: "stage",
+	color: ["purple"],
+	rarity: "R",
+	setId: "OP18",
+	cost: 5,
+	traits: ["Straw Hat Crew"],
+	effect: "[On Play] Draw 1 card, then add up to 1 DON!! card as rested from your DON!! deck.\n[Activate: Main] DON!! −2, you may rest this Stage: Set up to 1 of your {Straw Hat Crew} type Characters with 7000 power or less as active.",
+	effects: { "effects": [{
+		"trigger": "onPlay",
+		"actions": [{
+			"action": "draw",
+			"player": "self",
+			"amount": 1
+		}, {
+			"action": "addDon",
+			"count": {
+				"amount": 1,
+				"upTo": true
+			},
+			"state": "rested"
+		}]
+	}, {
+		"trigger": "activateMain",
+		"costs": [{
+			"cost": "returnDon",
+			"amount": 2
+		}, { "cost": "restThisCard" }],
+		"actions": [{
+			"action": "setActive",
+			"target": {
+				"player": "self",
+				"zones": ["character"],
+				"count": {
+					"amount": 1,
+					"upTo": true
+				},
+				"filters": [{
+					"filter": "trait",
+					"value": "Straw Hat Crew",
+					"match": "exact"
+				}, {
+					"filter": "power",
+					"comparison": "lte",
+					"value": 7e3
+				}]
+			}
+		}],
+		"optional": true
+	}] },
+	i18n: op18ThousandSunny075I18n
+};
+//#endregion
+//#region ../cards/src/cards/stages/op18-076-shark-submerge-3.i18n.ts
+const op18SharkSubmerge3076I18n = { en: {
+	name: "Shark Submerge 3",
+	effect: "[On Play] Draw 1 card, then add up to 1 DON!! card as rested from your DON!! deck.\n[On Your Opponent's Attack] You may rest this Stage: Your Leader with 5000 power or less and up to 2 of your Characters gain +1000 power during this turn.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-076_PwuGxhr.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/stages/op18-076-shark-submerge-3.ts
+const op18SharkSubmerge3076 = {
+	id: "OP18-076",
+	canonicalId: "OP18-076",
+	slug: "shark-submerge-3/op18-076",
+	name: "Shark Submerge 3",
+	printings: [{
+		id: "OP18-076",
+		artId: "OP18-076",
+		setCode: "OP18",
+		collectorNumber: "076",
+		rarity: "UC",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-076_PwuGxhr.jpg"
+	}],
+	cardType: "stage",
+	color: ["purple"],
+	rarity: "UC",
+	setId: "OP18",
+	cost: 5,
+	traits: ["Straw Hat Crew"],
+	effect: "[On Play] Draw 1 card, then add up to 1 DON!! card as rested from your DON!! deck.\n[On Your Opponent's Attack] You may rest this Stage: Your Leader with 5000 power or less and up to 2 of your Characters gain +1000 power during this turn.",
+	effects: { "effects": [{
+		"trigger": "onPlay",
+		"actions": [{
+			"action": "draw",
+			"player": "self",
+			"amount": 1
+		}, {
+			"action": "addDon",
+			"count": {
+				"amount": 1,
+				"upTo": true
+			},
+			"state": "rested"
+		}]
+	}, {
+		"trigger": "onOpponentAttack",
+		"costs": [{ "cost": "restThisCard" }],
+		"actions": [{
+			"action": "modifyPower",
+			"target": {
+				"player": "self",
+				"zones": ["leader"],
+				"count": { "amount": 1 },
+				"filters": [{
+					"filter": "power",
+					"comparison": "lte",
+					"value": 5e3
+				}]
+			},
+			"value": 1e3,
+			"duration": "thisTurn"
+		}, {
+			"action": "modifyPower",
+			"target": {
+				"player": "self",
+				"zones": ["character"],
+				"count": {
+					"amount": 2,
+					"upTo": true
+				}
+			},
+			"value": 1e3,
+			"duration": "thisTurn"
+		}],
+		"optional": true
+	}] },
+	i18n: op18SharkSubmerge3076I18n
+};
+//#endregion
+//#region ../cards/src/cards/stages/op18-077-white-hobby-horse-1.i18n.ts
+const op18WhiteHobbyHorse1077I18n = { en: {
+	name: "White Hobby Horse 1",
+	effect: "[On Play] Draw 1 card, then add up to 1 DON!! card as rested from your DON!! deck.\n[Activate:Main] You may rest this Stage: Up to 1 of your {Straw Hat Crew} type Characters gains [Rush: Character] during this turn.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-077_ltoWChu.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/stages/op18-077-white-hobby-horse-1.ts
+const op18WhiteHobbyHorse1077 = {
+	id: "OP18-077",
+	canonicalId: "OP18-077",
+	slug: "white-hobby-horse-1/op18-077",
+	name: "White Hobby Horse 1",
+	printings: [{
+		id: "OP18-077",
+		artId: "OP18-077",
+		setCode: "OP18",
+		collectorNumber: "077",
+		rarity: "UC",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-077_ltoWChu.jpg"
+	}],
+	cardType: "stage",
+	color: ["purple"],
+	rarity: "UC",
+	setId: "OP18",
+	cost: 5,
+	traits: ["Straw Hat Crew"],
+	effect: "[On Play] Draw 1 card, then add up to 1 DON!! card as rested from your DON!! deck.\n[Activate: Main] You may rest this Stage: Up to 1 of your {Straw Hat Crew} type Characters gains [Rush: Character] during this turn.",
+	effects: { "effects": [{
+		"trigger": "onPlay",
+		"actions": [{
+			"action": "draw",
+			"player": "self",
+			"amount": 1
+		}, {
+			"action": "addDon",
+			"count": {
+				"amount": 1,
+				"upTo": true
+			},
+			"state": "rested"
+		}]
+	}, {
+		"trigger": "activateMain",
+		"costs": [{ "cost": "restThisCard" }],
+		"actions": [{
+			"action": "grantKeyword",
+			"target": {
+				"player": "self",
+				"zones": ["character"],
+				"count": {
+					"amount": 1,
+					"upTo": true
+				},
+				"filters": [{
+					"filter": "trait",
+					"value": "Straw Hat Crew",
+					"match": "exact"
+				}]
+			},
+			"keyword": "rushCharacter",
+			"duration": "thisTurn"
+		}],
+		"optional": true
+	}] },
+	i18n: op18WhiteHobbyHorse1077I18n
+};
+//#endregion
+//#region ../cards/src/cards/stages/op18-078-mini-merry.i18n.ts
+const op18MiniMerry078I18n = { en: {
+	name: "Mini-Merry",
+	effect: "[On Play] Draw 1 card, then add up to 1 DON!! card as rested from your DON!! deck.\n[Activate: Main] You may rest this Stage: Give up to a total of 4 of your Leader or Characters 1 rested DON!! Card each.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-078_XnsWySm.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/stages/op18-078-mini-merry.ts
+const op18MiniMerry078 = {
+	id: "OP18-078",
+	canonicalId: "OP18-078",
+	slug: "mini-merry/op18-078",
+	name: "Mini-Merry",
+	printings: [{
+		id: "OP18-078",
+		artId: "OP18-078",
+		setCode: "OP18",
+		collectorNumber: "078",
+		rarity: "UC",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-078_XnsWySm.jpg"
+	}],
+	cardType: "stage",
+	color: ["purple"],
+	rarity: "UC",
+	setId: "OP18",
+	cost: 5,
+	traits: ["Straw Hat Crew"],
+	effect: "[On Play] Draw 1 card, then add up to 1 DON!! card as rested from your DON!! deck.\n[Activate: Main] You may rest this Stage: Give up to a total of 4 of your Leader or Characters 1 rested DON!! Card each.",
+	effects: { "effects": [{
+		"trigger": "onPlay",
+		"actions": [{
+			"action": "draw",
+			"player": "self",
+			"amount": 1
+		}, {
+			"action": "addDon",
+			"count": {
+				"amount": 1,
+				"upTo": true
+			},
+			"state": "rested"
+		}]
+	}, {
+		"trigger": "activateMain",
+		"costs": [{ "cost": "restThisCard" }],
+		"actions": [{
+			"action": "giveDon",
+			"target": {
+				"player": "self",
+				"zones": ["leader", "character"],
+				"count": {
+					"amount": 4,
+					"upTo": true
+				}
+			},
+			"count": {
+				"amount": 1,
+				"upTo": true
+			},
+			"donState": "rested",
+			"distribution": "each"
+		}],
+		"optional": true
+	}] },
+	i18n: op18MiniMerry078I18n
+};
+//#endregion
+//#region ../cards/src/cards/stages/op18-097-abyss-pentagram.i18n.ts
+const op18AbyssPentagram097I18n = { en: {
+	name: "Abyss Pentagram",
+	effect: "If your Leader has the {Celestial Dragons} type, the cost of playing {Holy Knights of God} or {Five Elders} type Character cards with a cost of 2 or more from your hand will be reduced by 1.\n[On Play] Draw 1 card and trash 2 cards from the top of your deck.",
+	imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-097_ikmw6h1.jpg"
+} };
+//#endregion
+//#region ../cards/src/cards/stages/op18-097-abyss-pentagram.ts
+const op18AbyssPentagram097 = {
+	id: "OP18-097",
+	canonicalId: "OP18-097",
+	slug: "abyss-pentagram/op18-097",
+	name: "Abyss Pentagram",
+	printings: [{
+		id: "OP18-097",
+		artId: "OP18-097",
+		setCode: "OP18",
+		collectorNumber: "097",
+		rarity: "UC",
+		imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-097_ikmw6h1.jpg"
+	}],
+	cardType: "stage",
+	color: ["black"],
+	rarity: "UC",
+	setId: "OP18",
+	cost: 1,
+	traits: [
+		"Celestial Dragons",
+		"Holy Knights of God",
+		"Five Elders"
+	],
+	effect: "If your Leader has the {Celestial Dragons} type, the cost of playing {Holy Knights of God} or {Five Elders} type Character cards with a cost of 2 or more from your hand will be reduced by 1.\n[On Play] Draw 1 card and trash 2 cards from the top of your deck.",
+	effects: {
+		"effects": [{
+			"trigger": "onPlay",
+			"actions": [{
+				"action": "draw",
+				"player": "self",
+				"amount": 1
+			}, {
+				"action": "trashFromDeck",
+				"player": "self",
+				"amount": 2
+			}]
+		}],
+		"permanentEffects": [{
+			"conditions": [{
+				"condition": "leaderTrait",
+				"trait": "Celestial Dragons",
+				"match": "exact"
+			}],
+			"actions": [{
+				"action": "modifyCost",
+				"paymentOnly": true,
+				"value": -1,
+				"target": {
+					"player": "self",
+					"zones": ["hand"],
+					"count": { "amount": "all" },
+					"filters": [
+						{
+							"filter": "cardCategory",
+							"value": "character"
+						},
+						{
+							"filter": "anyOf",
+							"filters": [{
+								"filter": "trait",
+								"value": "Holy Knights of God",
+								"match": "exact"
+							}, {
+								"filter": "trait",
+								"value": "Five Elders",
+								"match": "exact"
+							}]
+						},
+						{
+							"filter": "cost",
+							"comparison": "gte",
+							"value": 2
+						}
+					]
+				}
+			}]
+		}]
+	},
+	i18n: op18AbyssPentagram097I18n
+};
+//#endregion
 //#region ../cards/src/cards/index.ts
 var cards_exports = /* @__PURE__ */ __exportAll({
 	don001: () => don001,
@@ -176206,6 +188974,67 @@ var cards_exports = /* @__PURE__ */ __exportAll({
 	eb04TrafalgarLaw005: () => eb04TrafalgarLaw005,
 	eb04Vegapunk057: () => eb04Vegapunk057,
 	eb04Zeff004: () => eb04Zeff004,
+	eb05Ahiru051: () => eb05Ahiru051,
+	eb05Alvida021: () => eb05Alvida021,
+	eb05Atlas050: () => eb05Atlas050,
+	eb05Baby5004: () => eb05Baby5004,
+	eb05BellMere058: () => eb05BellMere058,
+	eb05BeloBetty005: () => eb05BeloBetty005,
+	eb05BlackMaria037: () => eb05BlackMaria037,
+	eb05BoaHancock028: () => eb05BoaHancock028,
+	eb05Camie012: () => eb05Camie012,
+	eb05CharlotteBrulee054: () => eb05CharlotteBrulee054,
+	eb05CharlottePraline053: () => eb05CharlottePraline053,
+	eb05CharlottePudding059: () => eb05CharlottePudding059,
+	eb05Doll002: () => eb05Doll002,
+	eb05Domino025: () => eb05Domino025,
+	eb05FightAndDieWithMe009: () => eb05FightAndDieWithMe009,
+	eb05Gloriosa052: () => eb05Gloriosa052,
+	eb05HedgehogStinger048: () => eb05HedgehogStinger048,
+	eb05Hibari027: () => eb05Hibari027,
+	eb05Hina026: () => eb05Hina026,
+	eb05IChooseToOpenThisCountryToTheWorldIWantToFightOnYourSide019: () => eb05IChooseToOpenThisCountryToTheWorldIWantToFightOnYourSide019,
+	eb05JewelryBonney001: () => eb05JewelryBonney001,
+	eb05KimonoSleeveCage029: () => eb05KimonoSleeveCage029,
+	eb05Koala041: () => eb05Koala041,
+	eb05LittleSadi024: () => eb05LittleSadi024,
+	eb05LuffyNowSYourChance008: () => eb05LuffyNowSYourChance008,
+	eb05MermaidCafeDancers017: () => eb05MermaidCafeDancers017,
+	eb05MissBuckinghamStussy006: () => eb05MissBuckinghamStussy006,
+	eb05Monet007: () => eb05Monet007,
+	eb05MsFatherSDay044: () => eb05MsFatherSDay044,
+	eb05MsMonday045: () => eb05MsMonday045,
+	eb05MyNameIsShirahoshi020: () => eb05MyNameIsShirahoshi020,
+	eb05Nami055: () => eb05Nami055,
+	eb05Nami061: () => eb05Nami061,
+	eb05NicoOlvia056: () => eb05NicoOlvia056,
+	eb05NicoRobin010: () => eb05NicoRobin010,
+	eb05NicoRobin016: () => eb05NicoRobin016,
+	eb05NicoRobin033: () => eb05NicoRobin033,
+	eb05Nojiko057: () => eb05Nojiko057,
+	eb05Octopako022: () => eb05Octopako022,
+	eb05Osome023: () => eb05Osome023,
+	eb05Otohime011: () => eb05Otohime011,
+	eb05Pasia003: () => eb05Pasia003,
+	eb05Perona043: () => eb05Perona043,
+	eb05PinkHornet039: () => eb05PinkHornet039,
+	eb05Rebecca018: () => eb05Rebecca018,
+	eb05Ripley047: () => eb05Ripley047,
+	eb05Russian038: () => eb05Russian038,
+	eb05Shinobu042: () => eb05Shinobu042,
+	eb05Shirahoshi014: () => eb05Shirahoshi014,
+	eb05Shirley013: () => eb05Shirley013,
+	eb05SpecialHollow049: () => eb05SpecialHollow049,
+	eb05Speed035: () => eb05Speed035,
+	eb05Sugar034: () => eb05Sugar034,
+	eb05TakeCareEverybody030: () => eb05TakeCareEverybody030,
+	eb05TakeCareOfLilith060: () => eb05TakeCareOfLilith060,
+	eb05Tashigi015: () => eb05Tashigi015,
+	eb05Tsuru036: () => eb05Tsuru036,
+	eb05Ulti032: () => eb05Ulti032,
+	eb05VinsmokeReiju031: () => eb05VinsmokeReiju031,
+	eb05Yamato046: () => eb05Yamato046,
+	eb05YouNeedMeDonTYou040: () => eb05YouNeedMeDonTYou040,
 	eventLeaderMonkeyDLuffy: () => eventLeaderMonkeyDLuffy,
 	op01Alvida064: () => op01Alvida064,
 	op01Arlong063: () => op01Arlong063,
@@ -178284,6 +191113,125 @@ var cards_exports = /* @__PURE__ */ __exportAll({
 	op17XDrake075: () => op17XDrake075,
 	op17Yamato074: () => op17Yamato074,
 	op17Yasopp031: () => op17Yasopp031,
+	op18AbyssPentagram097: () => op18AbyssPentagram097,
+	op18Accelegator043: () => op18Accelegator043,
+	op18AtomicDicer057: () => op18AtomicDicer057,
+	op18Banban033: () => op18Banban033,
+	op18Blueno110: () => op18Blueno110,
+	op18Brogy091: () => op18Brogy091,
+	op18Brook090: () => op18Brook090,
+	op18Buggy032: () => op18Buggy032,
+	op18BusterCall117: () => op18BusterCall117,
+	op18CanYouPleaseSailOnTheShipIMade074: () => op18CanYouPleaseSailOnTheShipIMade074,
+	op18CatarinaDevon082: () => op18CatarinaDevon082,
+	op18Cerberus085: () => op18Cerberus085,
+	op18Chaka008: () => op18Chaka008,
+	op18CharlotteSmoothie067: () => op18CharlotteSmoothie067,
+	op18Chimney028: () => op18Chimney028,
+	op18DiableJambeFlambeShot040: () => op18DiableJambeFlambeShot040,
+	op18Doberman106: () => op18Doberman106,
+	op18Dorry089: () => op18Dorry089,
+	op18Eyelashes015: () => op18Eyelashes015,
+	op18Franky021: () => op18Franky021,
+	op18Franky034: () => op18Franky034,
+	op18Fukurou109: () => op18Fukurou109,
+	op18Funkfreed108: () => op18Funkfreed108,
+	op18Gaimon023: () => op18Gaimon023,
+	op18Goldberg086: () => op18Goldberg086,
+	op18Gonbe025: () => op18Gonbe025,
+	op18GumGumGiantAxe039: () => op18GumGumGiantAxe039,
+	op18Hack042: () => op18Hack042,
+	op18HeeHeeHeeISmellAdventure094: () => op18HeeHeeHeeISmellAdventure094,
+	op18ILlMakeTheCall096: () => op18ILlMakeTheCall096,
+	op18IMLateIMVeryLate095: () => op18IMLateIMVeryLate095,
+	op18IPrayForYourSuccess059: () => op18IPrayForYourSuccess059,
+	op18Iceburg061: () => op18Iceburg061,
+	op18Igaram002: () => op18Igaram002,
+	op18IronBodyEmptyTree116: () => op18IronBodyEmptyTree116,
+	op18Jabra103: () => op18Jabra103,
+	op18Jerry102: () => op18Jerry102,
+	op18Kaku099: () => op18Kaku099,
+	op18Kalifa100: () => op18Kalifa100,
+	op18Karoo001: () => op18Karoo001,
+	op18Karoo004: () => op18Karoo004,
+	op18KiwiMozu063: () => op18KiwiMozu063,
+	op18Kokoro024: () => op18Kokoro024,
+	op18Koza006: () => op18Koza006,
+	op18Kumadori101: () => op18Kumadori101,
+	op18KungFuJugon005: () => op18KungFuJugon005,
+	op18LetSGoKaroo018: () => op18LetSGoKaroo018,
+	op18MichaelHoichael035: () => op18MichaelHoichael035,
+	op18MiniMerry078: () => op18MiniMerry078,
+	op18Momonga111: () => op18Momonga111,
+	op18MonkeyDLuffy016: () => op18MonkeyDLuffy016,
+	op18MonkeyDLuffy022: () => op18MonkeyDLuffy022,
+	op18MonkeyDLuffy036: () => op18MonkeyDLuffy036,
+	op18MonkeyDLuffy118: () => op18MonkeyDLuffy118,
+	op18Mr0MsAllSunday046: () => op18Mr0MsAllSunday046,
+	op18Mr13MsFriday056: () => op18Mr13MsFriday056,
+	op18Mr1DazBonez047: () => op18Mr1DazBonez047,
+	op18Mr1MissDoublefinger048: () => op18Mr1MissDoublefinger048,
+	op18Mr2BonKurei049: () => op18Mr2BonKurei049,
+	op18Mr3MissGoldenweek050: () => op18Mr3MissGoldenweek050,
+	op18Mr4MissMerryChristmas051: () => op18Mr4MissMerryChristmas051,
+	op18Mr5MissValentine052: () => op18Mr5MissValentine052,
+	op18Mr7MissFatherSDay053: () => op18Mr7MissFatherSDay053,
+	op18Mr8MsMonday054: () => op18Mr8MsMonday054,
+	op18Mr9MsWednesday055: () => op18Mr9MsWednesday055,
+	op18MrBeansMissKatherina044: () => op18MrBeansMissKatherina044,
+	op18MrPrince045: () => op18MrPrince045,
+	op18MsAllSunday041: () => op18MsAllSunday041,
+	op18Nami030: () => op18Nami030,
+	op18NefeltariVivi011: () => op18NefeltariVivi011,
+	op18Nero107: () => op18Nero107,
+	op18NicoRobin031: () => op18NicoRobin031,
+	op18Oars081: () => op18Oars081,
+	op18OimoKashii062: () => op18OimoKashii062,
+	op18Onigumo098: () => op18Onigumo098,
+	op18Pell013: () => op18Pell013,
+	op18Pincers012: () => op18Pincers012,
+	op18PortgasDAce014: () => op18PortgasDAce014,
+	op18Quack019: () => op18Quack019,
+	op18RobLucci113: () => op18RobLucci113,
+	op18RoronoaZoro017: () => op18RoronoaZoro017,
+	op18RoronoaZoro092: () => op18RoronoaZoro092,
+	op18SaintGunko060: () => op18SaintGunko060,
+	op18SaintGunko065: () => op18SaintGunko065,
+	op18SaintGunko084: () => op18SaintGunko084,
+	op18SaintKillingham064: () => op18SaintKillingham064,
+	op18SaintKillingham083: () => op18SaintKillingham083,
+	op18SaintShamrock119: () => op18SaintShamrock119,
+	op18SaintSommers088: () => op18SaintSommers088,
+	op18Sanji026: () => op18Sanji026,
+	op18SeaCat003: () => op18SeaCat003,
+	op18SenorPink068: () => op18SenorPink068,
+	op18SharkSubmerge3076: () => op18SharkSubmerge3076,
+	op18ShootDownThatFlag038: () => op18ShootDownThatFlag038,
+	op18Sleeptids093: () => op18Sleeptids093,
+	op18Smoker007: () => op18Smoker007,
+	op18SodomuGomora069: () => op18SodomuGomora069,
+	op18Spandam079: () => op18Spandam079,
+	op18Spandam105: () => op18Spandam105,
+	op18Stansen087: () => op18Stansen087,
+	op18StopFighting020: () => op18StopFighting020,
+	op18Strawberry104: () => op18Strawberry104,
+	op18SuperSpotBilledDuckTroops009: () => op18SuperSpotBilledDuckTroops009,
+	op18TBone073: () => op18TBone073,
+	op18TenFingerPistol115: () => op18TenFingerPistol115,
+	op18TheFrankyFamily072: () => op18TheFrankyFamily072,
+	op18ThisKingdomIsDoomedYouCanTSaveIt058: () => op18ThisKingdomIsDoomedYouCanTSaveIt058,
+	op18ThousandSunny075: () => op18ThousandSunny075,
+	op18Tom070: () => op18Tom070,
+	op18TonyTonyChopper010: () => op18TonyTonyChopper010,
+	op18TonyTonyChopper029: () => op18TonyTonyChopper029,
+	op18Trebol071: () => op18Trebol071,
+	op18VanAugur080: () => op18VanAugur080,
+	op18Wanze114: () => op18Wanze114,
+	op18WhiteHobbyHorse1077: () => op18WhiteHobbyHorse1077,
+	op18Yamakaji112: () => op18Yamakaji112,
+	op18Yokozuna037: () => op18Yokozuna037,
+	op18Zambai066: () => op18Zambai066,
+	op18ZoroSogeking027: () => op18ZoroSogeking027,
 	pArlong048: () => pArlong048,
 	pBartolomeo018: () => pBartolomeo018,
 	pBellamy039: () => pBellamy039,
@@ -178345,6 +191293,9 @@ var cards_exports = /* @__PURE__ */ __exportAll({
 	pMonkeyDLuffy140: () => pMonkeyDLuffy140,
 	pMonkeyDLuffy157: () => pMonkeyDLuffy157,
 	pMonkeyDLuffy159: () => pMonkeyDLuffy159,
+	pMonkeyDLuffyLeaderPackSealedBattle2023Vol1800: () => pMonkeyDLuffyLeaderPackSealedBattle2023Vol1800,
+	pMonkeyDLuffyReleaseEventLeader700: () => pMonkeyDLuffyReleaseEventLeader700,
+	pMonkeyDLuffySealedBattle2024Vol2900: () => pMonkeyDLuffySealedBattle2024Vol2900,
 	pMorgan026: () => pMorgan026,
 	pMr3Galdino148: () => pMr3Galdino148,
 	pMr5Gem149: () => pMr5Gem149,
@@ -179877,7 +192828,7 @@ function matchesTargetFilter(state, sourceInstanceId, candidateId, filter, obser
 		};
 		case "hasKeyword": return {
 			supported: true,
-			matches: getKeywords(state, candidateId).has(filter.value)
+			matches: getKeywords(state, candidateId).has(filter.value) !== (filter.negate === true)
 		};
 		case "hasTrigger": {
 			const hasTrigger = (card.cardType === "event" || card.cardType === "stage" || card.cardType === "character") && (Boolean(card.trigger) || effectBlocksFor(card, "trigger").length > 0);
@@ -184055,8 +197006,8 @@ function baseCost(card) {
 }
 function getCardCounter(state, instanceId) {
 	const card = getCardForInstance(state, instanceId);
-	if (card.cardType !== "character") return 0;
-	return getPermanentSetCounter(state, instanceId) ?? (card.counter ?? 0) + getPermanentModifierTotal(state, instanceId, "counter");
+	if (card.cardType !== "character" && card.cardType !== "stage") return 0;
+	return getPermanentSetCounter(state, instanceId) ?? ((card.cardType === "character" ? card.counter : void 0) ?? 0) + getPermanentModifierTotal(state, instanceId, "counter");
 }
 /** 2-9: effective Leader characteristic. Physical Life cards are tracked separately. */
 function getLeaderLifeValue(state, instanceId) {
@@ -185082,7 +198033,7 @@ function beginBattleCounterStep(state) {
 	const options = player.hand.map((instanceId) => {
 		const card = getCardForInstance(state, instanceId);
 		const counter = getCardCounter(state, instanceId);
-		const isCharacterCounter = card.cardType === "character" && counter > 0;
+		const isCharacterCounter = (card.cardType === "character" || card.cardType === "stage") && counter > 0;
 		const isEventCounter = card.cardType === "event" && effectBlocksFor(card, "counter").length > 0;
 		return {
 			id: instanceId,
@@ -185178,10 +198129,76 @@ function enqueueBattleDamageEffects(state, battle) {
 		targetInstanceId: battle.targetId
 	}, [defendingSeat]);
 }
+/** Offers "if you would take damage, ... instead" replacements before 1 point of battle damage. */
+function promptForBattleDamageReplacement(state, battle) {
+	const damageRemaining = battle.damageRemaining ?? 0;
+	if (battle.damageReplacementDeclinedAt === damageRemaining) return false;
+	const leaderId = battle.targetId;
+	const defendingSeat = getInstance(state, leaderId).controller;
+	const replacements = findRemovalReplacements(state, leaderId, getInstance(state, battle.attackerId).controller, "battle", new Set(["takeDamage"]), battle.attackerId).filter((candidate) => candidate.controller === defendingSeat);
+	if (replacements.length === 0) return false;
+	const replacementChoices = replacements.map((candidate) => ({
+		id: replacementOptionId(candidate),
+		sourceInstanceId: candidate.sourceInstanceId,
+		replacementEffectIndex: candidate.replacementEffectIndex,
+		replacementEffectKey: candidate.effectKey,
+		replacementAction: candidate.effect.replacementAction,
+		replacementTargetIds: [leaderId]
+	}));
+	createChoicePrompt(state, {
+		choiceKind: replacements.length > 1 ? "chooseOption" : "confirm",
+		seat: defendingSeat,
+		label: `${cardName(getCardForInstance(state, replacements[0].sourceInstanceId))} may replace the damage.`,
+		details: "Apply the replacement effect instead of taking 1 damage?",
+		sourceCardId: getInstance(state, replacements[0].sourceInstanceId).cardId,
+		sourceInstanceId: replacements[0].sourceInstanceId,
+		eventId: battle.id,
+		options: replacements.length > 1 ? [{
+			id: "no",
+			label: "Take the damage",
+			value: "no"
+		}, ...replacementChoices.map((choice) => ({
+			id: choice.id,
+			value: choice.id,
+			label: replacementChoiceLabel(state, choice.sourceInstanceId),
+			targetId: choice.sourceInstanceId
+		}))] : [{
+			id: "no",
+			label: "Take the damage",
+			value: "no"
+		}, {
+			id: "yes",
+			label: "Apply replacement",
+			value: "yes"
+		}],
+		minSelections: 1,
+		maxSelections: 1,
+		context: {
+			battleId: battle.id,
+			replacement: "takeDamage"
+		},
+		resolutionContext: {
+			intent: "battleDamageReplacement",
+			battleId: battle.id,
+			controller: defendingSeat,
+			damageRemaining,
+			replacementChoices
+		}
+	});
+	return true;
+}
 function continueLeaderDamage(state) {
 	const battle = state.battle;
 	if (!battle || battle.damageRemaining === null) return;
 	if (battle.damageRemaining === 0) {
+		if (battle.result !== "hit") {
+			battle.result = "no_damage";
+			enqueueResolution(state, {
+				kind: "battleDamageComplete",
+				battleId: battle.id
+			});
+			return;
+		}
 		enqueueBattleDamageEffects(state, battle);
 		enqueueResolution(state, {
 			kind: "battleDamageComplete",
@@ -185191,6 +198208,7 @@ function continueLeaderDamage(state) {
 	}
 	const defendingSeat = getInstance(state, battle.targetId).controller;
 	const defender = getPlayer(state, defendingSeat);
+	if (!(defender.life.length === 0 && battle.result === "hit") && promptForBattleDamageReplacement(state, battle)) return;
 	if (defender.life.length === 0) {
 		if (battle.result === "hit") {
 			battle.damageRemaining = 0;
@@ -185666,7 +198684,7 @@ function resolvePrompt(state, command, selectedDonIds) {
 				card: getCardForInstance(state, instanceId),
 				counter: getCardCounter(state, instanceId)
 			}));
-			if (selectedCards.some(({ card, counter }) => !(card.cardType === "character" && counter > 0) && !(card.cardType === "event" && effectBlocksFor(card, "counter").length > 0))) return false;
+			if (selectedCards.some(({ card, counter }) => !((card.cardType === "character" || card.cardType === "stage") && counter > 0) && !(card.cardType === "event" && effectBlocksFor(card, "counter").length > 0))) return false;
 			const eventCost = selectedIds.reduce((total, id) => total + (getCardForInstance(state, id).cardType === "event" ? getPaidPlayCost(state, id) : 0), 0);
 			if (eventCost > player.activeDon) return false;
 			if (selectedIds[0] && selectedCards[0]?.card.cardType === "event") revealCardPlay(state, command.seat, selectedIds[0]);
@@ -185686,7 +198704,7 @@ function resolvePrompt(state, command, selectedDonIds) {
 			let counterTotal = 0;
 			for (const instanceId of selectedIds) {
 				const card = getCardForInstance(state, instanceId);
-				if (card.cardType === "character" && getCardCounter(state, instanceId) > 0) {
+				if ((card.cardType === "character" || card.cardType === "stage") && getCardCounter(state, instanceId) > 0) {
 					counterTotal += getCardCounter(state, instanceId);
 					moveCard(state, instanceId, getInstance(state, instanceId).owner, "trash", {
 						faceUp: true,
@@ -185718,6 +198736,39 @@ function resolvePrompt(state, command, selectedDonIds) {
 				kind: selectedIds.length > 0 ? "battleCounterStep" : "battleFinalize",
 				battleId: battle.id
 			});
+			return true;
+		}
+		case "battleDamageReplacement": {
+			const context = prompt.resolutionContext;
+			const battle = state.battle;
+			if (!battle || battle.id !== context.battleId || battle.damageRemaining !== context.damageRemaining || command.seat !== context.controller) return false;
+			const choice = context.replacementChoices.length === 1 && command.optionId === "yes" ? context.replacementChoices[0] : context.replacementChoices.find((candidate) => candidate.id === command.optionId);
+			if (!choice) {
+				if (command.optionId !== "no") return false;
+				battle.damageReplacementDeclinedAt = context.damageRemaining;
+				continueLeaderDamage(state);
+				return true;
+			}
+			getInstance(state, choice.sourceInstanceId).usedEffectKeys.push(choice.replacementEffectKey);
+			battle.damageRemaining = context.damageRemaining - 1;
+			battle.damageReplacementDeclinedAt = void 0;
+			emitLog(state, context.controller, `${cardName(getCardForInstance(state, choice.sourceInstanceId))} replaces 1 damage.`, {
+				sourceInstanceId: choice.sourceInstanceId,
+				eventId: battle.id,
+				visibility: "public"
+			});
+			enqueueResolution(state, {
+				kind: "battleDamageContinue",
+				battleId: battle.id
+			}, { next: true });
+			enqueueResolution(state, {
+				kind: "effectAction",
+				sourceInstanceId: choice.sourceInstanceId,
+				controller: context.controller,
+				action: choice.replacementAction,
+				replacementProcess: extendReplacementProcess(state, choice.sourceInstanceId, choice.replacementEffectKey),
+				previousActionTargetIds: [battle.targetId]
+			}, { next: true });
 			return true;
 		}
 		case "battleKoReplacement": {
@@ -187373,7 +200424,9 @@ function candidatesForTrashCardCost(state, controller, sourceInstanceId, cost) {
 	return [...new Set(cost.options.flatMap((option) => candidatesForCardCostOption(state, controller, sourceInstanceId, option)))];
 }
 function candidatesForKoCharacterCost(state, controller, sourceInstanceId, cost) {
-	return getPlayer(state, controller).characterArea.filter((entry) => Boolean(entry)).filter((instanceId) => !isCharacterRemovalPreventedByPermanentEffect(state, instanceId, controller) && !isKoPreventedByModifier(state, instanceId, sourceInstanceId, "effect")).filter((instanceId) => (cost.filters ?? []).every((filter) => {
+	const player = getPlayer(state, controller);
+	const includesStage = (cost.filters ?? []).some((filter) => filter.filter === "cardCategory" && filter.value === "stage");
+	return [...player.characterArea, ...includesStage ? [player.stageArea] : []].filter((entry) => Boolean(entry)).filter((instanceId) => !isCharacterRemovalPreventedByPermanentEffect(state, instanceId, controller) && !isKoPreventedByModifier(state, instanceId, sourceInstanceId, "effect")).filter((instanceId) => (cost.filters ?? []).every((filter) => {
 		const result = matchesTargetFilter(state, sourceInstanceId, instanceId, filter);
 		return result.supported && result.matches;
 	}));
@@ -189805,7 +202858,7 @@ function processEffectAction(state, controller, sourceInstanceId, action, select
 			return false;
 		}
 		case "activateEffect": {
-			const targetIds = action.target ? resolveActionTargets(state, controller, sourceInstanceId, action, selectedTargetIds, previousActionTargetIds) : [sourceInstanceId];
+			const targetIds = action.previousActionTargets ? previousActionTargetIds ?? [] : action.target ? resolveActionTargets(state, controller, sourceInstanceId, action, selectedTargetIds, previousActionTargetIds) : [sourceInstanceId];
 			if (targetIds === "prompt" || !targetIds) return false;
 			for (const targetId of targetIds) for (const [blockIndex] of effectBlocksForInstance(state, targetId, action.effectTrigger).entries()) enqueueResolution(state, {
 				kind: "effectBlock",
@@ -197855,7 +210908,7 @@ function resolveBattleCounter(state, prompt, policy) {
 	for (const option of prompt.options) {
 		if (option.enabled === false || state.cards[option.id] === void 0) continue;
 		const card = getCardForInstance(state, option.id);
-		if (card.cardType === "character") {
+		if (card.cardType === "character" || card.cardType === "stage") {
 			const value = getCardCounter(state, option.id);
 			if (value > 0) usable.push({
 				id: option.id,
@@ -198059,7 +211112,14 @@ function unknownCards(request) {
 	const ids = [request.deck, ...request.opponents].flatMap((d) => [d.leader_id, ...d.cards.map((c) => c.card_id)]);
 	return [...new Set(ids)].filter((id) => !hasCard(id));
 }
-function playOpponent(request, index) {
+function emit(line) {
+	process.stdout.write(`${JSON.stringify(line)}
+`);
+}
+function yieldToEventLoop() {
+	return new Promise((resolve) => setImmediate(resolve));
+}
+async function playOpponent(request, index) {
 	const opponent = request.opponents[index];
 	const result = {
 		opponent: opponent.name,
@@ -198097,7 +211157,9 @@ function playOpponent(request, index) {
 			}
 		};
 		if (firstPlayer === "south") result.games_going_first++;
-		let reason;
+		let outcome = "stopped";
+		let turns = 0;
+		let reason = "";
 		try {
 			const match = runBotMatch(config, {
 				south: freshAgent(request.bot),
@@ -198106,20 +211168,30 @@ function playOpponent(request, index) {
 				maxCommands: request.max_commands,
 				seed
 			});
-			totalTurns += match.finalState.turnNumber;
-			if (match.termination === "rules-win" && match.winner !== null) {
-				if (match.winner === "south") {
-					result.wins++;
-					if (firstPlayer === "south") result.wins_going_first++;
-				} else result.losses++;
-				continue;
-			}
-			reason = match.termination;
+			turns = match.finalState.turnNumber;
+			if (match.termination === "rules-win" && match.winner !== null) outcome = match.winner === "south" ? "win" : "loss";
+			else reason = match.termination;
 		} catch (error) {
 			reason = `engine-error: ${String(error?.message ?? error).slice(0, 200)}`;
 		}
-		result.stopped++;
-		result.stop_reasons[reason] = (result.stop_reasons[reason] ?? 0) + 1;
+		totalTurns += turns;
+		if (outcome === "win") {
+			result.wins++;
+			if (firstPlayer === "south") result.wins_going_first++;
+		} else if (outcome === "loss") result.losses++;
+		else {
+			result.stopped++;
+			result.stop_reasons[reason] = (result.stop_reasons[reason] ?? 0) + 1;
+		}
+		emit({
+			type: "game",
+			opponent: opponent.name,
+			game: game + 1,
+			outcome,
+			went_first: firstPlayer === "south",
+			turns
+		});
+		await yieldToEventLoop();
 	}
 	result.average_turns = Math.round(totalTurns / Math.max(result.games, 1) * 10) / 10;
 	return result;
@@ -198137,20 +211209,22 @@ async function main() {
 	};
 	const unknown = unknownCards(request);
 	if (unknown.length > 0) {
-		const errors = unknown.map((id) => `${id} is not in the simulator's card list`);
-		process.stdout.write(JSON.stringify({
+		emit({
+			type: "result",
 			engine,
 			results: [],
-			errors
-		}));
+			errors: unknown.map((id) => `${id} is not in the simulator's card list`)
+		});
 		return;
 	}
-	const results = request.opponents.map((_, index) => playOpponent(request, index));
-	process.stdout.write(JSON.stringify({
+	const results = [];
+	for (let index = 0; index < request.opponents.length; index++) results.push(await playOpponent(request, index));
+	emit({
+		type: "result",
 		engine,
 		results,
 		errors: []
-	}));
+	});
 }
 main().catch((error) => {
 	process.stderr.write(`${error?.stack ?? error}\n`);

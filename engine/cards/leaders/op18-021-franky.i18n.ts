@@ -1,0 +1,10 @@
+import type { OPCardI18n } from "@tcg/op-types";
+
+export const op18Franky021I18n: OPCardI18n = {
+  en: {
+    name: "Franky",
+    effect:
+      "All Stage cards in your hand have a +3000 Counter. [Activate:Main] [Once Per Turn] DON!! -1: Play up to 1 Stage card with a cost of 5 or less from your hand.",
+    imageUrl: "https://optcgapi.com/media/static/Card_Images/OP18-021.jpg",
+  },
+};

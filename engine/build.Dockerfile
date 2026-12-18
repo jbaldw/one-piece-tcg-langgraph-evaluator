@@ -26,6 +26,26 @@ RUN git init -q . \
     && git fetch -q --depth 1 --filter=blob:none origin "$ENGINE_COMMIT" \
     && git checkout -q FETCH_HEAD
 
+# Mechanics the pinned engine lacks, then the OP18, EB05, and promo cards its catalog is missing
+# (written in engine/cards; see engine/README.md). Each card is registered in its type's index.
+COPY patches/ /tmp/patches/
+RUN git apply /tmp/patches/*.patch
+COPY cards/characters/ /overlay/characters/
+COPY cards/events/ /overlay/events/
+COPY cards/leaders/ /overlay/leaders/
+COPY cards/stages/ /overlay/stages/
+RUN for type in characters events leaders stages; do \
+        dest=submodules/one-piece/packages/cards/src/cards/$type; \
+        for f in /overlay/$type/*.ts; do \
+            cp "$f" "$dest/"; \
+            case "$f" in *.i18n.ts) continue ;; esac; \
+            file=$(basename "$f"); \
+            name=$(sed -n 's/^export const \([A-Za-z0-9_]*\):.*/\1/p' "$f" | head -1); \
+            grep -q "\"./$file\"" "$dest/index.ts" \
+                || echo "export { $name } from \"./$file\";" >> "$dest/index.ts"; \
+        done; \
+    done
+
 WORKDIR /src/submodules/one-piece
 ENV CI=1
 RUN corepack enable && pnpm install --frozen-lockfile
