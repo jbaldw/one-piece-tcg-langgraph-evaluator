@@ -9,6 +9,7 @@ from pydantic import BaseModel, Field, ValidationError
 
 from op_tcg_evaluator.models import CARD_ID_PATTERN
 
+MAIN_DECK_SIZE = 50
 MAX_COPIES = 4
 
 _ENTRY_RE = re.compile(r"^(\d+)\s*x\s*(\S+)$", re.IGNORECASE)
@@ -16,7 +17,8 @@ _ENTRY_RE = re.compile(r"^(\d+)\s*x\s*(\S+)$", re.IGNORECASE)
 
 class DeckEntry(BaseModel):
     card_id: str = Field(pattern=CARD_ID_PATTERN)
-    quantity: int = Field(ge=1, le=MAX_COPIES)
+    # The 4-copy limit is checked in legality.py, since some cards' text lifts it.
+    quantity: int = Field(ge=1, le=MAIN_DECK_SIZE)
 
 
 class Deck(BaseModel):

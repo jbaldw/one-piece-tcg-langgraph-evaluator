@@ -25,7 +25,7 @@ def test_parser_accepts_spacing_and_blank_lines():
     [
         ("", "decklist is empty"),
         ("OP01-001\nnot a card line", "could not parse line: 'not a card line'"),
-        ("OP01-001\n5xOP01-002", "cards.0.quantity: Input should be less than or equal to 4"),
+        ("OP01-001\n51xOP01-002", "cards.0.quantity: Input should be less than or equal to 50"),
         ("op01-001\n4xOP01-002", "leader_id: String should match pattern"),
     ],
 )

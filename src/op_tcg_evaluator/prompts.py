@@ -29,7 +29,7 @@ def generation_prompt(
         f"- leader_id must be exactly {leader.id}.\n"
         f"- The cards must add up to exactly {MAIN_DECK_SIZE} (sum of all quantities).\n"
         f"- Each card_id appears at most once in the list, with a quantity from 1 to "
-        f"{MAX_COPIES}.\n"
+        f"{MAX_COPIES}, unless its effect says you may have any number of this card.\n"
         "- Card IDs use the official format, e.g. OP01-016.\n"
         "- Do not put the leader card in the cards list.\n"
         f"- Every card must share a color with the leader ({leader.color}). Choose only "

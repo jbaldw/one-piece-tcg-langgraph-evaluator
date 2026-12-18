@@ -43,6 +43,18 @@ def test_card_rule_violations(card_store, regulation, leader, card_id, expected)
     assert problems[0].startswith(expected)
 
 
+def test_more_than_four_copies_is_illegal(card_store, regulation):
+    deck = make_deck(*LEGAL_ENTRIES[:-2], ("OP01-013", 5), ("OP01-014", 1))
+    assert deck_problems(deck, card_store, regulation) == [
+        "OP01-013 (Red Card 13) may have at most 4 copies, got 5"
+    ]
+
+
+def test_card_text_can_lift_the_copy_limit(card_store, regulation):
+    deck = make_deck(*LEGAL_ENTRIES[:-2], ("OP01-014", 1), ("OP01-020", 5))
+    assert deck_problems(deck, card_store, regulation) == []
+
+
 def test_leader_problem(card_store, regulation):
     assert leader_problem(LEADER, card_store, regulation) is None
     assert leader_problem("OP01-002", card_store, regulation).endswith(

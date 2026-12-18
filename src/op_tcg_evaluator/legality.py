@@ -5,11 +5,11 @@ errors users see and the feedback Claude gets when it retries.
 """
 
 from op_tcg_evaluator.cards.store import CardStore
-from op_tcg_evaluator.deck import Deck
+from op_tcg_evaluator.deck import MAIN_DECK_SIZE, MAX_COPIES, Deck
 from op_tcg_evaluator.formats import Regulation
 from op_tcg_evaluator.models import Card, CardCategory
 
-MAIN_DECK_SIZE = 50
+ANY_NUMBER_TEXT = "you may have any number of this card in your deck"
 
 
 def leader_problem(leader_id: str, card_store: CardStore, regulation: Regulation) -> str | None:
@@ -41,6 +41,9 @@ def deck_problems(deck: Deck, card_store: CardStore, regulation: Regulation) -> 
     for card_id in dict.fromkeys(ids):
         if problem := _card_problem(card_id, cards.get(card_id), leader, regulation):
             errors.append(problem)
+    for card_id, quantity in deck.entries():
+        if problem := _copy_problem(card_id, cards.get(card_id), quantity):
+            errors.append(problem)
     errors.extend(regulation.pair_problems([deck.leader_id, *ids]))
     errors.extend(regulation.copy_problems(deck.entries()))
     return errors
@@ -59,6 +62,18 @@ def _card_problem(
             f"({leader.name}) is {leader.color}"
         )
     return regulation.card_problem(card)
+
+
+def allows_any_number(card: Card) -> bool:
+    """Whether the card's own text lifts the copy limit, as OP18-093 Sleeptids does."""
+    return ANY_NUMBER_TEXT in (card.card_text or "").lower()
+
+
+def _copy_problem(card_id: str, card: Card | None, quantity: int) -> str | None:
+    # An unknown card is already reported by _card_problem.
+    if quantity <= MAX_COPIES or card is None or allows_any_number(card):
+        return None
+    return f"{card_id} ({card.name}) may have at most {MAX_COPIES} copies, got {quantity}"
 
 
 def legal_pool(leader: Card, card_store: CardStore, regulation: Regulation) -> list[Card]:
