@@ -26,7 +26,7 @@ Request:
 }
 ```
 
-Reply: the engine commit and bot, and per opponent the wins, losses, unfinished games (with reasons), results going first, and average turns. An unknown card ID comes back in `errors` before any game is played.
+Reply: JSON lines on stdout. One `{"type": "game"}` line arrives as each game ends (opponent, game number, `win`/`loss`/`stopped`, whether our deck went first, and turns), which drives the live results table. A final `{"type": "result"}` line carries the engine commit and bot, and per opponent the wins, losses, unfinished games (with reasons), results going first, and average turns. An unknown card ID comes back in that line's `errors` before any game is played. Python validates every line as it arrives and stops at the first one that doesn't fit.
 
 Our deck always sits in the same seat, and who goes first alternates each game. Game `n` against opponent `i` uses seed `seed + i * 100000 + n`, so the same request always plays the same games.
 

@@ -13,6 +13,7 @@ from op_tcg_evaluator.deck_view import open_in_browser, write_deck_page
 from op_tcg_evaluator.formats import Format, Regulation
 from op_tcg_evaluator.graph import DeckState, build_graph
 from op_tcg_evaluator.legality import deck_problems
+from op_tcg_evaluator.live_table import LiveTable
 from op_tcg_evaluator.models import CardCategory, EvaluationResult
 from op_tcg_evaluator.simulate import (
     DEFAULT_GAMES_PER_OPPONENT,
@@ -143,7 +144,10 @@ def _run(state: DeckState, card_store: CardStore, format: Format, games: int = 0
     run_simulation = None
     if games and not state.skip_evaluation:
         run_simulation = partial(
-            _simulate_with_notice, opponents=load_opponents(), games_per_opponent=games
+            _simulate_with_notice,
+            opponents=load_opponents(),
+            games_per_opponent=games,
+            card_store=card_store,
         )
     graph = build_graph(card_store, Regulation(format), run_simulation=run_simulation)
     final = DeckState.model_validate(graph.invoke(state))
@@ -159,14 +163,37 @@ def _run(state: DeckState, card_store: CardStore, format: Format, games: int = 0
 
 
 def _simulate_with_notice(
-    deck: Deck, opponents: list[Opponent], games_per_opponent: int, seed: int = 1
+    deck: Deck,
+    opponents: list[Opponent],
+    games_per_opponent: int,
+    seed: int = 1,
+    card_store: CardStore | None = None,
 ) -> SimulationReport:
-    # Simulation takes a minute or more, so say so (on stderr, keeping stdout clean JSON).
+    # Simulation takes a minute or more, so the deck and a live results table go to stderr
+    # while it runs. stdout stays clean for the final JSON.
+    typer.echo(_deck_listing(deck, card_store), err=True)
     typer.echo(
-        f"Simulating {games_per_opponent} games against each of {len(opponents)} opponent decks...",
+        f"Simulating {games_per_opponent} games against each of {len(opponents)} opponent decks:",
         err=True,
     )
-    return simulate(deck, opponents, games_per_opponent, seed)
+    table = LiveTable([o.name for o in opponents], games_per_opponent)
+    table.start()
+    try:
+        return simulate(deck, opponents, games_per_opponent, seed, on_game=table.update)
+    finally:
+        table.finish()
+
+
+def _deck_listing(deck: Deck, card_store: CardStore | None) -> str:
+    """The decklist, with card names when the card database is at hand."""
+    cards = card_store.get_many([deck.leader_id, *deck.card_ids()]) if card_store else {}
+
+    def name(card_id: str) -> str:
+        return f" {cards[card_id].name}" if card_id in cards else ""
+
+    lines = [f"Deck: {deck.leader_id}{name(deck.leader_id)}"]
+    lines += [f"  {e.quantity}x {e.card_id}{name(e.card_id)}" for e in deck.cards]
+    return "\n".join(lines)
 
 
 def _read_deck(path: Path) -> Deck:

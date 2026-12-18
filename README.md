@@ -52,6 +52,8 @@ The `data` folder in this project is `/app/data` inside the container, so files 
 | Get new sets after a release | `docker compose run --rm evaluator fetch-cards`, then `seed` |
 | See every command and option | `docker compose run --rm evaluator --help` |
 
+While games are simulated, `build`, `evaluate`, and `simulate` print the deck and a results table that updates as each game ends. These go to the terminal only, so saved output stays clean JSON; with `-T` you get just the final table.
+
 Add `--show` to `generate` or `build` to also write the card-image page. Use `-T` whenever you save output with `>`, so the file gets plain text.
 
 ### Decklist format

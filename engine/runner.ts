@@ -1,5 +1,6 @@
 // Entry point bundled into src/op_tcg_evaluator/engine/sim.mjs (see engine/README.md).
-// Reads one simulation request as JSON on stdin and writes one JSON result to stdout.
+// Reads one simulation request as JSON on stdin. Writes JSON lines to stdout: one
+// {"type": "game"} line as each game ends, then one {"type": "result"} line with the totals.
 // The build copies this file into the engine package, so imports are relative to it.
 import { hasCard } from "@tcg/op-cards";
 import { runBotMatch } from "./src/automation/bot-harness.ts";
@@ -93,7 +94,18 @@ function unknownCards(request: Request): string[] {
   return [...new Set(ids)].filter((id) => !hasCard(id));
 }
 
-function playOpponent(request: Request, index: number): OpponentResult {
+function emit(line: object): void {
+  process.stdout.write(`${JSON.stringify(line)}
+`);
+}
+
+// Games run synchronously, so stdout only flushes (on Windows pipes) when the event loop
+// gets a turn. Yielding after each game lets the caller see results as they happen.
+function yieldToEventLoop(): Promise<void> {
+  return new Promise((resolve) => setImmediate(resolve));
+}
+
+async function playOpponent(request: Request, index: number): Promise<OpponentResult> {
   const opponent = request.opponents[index];
   const result: OpponentResult = {
     opponent: opponent.name,
@@ -124,29 +136,43 @@ function playOpponent(request: Request, index: number): OpponentResult {
       },
     } as MatchConfig;
     if (firstPlayer === "south") result.games_going_first++;
-    let reason: string;
+    let outcome: "win" | "loss" | "stopped" = "stopped";
+    let turns = 0;
+    let reason = "";
     try {
       const match = runBotMatch(
         config,
         { south: freshAgent(request.bot), north: freshAgent(request.bot) },
         { maxCommands: request.max_commands, seed },
       );
-      totalTurns += match.finalState.turnNumber;
+      turns = match.finalState.turnNumber;
       if (match.termination === "rules-win" && match.winner !== null) {
-        if (match.winner === "south") {
-          result.wins++;
-          if (firstPlayer === "south") result.wins_going_first++;
-        } else {
-          result.losses++;
-        }
-        continue;
+        outcome = match.winner === "south" ? "win" : "loss";
+      } else {
+        reason = match.termination;
       }
-      reason = match.termination;
     } catch (error) {
       reason = `engine-error: ${String((error as Error)?.message ?? error).slice(0, 200)}`;
     }
-    result.stopped++;
-    result.stop_reasons[reason] = (result.stop_reasons[reason] ?? 0) + 1;
+    totalTurns += turns;
+    if (outcome === "win") {
+      result.wins++;
+      if (firstPlayer === "south") result.wins_going_first++;
+    } else if (outcome === "loss") {
+      result.losses++;
+    } else {
+      result.stopped++;
+      result.stop_reasons[reason] = (result.stop_reasons[reason] ?? 0) + 1;
+    }
+    emit({
+      type: "game",
+      opponent: opponent.name,
+      game: game + 1,
+      outcome,
+      went_first: firstPlayer === "south",
+      turns,
+    });
+    await yieldToEventLoop();
   }
   result.average_turns = Math.round((totalTurns / Math.max(result.games, 1)) * 10) / 10;
   return result;
@@ -164,11 +190,14 @@ async function main(): Promise<void> {
   const unknown = unknownCards(request);
   if (unknown.length > 0) {
     const errors = unknown.map((id) => `${id} is not in the simulator's card list`);
-    process.stdout.write(JSON.stringify({ engine, results: [], errors }));
+    emit({ type: "result", engine, results: [], errors });
     return;
   }
-  const results = request.opponents.map((_, index) => playOpponent(request, index));
-  process.stdout.write(JSON.stringify({ engine, results, errors: [] }));
+  const results: OpponentResult[] = [];
+  for (let index = 0; index < request.opponents.length; index++) {
+    results.push(await playOpponent(request, index));
+  }
+  emit({ type: "result", engine, results, errors: [] });
 }
 
 main().catch((error) => {

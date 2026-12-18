@@ -1,8 +1,8 @@
 """The simulator bridge. Tests marked `needs_node` run the real bundle and skip without Node."""
 
+import io
 import json
 import shutil
-import subprocess
 from pathlib import Path
 
 import pytest
@@ -38,18 +38,49 @@ def _deck(opponent: Opponent) -> Deck:
     return Deck(leader_id=opponent.leader_id, cards=opponent.cards)
 
 
+class FakeProcess:
+    """Stands in for the Node process: replays fixed stdout and stderr."""
+
+    def __init__(self, stdout: str, stderr: str, returncode: int):
+        self.stdin = io.StringIO()
+        self.stdout = io.StringIO(stdout)
+        self.stderr = io.StringIO(stderr)
+        self.returncode = returncode
+
+    def wait(self):
+        return self.returncode
+
+    def kill(self):
+        pass
+
+
 def _fake_node(monkeypatch, stdout: str = "", stderr: str = "", returncode: int = 0):
     monkeypatch.setattr(sim.shutil, "which", lambda _: "node")
+    monkeypatch.setattr(
+        sim.subprocess, "Popen", lambda *a, **k: FakeProcess(stdout, stderr, returncode)
+    )
 
-    def run(args, **kwargs):
-        return subprocess.CompletedProcess(args, returncode, stdout, stderr)
 
-    monkeypatch.setattr(sim.subprocess, "run", run)
+def _game(**overrides) -> str:
+    game = {
+        "type": "game",
+        "opponent": "red-aggro",
+        "game": 1,
+        "outcome": "win",
+        "went_first": True,
+        "turns": 9,
+    }
+    return json.dumps(game | overrides) + "\n"
 
 
 def _reply(**overrides) -> str:
-    reply = {"engine": {"commit": "abc", "bot": "heuristic"}, "results": [RESULT], "errors": []}
-    return json.dumps(reply | overrides)
+    reply = {
+        "type": "result",
+        "engine": {"commit": "abc", "bot": "heuristic"},
+        "results": [RESULT],
+        "errors": [],
+    }
+    return json.dumps(reply | overrides) + "\n"
 
 
 def test_bundled_opponents_are_full_decks():
@@ -84,12 +115,35 @@ def test_reply_becomes_a_report(monkeypatch):
     assert report.results[0].wins == 2
 
 
+def test_each_game_is_reported_as_it_arrives(monkeypatch):
+    _fake_node(monkeypatch, stdout=_game() + _game(game=2, outcome="loss") + _reply())
+    seen = []
+    simulate(_deck(OPPONENTS[1]), OPPONENTS[:1], 4, on_game=seen.append)
+    assert [(g.game, g.outcome) for g in seen] == [(1, "win"), (2, "loss")]
+
+
 @pytest.mark.parametrize(
     "stdout",
     [
-        "not json",
+        _game(opponent="someone-else") + _reply(),
+        _game(game=5) + _reply(),
+    ],
+)
+def test_game_that_was_not_requested_is_rejected(monkeypatch, stdout):
+    _fake_node(monkeypatch, stdout=stdout)
+    with pytest.raises(SimulationError, match="wasn't requested"):
+        simulate(_deck(OPPONENTS[1]), OPPONENTS[:1], 4)
+
+
+@pytest.mark.parametrize(
+    "stdout",
+    [
+        "not json\n",
         _reply(results=[RESULT | {"wins": 4}]),
         _reply(extra="field"),
+        _game(outcome="draw") + _reply(),
+        _reply() + _game(),
+        _game(),
     ],
 )
 def test_malformed_reply_is_rejected(monkeypatch, stdout):
