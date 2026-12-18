@@ -33,7 +33,7 @@ Small items found while building the current version. Most are worth doing befor
 
 ## Phase 1: Meta deck gauntlet
 
-The decks every generated deck is tested against. Today's opponents are a stand-in: six one-color archetype decks copied from the engine's own test decks ([opponents.json](src/op_tcg_evaluator/opponents.json)), not tournament lists.
+The decks every generated deck is tested against. `fetch-meta` builds them from recent tournament results; without it, the stand-in is six one-color archetype decks copied from the engine's own test decks ([opponents.json](src/op_tcg_evaluator/opponents.json)).
 
 - [x] Investigate [gumgum.gg](https://gumgum.gg) as the primary source. Result (2026-12-18): no public API, robots.txt disallows `/api/`, and its [terms](https://gumgum.gg/terms-of-service) prohibit scrapers, bots, and systematically compiling its data without written permission (contact@gumgum.gg). Automated use needs their permission first.
 - [x] Compare other meta deck sites. Result (2026-12-18):
@@ -42,12 +42,15 @@ The decks every generated deck is tested against. Today's opponents are a stand-
   - **onepiece.gg**: weekly meta reports, but robots.txt blocks AI crawlers by name (including Anthropic's) and there's no public API. Treat as off-limits.
 - [x] Decide the source: Limitless (2026-12-18).
 - [x] Check play.limitlesstcg.com (2026-12-18). It has current OP18 events (18 between Nov 16 and Dec 16), and its [terms](https://play.limitlesstcg.com/tos) don't restrict automated access. Organizers choose whether decklists are public: only 3 of those 18 events were, giving 105 lists. For public events the API's standings include the full decklist as structured data (leader, characters, events, and stages, each with set, number, and count), so no HTML parsing is needed. Private events still give each player's leader, record, and pairings.
-- [ ] Fix copy limits first: some cards allow any number of copies (OP18-093 Sleeptids, which real OP18 lists run at 5 or 6), but `MAX_COPIES = 4` in `deck.py` rejects them. This affects generated decks too.
-- [ ] `fetch-meta` command using only the Limitless API: leader share and matchups from all recent events, decklists from public events. Few requests, spaced out, with raw replies saved so re-runs don't refetch.
-- [ ] Store meta decks in the DB with a name, leader, list, date, source, and event placement.
-- [ ] Validate every imported meta deck through the same legality checks as generated decks. Third-party decklists are untrusted input like any other.
-- [ ] Choose a gauntlet: for example, the top N leaders by recent results, weighted by how often they appear.
-- [ ] Refresh command (like `fetch-cards`) so the gauntlet can track the current meta.
+- [x] Fix copy limits: cards whose text allows any number of copies (OP01-075, OP08-072, OP16-042, and OP18-093 Sleeptids) are exempt from the 4-copy limit.
+- [x] `fetch-meta` command using only the Limitless API: leader share and records from all recent events (16+ players), decklists from public events. Requests are spaced a second apart and settled standings are cached in `data/limitless/`.
+- [x] Store meta decks in the DB (`meta_decks` and `meta_leaders`), with leader, list, event, date, placement, and record. Player names aren't stored.
+- [x] Validate every imported meta deck through the same legality checks as generated decks.
+- [x] Choose a gauntlet: the top N leaders by share (6 by default), each with its best-placing legal list, test-played once so the simulator can run it. `build`, `evaluate`, and `simulate` use it and print its fetch date.
+- [x] Refresh by rerunning `fetch-meta`, which replaces the stored meta for that format.
+- [ ] Real matchup results from pairings (leader vs leader win rates), to measure bot strength against real play.
+- [ ] More public lists. The first fetch (2026-12-18) found 78 lists, all from one event, because most large events keep lists private. Smaller events (under 16 players) with public lists are skipped today.
+- [ ] Leaders whose lists are too slow to simulate are skipped (OP09-042 Buggy timed out in the first fetch). See the slow-cards item in Phase 4.
 
 ## Phase 2: Deterministic game engine, core rules
 

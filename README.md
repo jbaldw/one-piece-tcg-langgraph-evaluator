@@ -50,6 +50,7 @@ The `data` folder in this project is `/app/data` inside the container, so files 
 | Build or evaluate without simulating | add `--games 0` |
 | See a deck's card images | `docker compose run --rm evaluator show /app/data/my_deck.txt` |
 | Get new sets after a release | `docker compose run --rm evaluator fetch-cards`, then `seed` |
+| Play against current meta decks | `docker compose run --rm evaluator fetch-meta` (about 2 minutes) |
 | See every command and option | `docker compose run --rm evaluator --help` |
 
 While games are simulated, `build`, `evaluate`, and `simulate` print the deck and a results table that updates as each game ends. These go to the terminal only, so saved output stays clean JSON; with `-T` you get just the final table.
@@ -67,28 +68,29 @@ OP01-001
 2xOP01-029
 ```
 
-The main deck must total exactly 50 cards, with at most 4 copies of each card ID.
+The main deck must total exactly 50 cards, with at most 4 copies of each card ID. Cards whose own text allows any number of copies, such as OP18-093 Sleeptids, are the exception.
 
 ## How it works
 
 1. **Card data.** `fetch-cards` downloads every card from [optcgapi.com](https://optcgapi.com/documentation), and `seed` cleans it into a local SQLite database: one row per card, with its colors and types in lookup tables.
 2. **Generate.** Claude gets the leader's stats and the list of every card that shares the leader's color, and picks a deck from that list.
-3. **Check.** Plain code checks the deck against the database: 50 cards, at most 4 copies, every card real, no Leaders in the main deck, and every card in the leader's color. If anything fails, the exact errors go back to Claude, which gets up to 3 attempts.
-4. **Simulate.** The legal deck plays bot-vs-bot games against each deck in [opponents.json](src/op_tcg_evaluator/opponents.json), using a full rules engine (see [engine/README.md](engine/README.md)). Who goes first alternates, and the same deck and seed always give the same games.
+3. **Check.** Plain code checks the deck against the database: 50 cards, at most 4 copies (unless a card's text allows more), every card real, no Leaders in the main deck, and every card in the leader's color. If anything fails, the exact errors go back to Claude, which gets up to 3 attempts.
+4. **Simulate.** The legal deck plays bot-vs-bot games against each opponent deck, using a full rules engine (see [engine/README.md](engine/README.md)). Who goes first alternates, and the same deck and seed always give the same games. The opponents are the meta gauntlet from `fetch-meta` if you've run it for that format, and otherwise six archetype test decks in [opponents.json](src/op_tcg_evaluator/opponents.json). Each run says which it used and when the gauntlet was fetched.
 5. **Evaluate.** Claude scores the deck and lists strengths, weaknesses, and suggestions, with the win rates as evidence.
 
 ## Why it's built this way
 
 ### Zero-trust by default
 
-Nothing that crosses into the app is trusted until code has checked it. There are three such boundaries: Claude's replies, the third-party card data, and the decklist files you pass in.
+Nothing that crosses into the app is trusted until code has checked it. There are four such boundaries: Claude's replies, the third-party card data, tournament results from Limitless, and the decklist files you pass in.
 
 **Why:** a language model can be wrong, and it can be manipulated. Prompt injection means text that looks like data ("ignore your rules and...") gets treated as instructions. If unchecked text from one step flows into the next prompt, database query, or web page, one bad reply or one tampered card record can steer everything after it. Checking at every boundary puts the guarantees in code, where they hold even when the model misbehaves.
 
 What that looks like in practice:
 
-- **Claude's replies** must match a strict schema (card IDs like `OP01-016`, quantities 1 to 4) before anything uses them. If a reply fails, the retry prompt describes what was wrong without quoting the reply, so a malformed reply can't plant instructions in the next attempt.
+- **Claude's replies** must match a strict schema (card IDs like `OP01-016`, whole-number quantities) and pass the legality checks before anything uses them. If a reply fails, the retry prompt describes what was wrong without quoting the reply, so a malformed reply can't plant instructions in the next attempt.
 - **Card data from optcgapi** is treated as a possible attack. See the next section.
+- **Tournament results from Limitless** get the same treatment. See [Meta decks are outside input too](#meta-decks-are-outside-input-too).
 - **The card-image page** escapes all card text and only loads images from optcgapi's own image folder.
 - **Database queries** always pass values as parameters, never pasted into the SQL.
 
@@ -107,6 +109,19 @@ The defenses, from download to output:
 5. **Escaped on the page.** The deck page escapes all card text, so the same hostile text can't run as script in your browser.
 
 The tests feed hostile card data and replies through these paths: [tests/test_prompts.py](tests/test_prompts.py) checks that card text can't break out of its tags, and [tests/test_untrusted_output.py](tests/test_untrusted_output.py) covers the import scan and malformed replies.
+
+### Meta decks are outside input too
+
+`fetch-meta` reads recent One Piece events from the [Limitless API](https://docs.limitlesstcg.com/developer): which leaders people played, how they did, and the full decklists from events whose organizer made them public. It picks the most played leaders, takes each one's best-placing legal list, and test-plays it once so a card the simulator doesn't know can't break a later run. **API data may carry prompt injection**, so none of it is trusted as given:
+
+1. **Validated field by field.** Every reply must match a strict shape. Tournament IDs must be 24 hex digits before they go into a URL, card sets and numbers must look like real card IDs, and a decklist with an unexpected section is rejected rather than read partly.
+2. **Checked like a generated deck.** Every list goes through the same legality checks as Claude's decks, so an imported deck is a real, legal 50-card deck or it's dropped.
+3. **Kept out of prompts.** Tournament and player names never reach Claude. Player names aren't stored at all, and tournament names are stripped of control characters (so they can't send escape codes to your terminal) and kept only for reference. Opponent names are built from this app's own card database, not from Limitless.
+4. **Polite by design.** Requests are spaced a second apart, and standings for finished events are cached in `data/limitless/`, so re-runs mostly read from disk.
+
+**Why:** the gauntlet decides what every win rate means, and decklists come from many people through a third party. The same rule as for card data applies: text someone else controls is data, never instructions.
+
+**What to keep in mind:** most large online events keep decklists private, so the lists often come from a few events while leader shares come from all of them. Leaders whose lists are too slow to simulate are skipped and reported.
 
 ### Code decides legality, Claude decides strategy
 

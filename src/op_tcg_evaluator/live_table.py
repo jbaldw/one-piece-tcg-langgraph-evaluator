@@ -28,6 +28,7 @@ class LiveTable:
     def __init__(self, opponents: list[str], games_per_opponent: int, stream: TextIO = sys.stderr):
         self.games = games_per_opponent
         self.rows = {name: _Row() for name in opponents}
+        self.width = max([18, *(len(name) + 2 for name in opponents)])
         self.stream = stream
         self.live = stream.isatty() and _enable_ansi(stream)
         self._lock = threading.Lock()
@@ -58,20 +59,22 @@ class LiveTable:
 
     def lines(self) -> list[str]:
         total = _Row()
-        out = [f"{'opponent':<18}{'games':>9}{'W':>5}{'L':>5}{'unfinished':>12}{'win %':>7}"]
+        out = [
+            f"{'opponent':<{self.width}}{'games':>9}{'W':>5}{'L':>5}{'unfinished':>12}{'win %':>7}"
+        ]
         for name, row in self.rows.items():
-            out.append(self._format(name, row, self.games))
+            out.append(self._format(name, row, self.games, self.width))
             for field in ("played", "wins", "losses", "stopped"):
                 setattr(total, field, getattr(total, field) + getattr(row, field))
-        out.append(self._format("overall", total, self.games * len(self.rows)))
+        out.append(self._format("overall", total, self.games * len(self.rows), self.width))
         return out
 
     @staticmethod
-    def _format(name: str, row: _Row, games: int) -> str:
+    def _format(name: str, row: _Row, games: int, width: int) -> str:
         finished = row.wins + row.losses
         rate = f"{row.wins / finished:.0%}" if finished else "-"
         return (
-            f"{name:<18}{f'{row.played}/{games}':>9}{row.wins:>5}{row.losses:>5}"
+            f"{name:<{width}}{f'{row.played}/{games}':>9}{row.wins:>5}{row.losses:>5}"
             f"{row.stopped:>12}{rate:>7}"
         )
 
